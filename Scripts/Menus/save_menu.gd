@@ -2,7 +2,7 @@ extends Node
 
 signal load_requested(scene_path: String)
 
-const BUTTON_SIZE := Vector2(520.0, 58.0)
+const BUTTON_SIZE := Vector2(720.0, 100.0)
 const SMALL_BUTTON_SIZE := Vector2(320.0, 46.0)
 const BUTTON_PNG := "res://Resources/Buttons/menu_button_how_to_play.png"
 const BACK_PNG := "res://Resources/Buttons/menu_button_exit.png"
@@ -19,6 +19,7 @@ var translate_callback
 var language_callback
 var set_save_header_callback
 var apply_button_sprite_callback
+var style_text_button_callback
 
 
 func setup(pages_node: Control, play_page_node: VBoxContainer, services: Dictionary) -> void:
@@ -30,6 +31,7 @@ func setup(pages_node: Control, play_page_node: VBoxContainer, services: Diction
 	language_callback = services.get("language")
 	set_save_header_callback = services.get("set_save_header")
 	apply_button_sprite_callback = services.get("apply_button_sprite")
+	style_text_button_callback = services.get("style_text_button")
 	_create_play_button()
 	if settings:
 		if settings.has_signal("save_slots_changed"):
@@ -46,7 +48,7 @@ func open() -> void:
 func refresh() -> void:
 	if load_button:
 		load_button.text = _t("load_game")
-		load_button.disabled = settings == null or not bool(settings.call("has_any_save"))
+		load_button.disabled = settings == null
 	if save_page == null:
 		return
 	back_button.text = _t("back")
@@ -62,9 +64,11 @@ func refresh() -> void:
 		var is_empty := bool(summary.get("empty", true))
 		button.disabled = is_empty
 		if is_empty:
-			button.text = (_t("slot") % slot) + " — " + _t("empty")
+			button.text = "%d.     %s — %s" % [slot, _t("profile") % slot, _t("empty")]
 			continue
-		button.text = (_t("slot") % slot) + " — %s" % [
+		button.text = "%d.     %s\n        %s · %s" % [
+			slot, _t("profile") % slot,
+			String(summary.get("scene_title", "Story")),
 			_save_slot_age(String(summary.get("saved_at_text", "")))
 		]
 
@@ -101,6 +105,7 @@ func _ensure_page() -> void:
 		button.name = "Slot%dButton" % slot
 		button.custom_minimum_size = BUTTON_SIZE
 		button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.pressed.connect(_load_slot.bind(slot))
 		save_page.add_child(button)
 		slot_buttons.append(button)
@@ -134,6 +139,9 @@ func _set_save_header(enabled: bool) -> void:
 
 
 func _apply_button_sprite(button: Button, texture_path: String, size: Vector2) -> void:
+	if style_text_button_callback is Callable and style_text_button_callback.is_valid():
+		style_text_button_callback.call(button, size)
+		return
 	if apply_button_sprite_callback is Callable and apply_button_sprite_callback.is_valid():
 		apply_button_sprite_callback.call(button, texture_path, size)
 

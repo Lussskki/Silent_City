@@ -34,6 +34,17 @@ const HEALTH_BAR_HEIGHT := 10.0
 const HEALTH_BAR_GAP := 6.0
 const SPRITE_VISIBLE_TOP_PADDING := 20.0
 const COIN_SCENE := preload("res://Scenes/Coin.tscn")
+const SKELETON_SOUNDS := {
+	"idle": "res://Resources/character_voices/skeleton_idle.wav",
+	"step": "res://Resources/character_voices/skeleton_step.wav",
+	"attack": "res://Resources/character_voices/skeleton_attack.wav",
+	"hit": "res://Resources/character_voices/skeleton_hit.wav",
+	"death": "res://Resources/character_voices/skeleton_death.wav",
+}
+const ENEMY_SOUND_VOLUME_DB := -2.0
+const STEP_SOUND_INTERVAL := 0.4
+const IDLE_SOUND_MIN_TIME := 4.0
+const IDLE_SOUND_MAX_TIME := 9.0
 const ROBOT_SHOCK_FRAME_PATHS := [
 	"res://Sprites/Powers/RobotShock/robot_shock_1.png",
 	"res://Sprites/Powers/RobotShock/robot_shock_2.png",
@@ -81,6 +92,11 @@ var remote_state_age := 0.0
 var current_pose := "idle"
 var patrol_direction := 1.0
 var knockback_timer := 0.0
+var voice_audio: AudioStreamPlayer2D
+var step_audio: AudioStreamPlayer2D
+var sound_streams: Dictionary = {}
+var step_sound_timer := 0.0
+var idle_sound_timer := 0.0
 
 func _ready() -> void:
 	add_to_group("Enemy")
@@ -90,6 +106,7 @@ func _ready() -> void:
 		patrol_min_x = global_position.x - 120.0
 		patrol_max_x = global_position.x + 120.0
 	_setup_random_character()
+	_setup_skeleton_sounds()
 	_find_player()
 	_update_health_bar()
 	remote_target_position = global_position
@@ -144,6 +161,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		_patrol(delta)
 
+	_update_skeleton_sounds(delta)
 	move_and_slide()
 	_send_network_state(delta)
 
@@ -166,6 +184,7 @@ func take_damage(amount: int) -> void:
 		_die()
 		return
 
+	_play_skeleton_sound("hit")
 	await get_tree().create_timer(0.12).timeout
 	if not dead:
 		modulate = Color.WHITE
@@ -250,6 +269,7 @@ func _try_attack_player() -> void:
 
 	attack_timer = attack_cooldown
 	_show_attack_pose()
+	_play_skeleton_sound("attack")
 	if _is_robot():
 		_shock_player(player)
 	else:
@@ -478,6 +498,7 @@ func _die() -> void:
 	velocity = Vector2.ZERO
 	set_physics_process(false)
 	current_pose = "dead"
+	_play_skeleton_death_sound()
 	modulate = Color(0.65, 0.65, 0.65, 1.0)
 	_drop_coins()
 	if _is_network_server():
@@ -489,6 +510,66 @@ func _die() -> void:
 		_align_sprite_to_ground()
 		await get_tree().create_timer(0.045).timeout
 	queue_free()
+
+
+func _setup_skeleton_sounds() -> void:
+	if _is_robot():
+		return
+	for key: String in SKELETON_SOUNDS:
+		var path: String = SKELETON_SOUNDS[key]
+		if ResourceLoader.exists(path):
+			sound_streams[key] = load(path) as AudioStream
+	voice_audio = AudioStreamPlayer2D.new()
+	voice_audio.name = "VoiceAudio"
+	voice_audio.volume_db = ENEMY_SOUND_VOLUME_DB
+	add_child(voice_audio)
+	step_audio = AudioStreamPlayer2D.new()
+	step_audio.name = "StepAudio"
+	step_audio.volume_db = ENEMY_SOUND_VOLUME_DB
+	add_child(step_audio)
+	idle_sound_timer = randf_range(IDLE_SOUND_MIN_TIME, IDLE_SOUND_MAX_TIME)
+
+
+func _play_skeleton_sound(key: String) -> void:
+	var stream := sound_streams.get(key) as AudioStream
+	var player_node: AudioStreamPlayer2D = step_audio if key == "step" else voice_audio
+	if stream == null or player_node == null:
+		return
+	player_node.stop()
+	player_node.stream = stream
+	player_node.play()
+
+
+func _update_skeleton_sounds(delta: float) -> void:
+	if sound_streams.is_empty():
+		return
+	idle_sound_timer -= delta
+	if idle_sound_timer <= 0.0:
+		idle_sound_timer = randf_range(IDLE_SOUND_MIN_TIME, IDLE_SOUND_MAX_TIME)
+		if not voice_audio.playing:
+			_play_skeleton_sound("idle")
+	if current_pose != "walk" or not is_on_floor() or absf(velocity.x) <= 10.0:
+		step_sound_timer = 0.0
+		return
+	step_sound_timer -= delta
+	if step_sound_timer <= 0.0:
+		step_sound_timer = STEP_SOUND_INTERVAL
+		_play_skeleton_sound("step")
+
+
+# The enemy is freed right after its death frames, so the death sound gets its own node.
+func _play_skeleton_death_sound() -> void:
+	var stream := sound_streams.get("death") as AudioStream
+	var parent := get_parent()
+	if stream == null or parent == null:
+		return
+	var player_node := AudioStreamPlayer2D.new()
+	player_node.stream = stream
+	player_node.volume_db = ENEMY_SOUND_VOLUME_DB
+	parent.add_child(player_node)
+	player_node.global_position = global_position
+	player_node.finished.connect(player_node.queue_free)
+	player_node.play()
 
 
 func _drop_coins() -> void:

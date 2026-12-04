@@ -147,6 +147,28 @@ func _input(event: InputEvent) -> void:
 		var focused := get_viewport().gui_get_focus_owner()
 		if not focused or not focused.is_visible_in_tree():
 			_focus_first_visible_button()
+		return
+
+	# Keyboard arrows: if no button has focus yet (keyboard-only players),
+	# the first press focuses the first visible button so arrows can navigate.
+	if _is_keyboard_navigation_event(event):
+		var focused := get_viewport().gui_get_focus_owner()
+		if not focused or not focused.is_visible_in_tree():
+			get_viewport().set_input_as_handled()
+			_focus_first_visible_button(true)
+
+
+func _is_keyboard_navigation_event(event: InputEvent) -> bool:
+	return (
+		event is InputEventKey
+		and event.pressed
+		and (
+			event.is_action("ui_up")
+			or event.is_action("ui_down")
+			or event.is_action("ui_left")
+			or event.is_action("ui_right")
+		)
+	)
 
 
 func _prepare_page_focus(page: Control) -> void:
@@ -167,8 +189,8 @@ func _prepare_page_focus(page: Control) -> void:
 		_focus_first_button_in(page)
 
 
-func _focus_first_visible_button() -> void:
-	if not gamepad_focus_active:
+func _focus_first_visible_button(force := false) -> void:
+	if not gamepad_focus_active and not force:
 		return
 	for page in pages.get_children():
 		if page is Control and page.is_visible_in_tree():

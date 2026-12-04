@@ -47,14 +47,48 @@ const NON_LOOPING_ANIMATIONS := [
 const SOURCE_ROOTS := {
 	"zombie": "res://Resources/Second_prompt/zombies, skeletons/Zombie_Villager_2/PNG/PNG Sequences",
 	"skeleton": "res://Resources/Second_prompt/zombies, skeletons/Skeleton_Warrior_1/PNG/PNG Sequences",
+	"skeleton_crusader": "res://Characters/Skeleton_crusider/Skeleton_Crusader_1/PNG/PNG Sequences",
+	"minotaur": "res://Characters/Minotaurs/Minotaur_1/PNG/PNG Sequences",
+	"skeleton_soldier": "res://Characters/Skeleton_crusider/Skeleton_Crusader_2/PNG/PNG Sequences",
+	"minotaur_brute": "res://Characters/Minotaurs/Minotaur_2/PNG/PNG Sequences",
 }
+
+const SOUND_DIR := "res://Resources/character_voices/"
+const ENEMY_SOUNDS := {
+	"skeleton": {
+		"idle": ["skeleton_idle"], "step": ["skeleton_step"], "attack": ["skeleton_attack"],
+		"hit": ["skeleton_hit"], "death": ["skeleton_death"],
+	},
+	"skeleton_soldier": {
+		"idle": ["skeleton_idle"], "step": ["skeleton_step"], "attack": ["skeleton_attack"],
+		"hit": ["skeleton_hit"], "death": ["skeleton_death"],
+	},
+	"skeleton_crusader": {
+		"idle": ["skeleton_idle"], "step": ["skeleton_step"], "attack": ["skeleton_attack"],
+		"hit": ["skeleton_hit"], "death": ["skeleton_death"],
+		"slide_start": ["skeleton_crusader_slide_start"], "slide_loop": ["skeleton_crusader_slide_loop"],
+	},
+	"minotaur": {
+		"emerge": ["minotaur_roar"], "idle": ["minotaur_growl", "minotaur_snort"], "attack": ["minotaur_roar"],
+		"hit": ["minotaur_hit"], "death": ["minotaur_death"],
+	},
+	"minotaur_brute": {
+		"emerge": ["minotaur_roar"], "idle": ["minotaur_growl", "minotaur_snort"], "attack": ["minotaur_roar"],
+		"hit": ["minotaur_hit"], "death": ["minotaur_death"],
+	},
+}
+const ENEMY_SOUND_VOLUME_DB := -2.0
+const STEP_SOUND_INTERVAL := 0.4
+const IDLE_SOUND_MIN_TIME := 4.0
+const IDLE_SOUND_MAX_TIME := 9.0
 
 static var _frames_cache: Dictionary = {}
 static var _loaded_animations: Dictionary = {}
+static var _next_shared_idle_msec: Dictionary = {}
 
 const SOURCE_FRAME_SIZE := 900.0
 
-@export_enum("zombie", "skeleton") var enemy_kind := "zombie"
+@export_enum("zombie", "skeleton", "skeleton_crusader", "minotaur", "skeleton_soldier", "minotaur_brute") var enemy_kind := "zombie"
 @export var max_life := 75
 @export var move_speed := 95.0
 @export var detection_distance := 520.0
@@ -70,6 +104,23 @@ const SOURCE_FRAME_SIZE := 900.0
 @export var patrol_half_width := 170.0
 @export var sprite_scale := 0.22
 @export var low_memory_mode := true
+## Frames are downscaled to this width once, then shared by every enemy of the same kind
+## (900 px source frames cost ~3 MB each; 256 px costs ~0.26 MB). 0 = full size.
+@export var frame_resolution := 256
+## false: killing this enemy never ends the level with the HUD "You Win" popup.
+@export var counts_for_level_result := true
+@export_group("Sounds")
+## How far (world px) the enemy can be heard, and how quickly it fades with distance.
+@export var sound_max_distance := 2000.0
+@export var sound_attenuation := 1.0
+@export var step_volume_db := ENEMY_SOUND_VOLUME_DB
+@export var idle_sound_min_time := IDLE_SOUND_MIN_TIME
+@export var idle_sound_max_time := IDLE_SOUND_MAX_TIME
+## Random pitch spread so a group does not repeat the exact same sample.
+@export_range(0.0, 0.3) var pitch_variation := 0.0
+## Enemies of this kind take turns for idle groans instead of groaning together.
+@export var share_idle_cooldown := false
+@export_group("")
 
 var life := 0
 var dead := false
@@ -85,9 +136,21 @@ var sprite: AnimatedSprite2D
 var body_collision: CollisionShape2D
 var health_bar: Node2D
 
+var voice_audio: AudioStreamPlayer2D
+var step_audio: AudioStreamPlayer2D
+var loop_audio: AudioStreamPlayer2D
+var _sound_streams: Dictionary = {}
+var step_sound_timer := 0.0
+var idle_sound_timer := 0.0
+
 
 func _ready() -> void:
+	if _is_kill_remembered():
+		# Killed earlier in this run: stays dead after scene changes.
+		queue_free()
+		return
 	_ensure_runtime_nodes()
+	_setup_enemy_sounds()
 	life = max_life
 	spawn_x = global_position.x
 	sprite.sprite_frames = _get_lazy_sprite_frames(enemy_kind)
@@ -140,6 +203,7 @@ func _physics_process(delta: float) -> void:
 			if state_time <= 0.0:
 				_finish_death()
 
+	_update_enemy_sounds(delta, state == State.CHASE and is_on_floor() and absf(velocity.x) > 10.0)
 	move_and_slide()
 
 
@@ -180,6 +244,7 @@ func take_damage(amount: int) -> void:
 	if life <= 0:
 		_begin_death()
 	else:
+		_play_enemy_sound("hit")
 		_set_state(State.HURT)
 
 
@@ -261,6 +326,7 @@ func _apply_dormant_state() -> void:
 	life = max_life
 	velocity = Vector2.ZERO
 	knockback_velocity = 0.0
+	_stop_slide_sound()
 	visible = false
 	body_collision.set_deferred("disabled", true)
 	health_bar.visible = false
@@ -277,6 +343,7 @@ func _complete_emergence() -> void:
 	body_collision.set_deferred("disabled", false)
 	health_bar.visible = true
 	_set_state(State.IDLE)
+	_play_enemy_sound("emerge")
 	emergence_finished.emit(self)
 
 
@@ -295,6 +362,7 @@ func _set_state(next_state: State) -> void:
 			state_time = windup_time
 			damage_applied = false
 			_play_animation(StringName(attack_animation))
+			_play_enemy_sound("attack")
 		State.ATTACK:
 			state_time = active_time
 		State.RECOVERY:
@@ -373,7 +441,17 @@ func _begin_death() -> void:
 	body_collision.set_deferred("disabled", true)
 	health_bar.visible = false
 	_play_animation(&"dying")
+	_stop_slide_sound()
+	_play_detached_sound("death")
+	var settings := get_node_or_null("/root/GameSettings")
+	if settings != null and settings.has_method("record_enemy_defeated"):
+		settings.call("record_enemy_defeated", self)
 	defeated.emit(self)
+
+
+func _is_kill_remembered() -> bool:
+	var settings := get_node_or_null("/root/GameSettings")
+	return settings != null and settings.has_method("is_enemy_defeated") and bool(settings.call("is_enemy_defeated", self))
 
 
 func _finish_death() -> void:
@@ -390,9 +468,142 @@ func _update_health_bar() -> void:
 		health_bar.call("set_values", life, max_life)
 
 
+func _setup_enemy_sounds() -> void:
+	var sound_set: Dictionary = ENEMY_SOUNDS.get(enemy_kind, {})
+	if sound_set.is_empty():
+		return
+	for key: String in sound_set:
+		var streams: Array = []
+		for file_name: String in sound_set[key]:
+			var path := SOUND_DIR + file_name + ".wav"
+			if not ResourceLoader.exists(path):
+				continue
+			var stream := load(path) as AudioStream
+			if stream != null:
+				streams.append(_make_looping(stream) if key == "slide_loop" else stream)
+		if not streams.is_empty():
+			_sound_streams[key] = streams
+	voice_audio = _create_sound_player("VoiceAudio")
+	step_audio = _create_sound_player("StepAudio")
+	step_audio.volume_db = step_volume_db
+	loop_audio = _create_sound_player("SlideLoopAudio")
+	idle_sound_timer = randf_range(idle_sound_min_time, idle_sound_max_time)
+
+
+func _create_sound_player(player_name: String) -> AudioStreamPlayer2D:
+	var player_node := AudioStreamPlayer2D.new()
+	player_node.name = player_name
+	player_node.volume_db = ENEMY_SOUND_VOLUME_DB
+	player_node.max_distance = sound_max_distance
+	player_node.attenuation = sound_attenuation
+	add_child(player_node)
+	return player_node
+
+
+func _make_looping(stream: AudioStream) -> AudioStream:
+	var wav := stream as AudioStreamWAV
+	if wav == null:
+		return stream
+	var looped := wav.duplicate() as AudioStreamWAV
+	looped.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	looped.loop_begin = 0
+	looped.loop_end = int(wav.get_length() * wav.mix_rate)
+	return looped
+
+
+func _pick_sound(key: String) -> AudioStream:
+	var streams: Array = _sound_streams.get(key, [])
+	if streams.is_empty():
+		return null
+	return streams.pick_random() as AudioStream
+
+
+func _play_enemy_sound(key: String) -> void:
+	var stream := _pick_sound(key)
+	var player_node: AudioStreamPlayer2D = step_audio if key == "step" else voice_audio
+	if stream == null or player_node == null:
+		return
+	player_node.stop()
+	player_node.stream = stream
+	player_node.pitch_scale = 1.0 + randf_range(-pitch_variation, pitch_variation)
+	player_node.play()
+
+
+# Death sounds outlive the enemy node, which is freed shortly after dying.
+func _play_detached_sound(key: String) -> void:
+	var stream := _pick_sound(key)
+	var parent := get_parent()
+	if stream == null or parent == null:
+		return
+	var player_node := AudioStreamPlayer2D.new()
+	player_node.stream = stream
+	player_node.volume_db = ENEMY_SOUND_VOLUME_DB
+	player_node.max_distance = sound_max_distance
+	player_node.attenuation = sound_attenuation
+	player_node.pitch_scale = 1.0 + randf_range(-pitch_variation, pitch_variation)
+	parent.add_child(player_node)
+	player_node.global_position = global_position
+	player_node.finished.connect(player_node.queue_free)
+	player_node.play()
+
+
+func _update_enemy_sounds(delta: float, walking: bool) -> void:
+	if _sound_streams.is_empty():
+		return
+	idle_sound_timer -= delta
+	if idle_sound_timer <= 0.0:
+		idle_sound_timer = randf_range(idle_sound_min_time, idle_sound_max_time)
+		var now := Time.get_ticks_msec()
+		var shared_ok := not share_idle_cooldown or now >= int(_next_shared_idle_msec.get(enemy_kind, 0))
+		if not voice_audio.playing and shared_ok:
+			_play_enemy_sound("idle")
+			if share_idle_cooldown:
+				_next_shared_idle_msec[enemy_kind] = now + int(idle_sound_min_time * 1000.0)
+	if not walking:
+		step_sound_timer = 0.0
+		return
+	step_sound_timer -= delta
+	if step_sound_timer <= 0.0:
+		step_sound_timer = STEP_SOUND_INTERVAL
+		_play_enemy_sound("step")
+
+
+func _start_slide_sound() -> void:
+	_play_enemy_sound("slide_start")
+	var stream := _pick_sound("slide_loop")
+	if stream == null or loop_audio == null:
+		return
+	loop_audio.stream = stream
+	loop_audio.play()
+
+
+func _stop_slide_sound() -> void:
+	if loop_audio != null:
+		loop_audio.stop()
+
+
+static func frames_cache_key(kind: String, resolution: int) -> String:
+	return "%s:%d" % [kind, resolution]
+
+
+func get_frames_cache_key() -> String:
+	return frames_cache_key(enemy_kind, frame_resolution)
+
+
+## Loading screen calls this when the next scene starts. Keeps only the frame sets in
+## keep_keys (the new scene's enemies); everything else is dropped so RAM/VRAM is freed
+## once no enemy uses it.
+static func release_cached_frames(keep_keys: Array = []) -> void:
+	for key in _frames_cache.keys():
+		if key not in keep_keys:
+			_frames_cache.erase(key)
+			_loaded_animations.erase(key)
+
+
 func _get_lazy_sprite_frames(kind: String) -> SpriteFrames:
-	if _frames_cache.has(kind):
-		return _frames_cache[kind] as SpriteFrames
+	var key := frames_cache_key(kind, frame_resolution)
+	if _frames_cache.has(key):
+		return _frames_cache[key] as SpriteFrames
 
 	var frames := SpriteFrames.new()
 	if frames.has_animation(&"default"):
@@ -401,8 +612,8 @@ func _get_lazy_sprite_frames(kind: String) -> SpriteFrames:
 		frames.add_animation(StringName(animation_name))
 		frames.set_animation_loop(StringName(animation_name), animation_name not in NON_LOOPING_ANIMATIONS)
 		frames.set_animation_speed(StringName(animation_name), _animation_fps(animation_name))
-	_frames_cache[kind] = frames
-	_loaded_animations[kind] = {}
+	_frames_cache[key] = frames
+	_loaded_animations[key] = {}
 	return frames
 
 
@@ -415,7 +626,8 @@ func _play_animation(animation_name: StringName) -> void:
 
 
 func _ensure_animation_loaded(animation_name: String) -> void:
-	var loaded_for_kind: Dictionary = _loaded_animations.get(enemy_kind, {})
+	var cache_key := get_frames_cache_key()
+	var loaded_for_kind: Dictionary = _loaded_animations.get(cache_key, {})
 	if int(loaded_for_kind.get(animation_name, 0)) == 2:
 		return
 	var folder_name := String(ANIMATION_FOLDERS.get(animation_name, ""))
@@ -425,12 +637,104 @@ func _ensure_animation_loaded(animation_name: String) -> void:
 	var frame_paths := _png_paths(root_path.path_join(folder_name))
 	var already_loaded := sprite.sprite_frames.get_frame_count(StringName(animation_name))
 	for index in range(already_loaded, frame_paths.size()):
-		var frame_path := frame_paths[index]
-		var texture := load(frame_path) as Texture2D
+		# Fallback only (frames not prepared by the loading screen): same downscale,
+		# so every frame of a kind has the same size.
+		var texture := _load_story_scaled(frame_paths[index])
 		if texture != null:
 			sprite.sprite_frames.add_frame(StringName(animation_name), texture)
 	loaded_for_kind[animation_name] = 2
-	_loaded_animations[enemy_kind] = loaded_for_kind
+	_loaded_animations[cache_key] = loaded_for_kind
+
+
+func _story_used_animations() -> Array:
+	if low_memory_mode:
+		return ["idle"]
+	var names := ["idle", "walking", "hurt", "dying"]
+	if attack_animation not in names:
+		names.append(attack_animation)
+	return names
+
+
+func _load_story_scaled(path: String) -> Texture2D:
+	var texture := load(path) as Texture2D
+	if texture == null or frame_resolution <= 0 or texture.get_width() <= frame_resolution:
+		return texture
+	var image := texture.get_image()
+	if image == null:
+		return texture
+	if image.is_compressed():
+		image.decompress()
+	_downscale_story_frame(0, [image], frame_resolution)
+	return ImageTexture.create_from_image(image)
+
+
+static func _downscale_story_frame(index: int, images: Array, resolution: int) -> void:
+	var image: Image = images[index]
+	if image == null or image.is_empty():
+		return
+	var height := int(round(float(image.get_height()) * resolution / float(image.get_width())))
+	image.resize(resolution, height, Image.INTERPOLATE_LANCZOS)
+
+
+## Called by the loading screen on an instance that is NOT in the tree: loads this enemy's
+## frames on background threads and downscales them on worker threads before the scene
+## appears, so nothing is decoded during play. Main-thread work is time-sliced.
+func prepare_frames_for_loading(tree: SceneTree, budget_msec := 8) -> void:
+	var cache_key := get_frames_cache_key()
+	var frames := _get_lazy_sprite_frames(enemy_kind)
+	var slice_start := Time.get_ticks_msec()
+	for animation_name: String in _story_used_animations():
+		var anim := StringName(animation_name)
+		var loaded_for_kind: Dictionary = _loaded_animations.get(cache_key, {})
+		if int(loaded_for_kind.get(animation_name, 0)) == 2 or not frames.has_animation(anim):
+			continue
+		var folder_name := String(ANIMATION_FOLDERS.get(animation_name, ""))
+		if folder_name.is_empty():
+			continue
+		var root_path := String(SOURCE_ROOTS.get(enemy_kind, SOURCE_ROOTS["zombie"]))
+		var paths := _png_paths(root_path.path_join(folder_name))
+		var start := frames.get_frame_count(anim)
+		for index in range(start, paths.size()):
+			ResourceLoader.load_threaded_request(paths[index])
+		var textures: Array = []
+		var images: Array = []
+		for index in range(start, paths.size()):
+			var path := paths[index]
+			while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+				await tree.process_frame
+				slice_start = Time.get_ticks_msec()
+			var texture: Texture2D = null
+			if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_LOADED:
+				texture = ResourceLoader.load_threaded_get(path) as Texture2D
+			var image: Image = null
+			if texture != null and frame_resolution > 0 and texture.get_width() > frame_resolution:
+				image = texture.get_image()
+				if image != null and image.is_compressed():
+					image.decompress()
+			textures.append(texture)
+			images.append(image)
+			if Time.get_ticks_msec() - slice_start >= budget_msec:
+				await tree.process_frame
+				slice_start = Time.get_ticks_msec()
+		if not images.is_empty():
+			var task := WorkerThreadPool.add_group_task(
+				_downscale_story_frame.bind(images, frame_resolution), images.size()
+			)
+			while not WorkerThreadPool.is_group_task_completed(task):
+				await tree.process_frame
+			WorkerThreadPool.wait_for_group_task_completion(task)
+			slice_start = Time.get_ticks_msec()
+		if frames.get_frame_count(anim) != start:
+			continue # Filled elsewhere meanwhile; keep frame indices aligned.
+		for index in images.size():
+			var frame_texture: Texture2D = textures[index]
+			if images[index] != null:
+				frame_texture = ImageTexture.create_from_image(images[index])
+			if frame_texture != null:
+				frames.add_frame(anim, frame_texture)
+		loaded_for_kind = _loaded_animations.get(cache_key, {})
+		loaded_for_kind[animation_name] = 2
+		_loaded_animations[cache_key] = loaded_for_kind
 
 func _apply_sprite_display_scale() -> void:
 	var idle_frames := sprite.sprite_frames
@@ -445,11 +749,17 @@ func _apply_sprite_display_scale() -> void:
 
 func _png_paths(folder_path: String) -> PackedStringArray:
 	var paths := PackedStringArray()
-	var files := DirAccess.get_files_at(folder_path)
+	# ResourceLoader.list_directory() sees imported textures the same way in the editor and in
+	# exported builds; DirAccess only sees the packed/remapped files inside the .pck.
+	var files := ResourceLoader.list_directory(folder_path)
+	if files.is_empty():
+		files = DirAccess.get_files_at(folder_path)
 	files.sort()
 	for file_name in files:
-		if file_name.to_lower().ends_with(".png"):
-			paths.append(folder_path.path_join(file_name))
+		# Exported builds list imported textures as "name.png.import" (raw .png is not packed).
+		var png_name: String = file_name.trim_suffix(".import")
+		if png_name.to_lower().ends_with(".png") and not paths.has(folder_path.path_join(png_name)):
+			paths.append(folder_path.path_join(png_name))
 	return paths
 
 

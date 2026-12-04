@@ -99,18 +99,19 @@
 [ext_resource type="Texture2D" uid="uid://b13dgryy3nrtd" path="res://Sprites/Background/Forbidden_Graveyard_sky_only.png" id="graveyard_sky"]
 [ext_resource type="Shader" uid="uid://bqgaiqhoeati8" path="res://Scripts/Environment/graveyard_sky.gdshader" id="graveyard_sky_shader"]
 [ext_resource type="Script" uid="uid://doerni7xqcsc" path="res://Scripts/wooden_lift.gd" id="lift_descent"]
+[ext_resource type="Script" uid="uid://du6b78lew0fmv" path="res://Scripts/outer_graveyard_camera.gd" id="outer_camera"]
 [ext_resource type="Texture2D" uid="uid://bm5wbbhvyfrdy" path="res://Sprites/Tiles/Forbidden_Graveyard_2D_Platformer_Tileset_Platformer - Ground 06.png" id="rock_wall_fill"]
 [ext_resource type="Texture2D" uid="uid://km1leb24dtu1" path="res://Sprites/Tiles/Forbidden_Graveyard_2D_Platformer_Tileset_Platformer - Ground 09.png" id="rock_wall_left"]
 [ext_resource type="Texture2D" uid="uid://knsfke26defc" path="res://Sprites/Tiles/Forbidden_Graveyard_2D_Platformer_Tileset_Platformer - Ground 02.png" id="rock_wall_top"]
 [ext_resource type="Texture2D" uid="uid://ciohjpdn4l80u" path="res://Sprites/Tiles/Forbidden_Graveyard_2D_Platformer_Tileset_Platformer - Ground 04.png" id="rock_wall_top_left"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/SeaWater.tscn" id="shared_sea"]
 [ext_resource type="Texture2D" uid="uid://c8elsh2imcekw" path="res://Resources/Levels/Grass_redraw.png" id="Texture_bank_edge_grass"]
 [ext_resource type="Texture2D" uid="uid://v0j0poxw372" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Rock 01.png" id="Texture_bank_edge_rock"]
 [ext_resource type="Texture2D" uid="uid://dxarauibeocma" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Platfromer/Forbidden_Graveyard_2D_Platformer_Tileset_Platformer - Ground Additional 02.png" id="underwater_ground_02"]
 [ext_resource type="Texture2D" uid="uid://c7atvhyfdqfyb" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Platfromer/Forbidden_Graveyard_2D_Platformer_Tileset_Platformer - Ground Additional 03.png" id="underwater_ground_03"]
 [ext_resource type="Texture2D" uid="uid://beud73l6que8h" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Platfromer/Forbidden_Graveyard_2D_Platformer_Tileset_Platformer - Ground Additional 04.png" id="underwater_ground_04"]
 [ext_resource type="Shader" uid="uid://cnug53n4onyj7" path="res://Scripts/Environment/wind_sway.gdshader" id="wind_sway_shader"]
-
-[ext_resource type="PackedScene" path="res://Scenes/Environment/SeaWater.tscn" id="shared_sea"]
+[ext_resource type="Texture2D" path="res://Resources/Lifts/wooden_lift/lift_shaft_cave.png" id="lift_shaft_cave"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_continuous_sky"]
 shader = ExtResource("graveyard_sky_shader")
@@ -149,6 +150,7 @@ shader_parameter/sway_speed = 2.4
 shader_parameter/sway_amplitude = 0.8
 shader_parameter/flame_enabled = true
 shader_parameter/flame_cutoff = 0.0
+shader_parameter/preserve_texture_color = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wind_flame"]
 shader = ExtResource("wind_sway_shader")
@@ -160,6 +162,7 @@ shader_parameter/sway_speed = 4.0
 shader_parameter/sway_amplitude = 0.25
 shader_parameter/flame_enabled = true
 shader_parameter/flame_cutoff = 0.0
+shader_parameter/preserve_texture_color = false
 
 [sub_resource type="Gradient" id="Gradient_torch_light"]
 offsets = PackedFloat32Array(0, 0.25, 1)
@@ -172,15 +175,6 @@ height = 256
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_wind_tree"]
-shader = ExtResource("wind_sway_shader")
-shader_parameter/preserve_texture_color = true
-shader_parameter/bend_base = 0.73
-shader_parameter/bend_height = 0.7
-shader_parameter/bend_amount = 0.035
-shader_parameter/sway_speed = 1.2
-shader_parameter/sway_amplitude = 0.55
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7blmt"]
 blend_mode = 1
@@ -383,6 +377,7 @@ shader_parameter/sway_speed = 2.0
 shader_parameter/sway_amplitude = 0.25
 shader_parameter/flame_enabled = true
 shader_parameter/flame_cutoff = 0.0
+shader_parameter/preserve_texture_color = false
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uraxg"]
 size = Vector2(66, 16)
@@ -838,7 +833,7 @@ size = Vector2(388, 256)
 size = Vector2(900, 258)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3nkxo"]
-size = Vector2(491, 125.522675)
+size = Vector2(491, 107.05236)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ladder_climb"]
 size = Vector2(46.758545, 143.87077)
@@ -914,6 +909,18 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wind_tree"]
+shader = ExtResource("wind_sway_shader")
+shader_parameter/wind_strength = 1.0
+shader_parameter/bend_base = 0.73
+shader_parameter/bend_height = 0.7
+shader_parameter/bend_amount = 0.035
+shader_parameter/sway_speed = 1.2
+shader_parameter/sway_amplitude = 0.55
+shader_parameter/flame_enabled = true
+shader_parameter/flame_cutoff = 0.0
+shader_parameter/preserve_texture_color = true
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1u6mt"]
 shader = ExtResource("57_c5j5y")
 shader_parameter/fog_color = Color(0.53602695, 0.7440277, 0.8538129, 0.21960784)
@@ -930,6 +937,7 @@ size = Vector2(117.760376, 116.62225)
 size = Vector2(613.5, 127.058784)
 
 [node name="OuterGraveyardMoonlit" type="Node2D" unique_id=1144784253]
+script = ExtResource("outer_camera")
 metadata/level_name = "Outer Graveyard"
 metadata/layout_version = "Version 1 - Moonlit Procession"
 metadata/campaign_next = "Forgotten Path"
@@ -968,8 +976,8 @@ position = Vector2(6721, 1415)
 
 [node name="Sprite2D" type="Sprite2D" parent="Level/UnderwaterRocks/Rock01" unique_id=2001554213]
 z_index = -2
-position = Vector2(-11, 0)
-scale = Vector2(1, 2.5)
+position = Vector2(-41, 0)
+scale = Vector2(1.46875, 2.5)
 texture = ExtResource("bank_ground_06")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/UnderwaterRocks/Rock01" unique_id=934356228]
@@ -1944,51 +1952,51 @@ metadata/editable_background_asset = true
 
 [node name="FogBand_1250" type="Sprite2D" parent="Level/ExistingAssetShowcase" unique_id=1910811575]
 z_index = -3
-position = Vector2(1229.3257, 646.5183)
+position = Vector2(1282.7004, 650.2724)
 scale = Vector2(1.9140625, 0.375)
 texture = SubResource("GradientTexture2D_wh1vr")
 metadata/fog_origin = Vector2(1250, 648)
-metadata/fog_phase = 3.7952165435610232
+metadata/fog_phase = 1.2934260333039302
 metadata/fog_speed = 0.04
 metadata/editable_background_asset = true
 
 [node name="FogBand_2280" type="Sprite2D" parent="Level/ExistingAssetShowcase" unique_id=536101546]
 z_index = 1
-position = Vector2(2296.4053, 676.3587)
+position = Vector2(2280.5603, 675.55756)
 scale = Vector2(2.3046875, 0.453125)
 texture = SubResource("GradientTexture2D_edxbf")
 metadata/fog_origin = Vector2(2280, 676)
-metadata/fog_phase = 2.6380800938062277
+metadata/fog_phase = 3.125108959189906
 metadata/fog_speed = 0.055
 metadata/editable_background_asset = true
 
 [node name="FogBand_3820" type="Sprite2D" parent="Level/ExistingAssetShowcase" unique_id=1175969481]
 z_index = -3
-position = Vector2(3806.7542, 631.8951)
+position = Vector2(3818.0244, 630.11865)
 scale = Vector2(2.109375, 0.40625)
 texture = SubResource("GradientTexture2D_847sm")
 metadata/fog_origin = Vector2(3820, 633)
-metadata/fog_phase = 3.5417759579161023
+metadata/fog_phase = 6.225048777659004
 metadata/fog_speed = 0.045
 metadata/editable_background_asset = true
 
 [node name="FogBand_5200" type="Sprite2D" parent="Level/ExistingAssetShowcase" unique_id=1216799625]
 z_index = 1
-position = Vector2(5213.4575, 540.2001)
+position = Vector2(5228.937, 541.1761)
 scale = Vector2(1.9140625, 0.46875)
 texture = SubResource("GradientTexture2D_s2tut")
 metadata/fog_origin = Vector2(5200, 540)
-metadata/fog_phase = 2.7346395081615067
+metadata/fog_phase = 2.123546396365657
 metadata/fog_speed = 0.06
 metadata/editable_background_asset = true
 
 [node name="FogBand_6200" type="Sprite2D" parent="Level/ExistingAssetShowcase" unique_id=1837574011]
 z_index = -3
-position = Vector2(6221.367, 495.64496)
+position = Vector2(6198.6484, 492.12723)
 scale = Vector2(1.7578125, 0.421875)
 texture = SubResource("GradientTexture2D_e6gix")
 metadata/fog_origin = Vector2(6200, 495)
-metadata/fog_phase = 2.4620312363814567
+metadata/fog_phase = 6.243426033303981
 metadata/fog_speed = 0.04
 metadata/editable_background_asset = true
 
@@ -2820,14 +2828,6 @@ texture_filter = 1
 position = Vector2(3136, 940)
 texture = ExtResource("19_gj544")
 
-[node name="Span01_RockDetail_06" type="Sprite2D" parent="Level/DeepGroundVisuals" unique_id=1368689212]
-self_modulate = Color(1, 1, 1, 0.72)
-z_index = 1
-texture_filter = 1
-position = Vector2(3136, 940)
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("25_u0vqy")
-
 [node name="Span01_Tile_07_00" type="Sprite2D" parent="Level/DeepGroundVisuals" unique_id=1895083120]
 texture_filter = 1
 position = Vector2(3264, 940)
@@ -3007,14 +3007,6 @@ texture = ExtResource("17_wlg5c")
 texture_filter = 1
 position = Vector2(6080, 1196)
 texture = ExtResource("18_amn2u")
-
-[node name="Span04_RockDetail_02" type="Sprite2D" parent="Level/DeepGroundVisuals" unique_id=1319436152]
-self_modulate = Color(1, 1, 1, 0.72)
-z_index = 1
-texture_filter = 1
-position = Vector2(6080, 1196)
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("20_8e665")
 
 [node name="Span04_Tile_03_00" type="Sprite2D" parent="Level/DeepGroundVisuals" unique_id=1833026132]
 texture_filter = 1
@@ -3259,7 +3251,16 @@ texture = ExtResource("18_amn2u")
 [node name="HeavenGround" type="StaticBody2D" parent="Level" unique_id=1723567836]
 position = Vector2(6144, 448)
 
+[node name="LiftShaftCave" type="Sprite2D" parent="Level" unique_id=1777000101]
+z_index = -2
+texture_filter = 1
+position = Vector2(5232, 878)
+scale = Vector2(2, 2)
+texture = ExtResource("lift_shaft_cave")
+centered = false
+
 [node name="WoodenLiftPixel" type="Sprite2D" parent="Level" unique_id=1080939645]
+self_modulate = Color(1, 1, 1, 0)
 position = Vector2(5501, 851)
 scale = Vector2(0.7127393, 0.66322637)
 texture = ExtResource("28_1w3in")
@@ -3267,27 +3268,27 @@ script = ExtResource("lift_descent")
 bottom_scene = "res://Scenes/cemetery_road.tscn"
 metadata/_edit_group_ = true
 
-[node name="FixedSupports" type="Node2D" parent="Level/WoodenLiftPixel"]
+[node name="FixedSupports" type="Node2D" parent="Level/WoodenLiftPixel" unique_id=2138704191]
 
-[node name="LeftSupport" type="Node2D" parent="Level/WoodenLiftPixel/FixedSupports"]
+[node name="LeftSupport" type="Node2D" parent="Level/WoodenLiftPixel/FixedSupports" unique_id=1867441462]
 
-[node name="RightSupport" type="Node2D" parent="Level/WoodenLiftPixel/FixedSupports"]
+[node name="RightSupport" type="Node2D" parent="Level/WoodenLiftPixel/FixedSupports" unique_id=1009519396]
 
-[node name="Cables" type="Node2D" parent="Level/WoodenLiftPixel"]
+[node name="Cables" type="Node2D" parent="Level/WoodenLiftPixel" unique_id=1578236291]
 z_index = 1
 
-[node name="FixedForeground" type="Node2D" parent="Level/WoodenLiftPixel"]
+[node name="FixedForeground" type="Node2D" parent="Level/WoodenLiftPixel" unique_id=1306468221]
 z_index = 3
 
 [node name="StaticBody2D" type="AnimatableBody2D" parent="Level/WoodenLiftPixel" unique_id=241884668]
 z_index = 2
 
-[node name="PlatformArt" type="Node2D" parent="Level/WoodenLiftPixel/StaticBody2D"]
+[node name="PlatformArt" type="Node2D" parent="Level/WoodenLiftPixel/StaticBody2D" unique_id=1497301500]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level/WoodenLiftPixel/StaticBody2D" unique_id=831109886]
 z_index = -100
-position = Vector2(-1, 198.46167)
-scale = Vector2(0.9999999, 1)
+position = Vector2(-1.0004883, 175.6565)
+scale = Vector2(1.0000001, 1)
 shape = SubResource("RectangleShape2D_3nkxo")
 
 [node name="Ladder" type="Area2D" parent="Level" unique_id=841875176]
@@ -3358,7 +3359,7 @@ texture = ExtResource("18_k753e")
 [node name="TeachingCottage" type="Node2D" parent="Decorations/BackLayer" unique_id=1957465745]
 modulate = Color(0.78, 0.82, 0.92, 0.96)
 z_index = -5
-position = Vector2(794, 628.00003)
+position = Vector2(794, 628)
 scale = Vector2(0.23, 0.23)
 
 [node name="Windows" type="Node2D" parent="Decorations/BackLayer/TeachingCottage" unique_id=1745232561]
@@ -3730,6 +3731,7 @@ one_shot = true
 z_index = 10
 position = Vector2(280, 668)
 script = ExtResource("39_djj6u")
+ground_visual_inset = 7.0
 jump_sound = ExtResource("40_h1b5i")
 run_sound = ExtResource("41_tuktd")
 attack_sound = ExtResource("42_2a70d")
@@ -3757,14 +3759,13 @@ position = Vector2(-2, 25)
 scale = Vector2(0.22, 0.22)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1225183419]
-position = Vector2(2, -100)
-zoom = Vector2(1.5, 1.5)
+position = Vector2(0, -60)
+zoom = Vector2(1.9, 1.9)
+process_callback = 0
 limit_left = -9
 limit_top = -119
 limit_right = 8600
 limit_bottom = 1241
-position_smoothing_enabled = true
-position_smoothing_speed = 7.0
 
 [node name="PlayerHUD" type="CanvasLayer" parent="." unique_id=1158069440]
 process_mode = 3
@@ -3909,7 +3910,7 @@ scale = Vector2(1, 0.7937499)
 texture = ExtResource("58_aonbx")
 
 [node name="TerrainRedraw" type="Sprite2D" parent="." unique_id=1241038774]
-position = Vector2(442, 703)
+position = Vector2(490, 703)
 texture = ExtResource("59_ibml5")
 
 [node name="TreeRedraw" type="Sprite2D" parent="." unique_id=1133519571]
@@ -3919,7 +3920,7 @@ position = Vector2(91, 551)
 texture = ExtResource("60_hk8g7")
 
 [node name="TerrainRedraw2" type="Sprite2D" parent="." unique_id=128462677]
-position = Vector2(120, 702)
+position = Vector2(50, 702)
 texture = ExtResource("59_ibml5")
 
 [node name="Grass2Redraw" type="Sprite2D" parent="." unique_id=1442651166]
@@ -4014,3 +4015,18 @@ position = Vector2(4443, 816.45447)
 rotation = -2.1816616
 scale = Vector2(1.36413, 1.0574143)
 texture = ExtResource("bank_ground_06")
+
+[node name="PlatformTrees" type="Node2D" parent="Level" unique_id=1690571865]
+z_index = -3
+
+[node name="PlatformTreeWest" type="Sprite2D" parent="Level/PlatformTrees" unique_id=1271165722]
+texture_filter = 1
+position = Vector2(7560, 61)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("60_hk8g7")
+
+[node name="PlatformTreeEast" type="Sprite2D" parent="Level/PlatformTrees" unique_id=286699713]
+texture_filter = 1
+position = Vector2(8166, 81)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("15_ip4fc")

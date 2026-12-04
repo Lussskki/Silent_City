@@ -47,6 +47,7 @@ var graphics_fps_index := 0
 var graphics_fullscreen_transitioning := false
 var graphics_borderless_fullscreen := false
 
+var embedded_layout := false
 var runtime_ready := false
 var page_ready := false
 
@@ -283,6 +284,10 @@ func _ensure_page(pages: Control) -> void:
 
 func _update_graphics_page_offset() -> void:
 	if not graphics_page:
+		return
+	if embedded_layout:
+		graphics_page.offset_top = 0.0
+		graphics_page.offset_bottom = 0.0
 		return
 
 	var viewport_height := int(get_viewport().get_visible_rect().size.y)
@@ -745,7 +750,7 @@ func _load_graphics_settings() -> void:
 			config.get_value(
 				"graphics",
 				"fps_index",
-				0
+				_find_graphics_fps_index(60)
 			)
 		),
 		0,

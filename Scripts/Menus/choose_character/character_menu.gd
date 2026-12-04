@@ -1,5 +1,7 @@
 extends Node
 
+const PurchasedUI = preload("res://Scripts/Menus/purchased_ui_theme.gd")
+
 # Character Select is isolated from main_menu.gd.
 # The module is loaded only when Character Select is actually opened.
 # All character cards are prepared synchronously BEFORE the page is shown,
@@ -466,26 +468,17 @@ func _fix_character_action_button_sizes() -> void:
 		)
 
 
-func _apply_character_card_sprite(
-	card: PanelContainer,
-	texture_path: String
-) -> void:
-	if not card or not ResourceLoader.exists(texture_path):
+func _apply_character_card_sprite(card: PanelContainer, _texture_path: String) -> void:
+	if not card:
 		return
-
-	var texture := _load_character_card_texture(texture_path)
-	if not texture:
-		return
-
 	card.custom_minimum_size = CHARACTER_CARD_SIZE
-
-	var style := StyleBoxTexture.new()
-	style.texture = texture
-	card.add_theme_stylebox_override("panel", style)
-
+	PurchasedUI.apply_panel(card)
 	var box := card.get_node_or_null("Box") as VBoxContainer
 	if box:
 		box.add_theme_constant_override("separation", 2)
+	var name_label := card.get_node_or_null("Box/Name") as Label
+	if name_label:
+		name_label.add_theme_color_override("font_color",Color(1.0,0.91,0.8))
 
 
 func _load_character_card_texture(texture_path: String) -> Texture2D:
@@ -525,31 +518,11 @@ func _load_character_card_texture(texture_path: String) -> Texture2D:
 func _apply_flat_text_button(button: Button) -> void:
 	if not button:
 		return
-
-	var empty := StyleBoxEmpty.new()
-
-	button.add_theme_stylebox_override("normal", empty)
-	button.add_theme_stylebox_override("hover", empty)
-	button.add_theme_stylebox_override("pressed", empty)
-	button.add_theme_stylebox_override("disabled", empty)
-	button.add_theme_stylebox_override("focus", empty)
-
-	button.add_theme_color_override(
-		"font_color",
-		Color(0.94, 0.98, 1.0, 1.0)
-	)
-	button.add_theme_color_override(
-		"font_hover_color",
-		Color(0.78, 1.0, 0.94, 1.0)
-	)
-	button.add_theme_color_override(
-		"font_pressed_color",
-		Color(0.62, 0.88, 0.82, 1.0)
-	)
-	button.add_theme_color_override(
-		"font_disabled_color",
-		Color(0.58, 0.66, 0.68, 0.9)
-	)
+	PurchasedUI.apply_button(button,Vector2(0,34))
+	button.add_theme_font_size_override("font_size",18)
+	# The compact "focus" style is only a thin edge and is nearly invisible;
+	# show keyboard/gamepad focus like hover so arrow navigation is visible.
+	button.add_theme_stylebox_override("focus", PurchasedUI.button_style("hover", true))
 
 
 func _layout_character_page() -> void:

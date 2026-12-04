@@ -92,13 +92,18 @@ func _build_graves_and_enemies() -> void:
 		var grave := _create_grave(index, grave_offsets[index])
 		graves.append(grave)
 		var kind := String(enemy_kinds[index])
+		var enemy_name := "%s_%02d" % [kind.capitalize().replace(" ", ""), index + 1]
+		if _is_enemy_remembered_dead(enemy_name):
+			# Killed earlier in this run: the grave stays, the skeleton does not rise again.
+			enemies.append(null)
+			continue
 		var scene_path := String(ENEMY_SCENES.get(kind, ENEMY_SCENES["zombie"]))
 		var packed := load(scene_path) as PackedScene
 		if packed == null:
 			push_error("Missing story enemy scene: %s" % scene_path)
 			continue
 		var enemy := packed.instantiate()
-		enemy.name = "%s_%02d" % [kind.capitalize().replace(" ", ""), index + 1]
+		enemy.name = enemy_name
 		enemy.position = grave_offsets[index]
 		add_child(enemy)
 		if enemy.has_signal("defeated"):
@@ -118,7 +123,20 @@ func _create_grave(index: int, grave_offset: Vector2) -> Sprite2D:
 	return grave
 
 
+func _is_enemy_remembered_dead(enemy_name: String) -> bool:
+	var settings := get_node_or_null("/root/GameSettings")
+	if settings == null or not settings.has_method("enemy_persist_key"):
+		return false
+	var key := String(settings.call("enemy_persist_key", self, enemy_name))
+	return bool(settings.call("is_enemy_key_defeated", key))
+
+
 func _awaken_next_enemy() -> void:
+	# Skip graves whose skeleton was already killed earlier in this run.
+	while next_enemy_index < enemies.size() and not is_instance_valid(enemies[next_enemy_index]):
+		next_enemy_index += 1
+	if next_enemy_index >= enemies.size():
+		return
 	var index := next_enemy_index
 	next_enemy_index += 1
 	active_enemy_count += 1

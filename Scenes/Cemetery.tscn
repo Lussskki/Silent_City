@@ -1,0 +1,4521 @@
+[gd_scene format=3 uid="uid://dq12vfqjt0yua"]
+
+[ext_resource type="Script" uid="uid://bhmdx8plshrcd" path="res://Scripts/Environment/cemetery_background.gd" id="1_v51sb"]
+[ext_resource type="Texture2D" uid="uid://ckh4ied50qpwq" path="res://Sprites/Graveyard/GraveyardTileset/png/Tiles/Tile (2).png" id="5_0mpmd"]
+[ext_resource type="Texture2D" uid="uid://bg86xxyb0smic" path="res://Sprites/Graveyard/GraveyardTileset/png/Tiles/Tile (6).png" id="9_c5j5y"]
+[ext_resource type="Texture2D" uid="uid://8yrcwyvfb56w" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Bush 01.png" id="12_wenad"]
+[ext_resource type="Texture2D" uid="uid://b6gunm12fhhtj" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Tree 01.png" id="15_ip4fc"]
+[ext_resource type="Texture2D" uid="uid://dacpwdhe0e4xm" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Lantern.png" id="16_6e1lm"]
+[ext_resource type="Texture2D" uid="uid://cgfskn0r7ju1" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Fence 01.png" id="17_qil01"]
+[ext_resource type="Texture2D" uid="uid://dou7nb66xjg6d" path="res://Sprites/Tiles/Tile (10).png" id="17_wlg5c"]
+[ext_resource type="Texture2D" uid="uid://b72j7k1ufylki" path="res://Sprites/Tiles/Tile (8).png" id="18_amn2u"]
+[ext_resource type="Texture2D" uid="uid://cng13rabpcchy" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Fence 02.png" id="18_k753e"]
+[ext_resource type="Texture2D" uid="uid://h74kenl6mt1n" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Tree 02.png" id="19_1w3in"]
+[ext_resource type="Texture2D" uid="uid://d4mcu6qxk2ejp" path="res://Sprites/Tiles/Tile (5).png" id="19_gj544"]
+[ext_resource type="Texture2D" uid="uid://b8agm8yfofok0" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Rock 02.png" id="19_whhd7"]
+[ext_resource type="Texture2D" uid="uid://dmjwdeo0hm1s5" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Bone.png" id="20_1gjcc"]
+[ext_resource type="Texture2D" uid="uid://csa0jqjx3e76x" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Crypt.png" id="20_pfu5p"]
+[ext_resource type="Texture2D" uid="uid://dmk1oo154jqne" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Bush 02.png" id="21_uraxg"]
+[ext_resource type="Texture2D" uid="uid://tg56f5g173hu" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Rock 04.png" id="24_738wq"]
+[ext_resource type="Texture2D" uid="uid://chw526e0wyb6g" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Stone fence 02.png" id="25_lftyp"]
+[ext_resource type="Texture2D" uid="uid://b5v2lypec8huw" path="res://Resources/Lifts/wooden_lift/wooden_lift_pixel.png" id="28_1w3in"]
+[ext_resource type="Texture2D" uid="uid://bkwtfdjwobqkd" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Headstone 01.png" id="28_tvjuj"]
+[ext_resource type="Texture2D" uid="uid://dgxfp6v186cas" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Headstone 02.png" id="30_fukak"]
+[ext_resource type="Texture2D" uid="uid://b7l5e2bivhoeg" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Fire.png" id="30_m3ixb"]
+[ext_resource type="Texture2D" uid="uid://i4hx75wwgh4q" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Skull.png" id="31_u0vqy"]
+[ext_resource type="Texture2D" uid="uid://bfxj7lpk38ae5" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Coffin.png" id="32_0e5vl"]
+[ext_resource type="Texture2D" uid="uid://b0leelmpxlv8n" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Headstone 03.png" id="34_nx30a"]
+[ext_resource type="Texture2D" uid="uid://bh710g0wvj04h" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Signpost 01.png" id="36_tthmt"]
+[ext_resource type="Texture2D" uid="uid://dlryk6235kja8" path="res://Sprites/Graveyard/GraveyardTileset/png/Tiles/Tile (1).png" id="37_6muqy"]
+[ext_resource type="Script" uid="uid://bv4mg2gyiqjdd" path="res://Characters/Active_Players/Player/player.gd" id="39_djj6u"]
+[ext_resource type="Texture2D" uid="uid://djunsxsjbsne6" path="res://Sprites/Graveyard/GraveyardTileset/png/Tiles/Tile (3).png" id="39_hxk04"]
+[ext_resource type="AudioStream" uid="uid://cc4bk6fml4q3f" path="res://Resources/character_voices/30_Jump_03.wav" id="40_h1b5i"]
+[ext_resource type="AudioStream" uid="uid://c08ej7uefog0c" path="res://Resources/character_voices/03_Step_grass_03.wav" id="41_tuktd"]
+[ext_resource type="AudioStream" uid="uid://mwsvtdp6gbby" path="res://Resources/character_voices/56_Attack_03.wav" id="42_2a70d"]
+[ext_resource type="AudioStream" uid="uid://6qw52k8gxjdf" path="res://Resources/character_voices/61_Hit_03.wav" id="43_5b677"]
+[ext_resource type="AudioStream" uid="uid://jc86kj4mpjrm" path="res://Resources/character_voices/45_Landing_01.wav" id="44_srpt6"]
+[ext_resource type="Script" uid="uid://f3kytvyw6lfm" path="res://Scripts/runtime_hud.gd" id="46_ibsnp"]
+[ext_resource type="Texture2D" uid="uid://bgnq7npmjdtwu" path="res://Sprites/Hud/drawn_health_bar_empty_small.png" id="47_n2pes"]
+[ext_resource type="Texture2D" uid="uid://c7gq7cft7nemx" path="res://Sprites/Hud/drawn_health_bar_fill_small.png" id="48_l8tr1"]
+[ext_resource type="Texture2D" uid="uid://c2ev38mwbo8nv" path="res://Sprites/Hud/drawn_power_bar_empty_small.png" id="49_wenad"]
+[ext_resource type="Texture2D" uid="uid://on57v5ad1axp" path="res://Sprites/Hud/drawn_power_bar_fill_small.png" id="50_55jme"]
+[ext_resource type="Texture2D" uid="uid://dy14viarf88gg" path="res://Sprites/Hud/hud_lives_label_small.png" id="51_whhd7"]
+[ext_resource type="Script" uid="uid://qa4psfabpwiq" path="res://Scripts/sagging_bridge.gd" id="br_12_hk8g7"]
+[ext_resource type="Texture2D" uid="uid://b8ags3khxygdf" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Platfromer/Forbidden_Graveyard_2D_Platformer_Tileset_Platformer - Bridge Part 01.png" id="br_13_1su6u"]
+[ext_resource type="Texture2D" uid="uid://73va7sklld5n" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Platfromer/Forbidden_Graveyard_2D_Platformer_Tileset_Platformer - Bridge Part 02.png" id="br_14_4ko12"]
+[ext_resource type="Script" uid="uid://c8or26v0ouen6" path="res://Scripts/kill_zone.gd" id="br_kill_zone"]
+[ext_resource type="Script" uid="uid://bhcix67n7vfxw" path="res://Scripts/Enemies/grave_encounter.gd" id="cem_grave_encounter"]
+[ext_resource type="Texture2D" uid="uid://d3jndn03bv2re" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Platfromer/Forbidden_Graveyard_2D_Platformer_Tileset_Platformer - Brick 01.png" id="gate_brick1"]
+[ext_resource type="Texture2D" uid="uid://by0hresyttofm" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Platfromer/Forbidden_Graveyard_2D_Platformer_Tileset_Platformer - Brick 02.png" id="gate_brick2"]
+[ext_resource type="Texture2D" uid="uid://dyoqem8vd204d" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Environment/Forbidden_Graveyard_2D_Platformer_Tileset_Environment - Signpost 05.png" id="gate_sign"]
+[ext_resource type="Texture2D" uid="uid://bqqmktx5642bl" path="res://Sprites/Graveyard/GraveyardTileset_second/PNG/Platfromer/Forbidden_Graveyard_2D_Platformer_Tileset_Platformer - Stone.png" id="gate_stone"]
+[ext_resource type="Texture2D" uid="uid://b13dgryy3nrtd" path="res://Sprites/Background/Forbidden_Graveyard_sky_only.png" id="graveyard_sky"]
+[ext_resource type="Shader" uid="uid://bqgaiqhoeati8" path="res://Scripts/Environment/graveyard_sky.gdshader" id="graveyard_sky_shader"]
+[ext_resource type="Texture2D" uid="uid://h1e6idiquten" path="res://Sprites/Graveyard/CemeteryHill/cemetery_hill.png" id="hill_art"]
+[ext_resource type="Script" uid="uid://doerni7xqcsc" path="res://Scripts/wooden_lift.gd" id="lift_descent"]
+[ext_resource type="Texture2D" uid="uid://ceqdknnaq7kou" path="res://Resources/Levels/Tree_redraw.png" id="lift_tree"]
+[ext_resource type="Script" uid="uid://d6eonml4julm" path="res://Scripts/Environment/lookout_point.gd" id="lookout_script"]
+[ext_resource type="Script" uid="uid://du6b78lew0fmv" path="res://Scripts/outer_graveyard_camera.gd" id="outer_camera"]
+[ext_resource type="Texture2D" uid="uid://u8hd8a0qbwi8" path="res://Resources/Levels/Stones_redraw.png" id="road_stones"]
+[ext_resource type="Texture2D" uid="uid://bm5wbbhvyfrdy" path="res://Sprites/Tiles/Forbidden_Graveyard_2D_Platformer_Tileset_Platformer - Ground 06.png" id="rock_wall_fill"]
+[ext_resource type="Texture2D" uid="uid://km1leb24dtu1" path="res://Sprites/Tiles/Forbidden_Graveyard_2D_Platformer_Tileset_Platformer - Ground 09.png" id="rock_wall_left"]
+[ext_resource type="Texture2D" uid="uid://knsfke26defc" path="res://Sprites/Tiles/Forbidden_Graveyard_2D_Platformer_Tileset_Platformer - Ground 02.png" id="rock_wall_top"]
+[ext_resource type="Texture2D" uid="uid://ciohjpdn4l80u" path="res://Sprites/Tiles/Forbidden_Graveyard_2D_Platformer_Tileset_Platformer - Ground 04.png" id="rock_wall_top_left"]
+[ext_resource type="Texture2D" uid="uid://cahv85g138x7f" path="res://Sprites/Crystal Caves/PNG/Environment/Crystal_Caves_Forest_2D_Platformer_Tileset_Environment - Crystal 02.png" id="shaft_crystal"]
+[ext_resource type="Texture2D" uid="uid://lmkonwyvei0b" path="res://Sprites/Crystal Caves/PNG/Environment/Crystal_Caves_Forest_2D_Platformer_Tileset_Environment - Crystal pile 01.png" id="shaft_pile"]
+[ext_resource type="AudioStream" uid="uid://d2ejr3yssd717" path="res://Resources/character_voices/08_Step_rock_02.wav" id="stone_gate_rumble"]
+[ext_resource type="Script" uid="uid://c5q1bg8hctv8l" path="res://Scripts/Environment/stone_gate.gd" id="stone_gate_script"]
+[ext_resource type="Texture2D" uid="uid://b60ux64gvoj7" path="res://Sprites/Tiles/Forbidden_Graveyard_2D_Platformer_Tileset_Platformer - Wooden Box.png" id="upper_crate"]
+[ext_resource type="Texture2D" uid="uid://byhf26e5psi4q" path="res://Sprites/Tiles/Forbidden_Graveyard_2D_Platformer_Tileset_Platformer - Ladder.png" id="upper_ladder"]
+[ext_resource type="Shader" uid="uid://cnug53n4onyj7" path="res://Scripts/Environment/wind_sway.gdshader" id="wind_sway_shader"]
+[ext_resource type="Texture2D" uid="uid://dgvkxkmv8t7mr" path="res://Sprites/Graveyard/ZoneA_Ledges/a_cap_left.png" id="za_a_cap_left"]
+[ext_resource type="Texture2D" uid="uid://csnovlhvebpjg" path="res://Sprites/Graveyard/ZoneA_Ledges/a_cap_left_broken.png" id="za_a_cap_left_broken"]
+[ext_resource type="Texture2D" uid="uid://bpfsh4pignb72" path="res://Sprites/Graveyard/ZoneA_Ledges/a_mid.png" id="za_a_mid"]
+[ext_resource type="Texture2D" uid="uid://dr21gc4cjeuop" path="res://Sprites/Graveyard/ZoneA_Ledges/a_mid_broken.png" id="za_a_mid_broken"]
+[ext_resource type="Texture2D" uid="uid://c6d0mh76svb0l" path="res://Sprites/Graveyard/ZoneA_Ledges/a_mid_broken_b.png" id="za_a_mid_broken_b"]
+[ext_resource type="Texture2D" uid="uid://mle50ff48pyc" path="res://Sprites/Graveyard/ZoneA_Ledges/a_mid_ribs.png" id="za_a_mid_ribs"]
+[ext_resource type="Texture2D" uid="uid://ddsjln2a2xkh1" path="res://Sprites/Graveyard/ZoneA_Ledges/a_mid_skull.png" id="za_a_mid_skull"]
+[ext_resource type="Texture2D" uid="uid://dafx02og2tf35" path="res://Sprites/Graveyard/ZoneA_Ledges/a_single.png" id="za_a_single"]
+[ext_resource type="Texture2D" uid="uid://25l5ec8vysr6" path="res://Sprites/Graveyard/ZoneA_Ledges/a_single_broken.png" id="za_a_single_broken"]
+[ext_resource type="Texture2D" uid="uid://bcpfs58idbhyy" path="res://Sprites/Graveyard/ZoneA_Ledges/a_single_broken_b.png" id="za_a_single_broken_b"]
+[ext_resource type="Texture2D" uid="uid://chqfp6a8m8i87" path="res://Sprites/Graveyard/ZoneB_Ledges/ledge_broken_a.png" id="zb_br_a"]
+[ext_resource type="Texture2D" uid="uid://bnyvcreei7sk4" path="res://Sprites/Graveyard/ZoneB_Ledges/ledge_broken_b.png" id="zb_br_b"]
+[ext_resource type="Texture2D" uid="uid://bnwgfo1glk2u7" path="res://Sprites/Graveyard/ZoneB_Ledges/ledge_broken_c.png" id="zb_br_c"]
+[ext_resource type="Texture2D" uid="uid://bbpoc3vxfk7h0" path="res://Sprites/Graveyard/ZoneB_Ledges/arena_cap_left.png" id="zb_cap"]
+[ext_resource type="Texture2D" uid="uid://dsmy6m1gje7ev" path="res://Sprites/Graveyard/ZoneB_Ledges/arena_cap_left_broken.png" id="zb_cap_br"]
+[ext_resource type="Texture2D" uid="uid://6wckh8i5b0qi" path="res://Sprites/Graveyard/ZoneB_Ledges/arena_mid.png" id="zb_mid"]
+[ext_resource type="Texture2D" uid="uid://cqrhfkesksbuk" path="res://Sprites/Graveyard/ZoneB_Ledges/arena_mid_broken.png" id="zb_mid_br"]
+[ext_resource type="Texture2D" uid="uid://d08k4sh35jmac" path="res://Sprites/Graveyard/ZoneB_Ledges/ledge_whole.png" id="zb_whole"]
+[ext_resource type="Texture2D" path="res://Resources/Lifts/wooden_lift/lift_shaft_cemetery.png" id="lift_shaft_cemetery"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_continuous_sky"]
+shader = ExtResource("graveyard_sky_shader")
+shader_parameter/sky_texture = ExtResource("graveyard_sky")
+shader_parameter/sky_origin = Vector2(400, 284)
+shader_parameter/art_scale = 0.75
+shader_parameter/moon_vertical_offset = -64.0
+shader_parameter/lower_cloud_scroll = Vector2(0.65, 0.85)
+shader_parameter/upper_cloud_scroll = Vector2(0.35, 0.65)
+shader_parameter/cloud_wind_speed = 4.0
+shader_parameter/time_sky_top = Color(0.196, 0.157, 0.247, 1)
+shader_parameter/time_sky_bottom = Color(0.396, 0.333, 0.447, 1)
+shader_parameter/time_sky_blend = 0.0
+
+[sub_resource type="RectangleShape2D" id="CemeteryShape_ArrivalBank"]
+size = Vector2(528, 492)
+
+[sub_resource type="RectangleShape2D" id="CemeteryShape_LiftPitFloor"]
+size = Vector2(350, 272)
+
+[sub_resource type="RectangleShape2D" id="CemeteryShape_ApproachAndArena"]
+size = Vector2(2688, 492)
+
+[sub_resource type="RectangleShape2D" id="CemeteryShape_WestBoundary"]
+size = Vector2(140, 1948)
+
+[sub_resource type="RectangleShape2D" id="CemeteryShape_EastBoundary"]
+size = Vector2(140, 1948)
+
+[sub_resource type="RectangleShape2D" id="br_arena_east"]
+size = Vector2(896, 492)
+
+[sub_resource type="RectangleShape2D" id="DarkRoadShape"]
+size = Vector2(3328, 424)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3nkxo"]
+size = Vector2(491, 125.522675)
+
+[sub_resource type="Gradient" id="Gradient_torch_light"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.4, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture_torch_light"]
+gradient = SubResource("Gradient_torch_light")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wind_flame"]
+shader = ExtResource("wind_sway_shader")
+shader_parameter/wind_strength = 1.0
+shader_parameter/bend_base = 0.46
+shader_parameter/bend_height = 0.46
+shader_parameter/bend_amount = 0.07
+shader_parameter/sway_speed = 4.0
+shader_parameter/sway_amplitude = 0.25
+shader_parameter/flame_enabled = true
+shader_parameter/flame_cutoff = 0.0
+shader_parameter/preserve_texture_color = false
+
+[sub_resource type="RectangleShape2D" id="LookoutShape"]
+size = Vector2(260, 110)
+
+[sub_resource type="RectangleShape2D" id="UpperShape_256x16"]
+size = Vector2(256, 16)
+
+[sub_resource type="RectangleShape2D" id="UpperShape_640x16"]
+size = Vector2(640, 16)
+
+[sub_resource type="RectangleShape2D" id="UpperShape_128x16"]
+size = Vector2(128, 16)
+
+[sub_resource type="RectangleShape2D" id="UpperShape_768x16"]
+size = Vector2(768, 16)
+
+[sub_resource type="RectangleShape2D" id="UpperShape_48x256"]
+size = Vector2(48, 256)
+
+[sub_resource type="RectangleShape2D" id="UpperShape_44x44"]
+size = Vector2(44, 44)
+
+[sub_resource type="RectangleShape2D" id="UpperShape_48x600"]
+size = Vector2(48, 572)
+
+[sub_resource type="RectangleShape2D" id="br_RectangleShape2D_uraxg"]
+size = Vector2(66, 16)
+
+[sub_resource type="RectangleShape2D" id="br_RectangleShape2D_ub0fu"]
+size = Vector2(66, 16)
+
+[sub_resource type="RectangleShape2D" id="br_RectangleShape2D_738wq"]
+size = Vector2(66, 16)
+
+[sub_resource type="RectangleShape2D" id="br_RectangleShape2D_lftyp"]
+size = Vector2(66, 16)
+
+[sub_resource type="RectangleShape2D" id="br_RectangleShape2D_ga476"]
+size = Vector2(66, 16)
+
+[sub_resource type="RectangleShape2D" id="br_RectangleShape2D_vf3go"]
+size = Vector2(66, 16)
+
+[sub_resource type="RectangleShape2D" id="br_RectangleShape2D_1k0py"]
+size = Vector2(66, 16)
+
+[sub_resource type="RectangleShape2D" id="br_RectangleShape2D_coe7x"]
+size = Vector2(66, 16)
+
+[sub_resource type="RectangleShape2D" id="br_RectangleShape2D_bridge_trigger"]
+size = Vector2(592, 150)
+
+[sub_resource type="Animation" id="br_Animation_53h3j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BridgeDeck:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BridgeDeck/Plank_00:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(32, -14)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BridgeDeck/Plank_00:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.035]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BridgeDeck/Plank_01:position")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(96, -11)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("BridgeDeck/Plank_01:rotation")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.028]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("BridgeDeck/Plank_02:position")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(160, -7)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("BridgeDeck/Plank_02:rotation")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.018]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("BridgeDeck/Plank_03:position")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(224, -4)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("BridgeDeck/Plank_03:rotation")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.006]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("BridgeDeck/Plank_04:position")
+tracks/9/interp = 2
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(288, -4)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("BridgeDeck/Plank_04:rotation")
+tracks/10/interp = 2
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.006]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("BridgeDeck/Plank_05:position")
+tracks/11/interp = 2
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(352, -7)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("BridgeDeck/Plank_05:rotation")
+tracks/12/interp = 2
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.018]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("BridgeDeck/Plank_06:position")
+tracks/13/interp = 2
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(416, -11)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("BridgeDeck/Plank_06:rotation")
+tracks/14/interp = 2
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.028]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("BridgeDeck/Plank_07:position")
+tracks/15/interp = 2
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(480, -14)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("BridgeDeck/Plank_07:rotation")
+tracks/16/interp = 2
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.035]
+}
+
+[sub_resource type="Animation" id="br_Animation_nx30a"]
+length = 0.42
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BridgeDeck:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BridgeDeck/Plank_00:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.42),
+"transitions": PackedFloat32Array(1, 0.55),
+"update": 0,
+"values": [Vector2(32, -14), Vector2(32, -14)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BridgeDeck/Plank_00:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.42),
+"transitions": PackedFloat32Array(1, 0.55),
+"update": 0,
+"values": [0.035, 0.08]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BridgeDeck/Plank_01:position")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.42),
+"transitions": PackedFloat32Array(1, 0.55),
+"update": 0,
+"values": [Vector2(96, -11), Vector2(96, -4)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("BridgeDeck/Plank_01:rotation")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.42),
+"transitions": PackedFloat32Array(1, 0.55),
+"update": 0,
+"values": [0.028, 0.065]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("BridgeDeck/Plank_02:position")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.42),
+"transitions": PackedFloat32Array(1, 0.55),
+"update": 0,
+"values": [Vector2(160, -7), Vector2(160, 11)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("BridgeDeck/Plank_02:rotation")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.42),
+"transitions": PackedFloat32Array(1, 0.55),
+"update": 0,
+"values": [0.018, 0.045]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("BridgeDeck/Plank_03:position")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.42),
+"transitions": PackedFloat32Array(1, 0.55),
+"update": 0,
+"values": [Vector2(224, -4), Vector2(224, 22)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("BridgeDeck/Plank_03:rotation")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.42),
+"transitions": PackedFloat32Array(1, 0.55),
+"update": 0,
+"values": [0.006, 0.018]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("BridgeDeck/Plank_04:position")
+tracks/9/interp = 2
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.42),
+"transitions": PackedFloat32Array(1, 0.55),
+"update": 0,
+"values": [Vector2(288, -4), Vector2(288, 22)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("BridgeDeck/Plank_04:rotation")
+tracks/10/interp = 2
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.42),
+"transitions": PackedFloat32Array(1, 0.55),
+"update": 0,
+"values": [-0.006, -0.018]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("BridgeDeck/Plank_05:position")
+tracks/11/interp = 2
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.42),
+"transitions": PackedFloat32Array(1, 0.55),
+"update": 0,
+"values": [Vector2(352, -7), Vector2(352, 11)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("BridgeDeck/Plank_05:rotation")
+tracks/12/interp = 2
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.42),
+"transitions": PackedFloat32Array(1, 0.55),
+"update": 0,
+"values": [-0.018, -0.045]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("BridgeDeck/Plank_06:position")
+tracks/13/interp = 2
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.42),
+"transitions": PackedFloat32Array(1, 0.55),
+"update": 0,
+"values": [Vector2(416, -11), Vector2(416, -4)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("BridgeDeck/Plank_06:rotation")
+tracks/14/interp = 2
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.42),
+"transitions": PackedFloat32Array(1, 0.55),
+"update": 0,
+"values": [-0.028, -0.065]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("BridgeDeck/Plank_07:position")
+tracks/15/interp = 2
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.42),
+"transitions": PackedFloat32Array(1, 0.55),
+"update": 0,
+"values": [Vector2(480, -14), Vector2(480, -14)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("BridgeDeck/Plank_07:rotation")
+tracks/16/interp = 2
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.42),
+"transitions": PackedFloat32Array(1, 0.55),
+"update": 0,
+"values": [-0.035, -0.08]
+}
+
+[sub_resource type="AnimationLibrary" id="br_AnimationLibrary_iprd0"]
+_data = {
+&"RESET": SubResource("br_Animation_53h3j"),
+&"sag": SubResource("br_Animation_nx30a")
+}
+
+[sub_resource type="RectangleShape2D" id="br_pit_kill"]
+size = Vector2(640, 80)
+
+[sub_resource type="RectangleShape2D" id="GateStairShape"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="StoneGateWallShape"]
+size = Vector2(64, 320)
+
+[sub_resource type="RectangleShape2D" id="LevelDeadZoneShape"]
+size = Vector2(11400, 240)
+
+[sub_resource type="CanvasItemMaterial" id="HaloAdd"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="HaloGradient"]
+offsets = PackedFloat32Array(0, 0.18, 0.55, 1)
+colors = PackedColorArray(1, 0.9, 0.6, 0.85, 1, 0.75, 0.38, 0.45, 1, 0.55, 0.2, 0.12, 1, 0.45, 0.12, 0)
+
+[sub_resource type="GradientTexture2D" id="HaloTexture"]
+gradient = SubResource("HaloGradient")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yp222"]
+radius = 6.0
+height = 18.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ladder_detector"]
+radius = 42.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_panel"]
+bg_color = Color(0.02, 0.025, 0.03, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25, 0.29, 0.32, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="Gradient" id="NightfallGradientColors"]
+offsets = PackedFloat32Array(0, 0.307, 0.545, 0.68, 1)
+colors = PackedColorArray(0.02, 0.02, 0.07, 0, 0.02, 0.02, 0.07, 0.12, 0.02, 0.02, 0.07, 0.52, 0.01, 0.01, 0.04, 0.62, 0.01, 0.01, 0.04, 0.64)
+
+[sub_resource type="GradientTexture2D" id="NightfallGradientTexture"]
+gradient = SubResource("NightfallGradientColors")
+width = 512
+height = 8
+
+[node name="Cemetery" type="Node2D" unique_id=126367329]
+script = ExtResource("outer_camera")
+camera_world_bounds = Rect2(-420, -900, 10626, 2800)
+metadata/level_name = "Cemetery"
+
+[node name="CemeteryBackground" type="Node2D" parent="." unique_id=1108411487]
+z_index = -100
+texture_filter = 1
+script = ExtResource("1_v51sb")
+
+[node name="SkyFill" type="Polygon2D" parent="CemeteryBackground" unique_id=341374706]
+material = SubResource("ShaderMaterial_continuous_sky")
+position = Vector2(48, 75)
+polygon = PackedVector2Array(-1024, -1024, 10240, -1024, 10240, 2304, -1024, 2304)
+metadata/_edit_lock_ = true
+
+[node name="NeutralCharcoalNight" type="CanvasModulate" parent="." unique_id=1740627847]
+color = Color(0.92, 0.9, 0.95, 1)
+
+[node name="Level" type="Node2D" parent="." unique_id=943611813]
+
+[node name="Ground" type="Node2D" parent="Level" unique_id=402484307]
+
+[node name="ArrivalBank" type="StaticBody2D" parent="Level/Ground" unique_id=1568587352]
+position = Vector2(-136, 994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Ground/ArrivalBank" unique_id=192917777]
+shape = SubResource("CemeteryShape_ArrivalBank")
+
+[node name="LiftPitFloor" type="StaticBody2D" parent="Level/Ground" unique_id=397836500]
+position = Vector2(303, 1304)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Ground/LiftPitFloor" unique_id=2140683901]
+shape = SubResource("CemeteryShape_LiftPitFloor")
+
+[node name="ApproachAndArena" type="StaticBody2D" parent="Level/Ground" unique_id=341470715]
+position = Vector2(4126, 994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Ground/ApproachAndArena" unique_id=1249359332]
+shape = SubResource("CemeteryShape_ApproachAndArena")
+
+[node name="WestBoundary" type="StaticBody2D" parent="Level/Ground" unique_id=597791772]
+position = Vector2(-330, -226)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Ground/WestBoundary" unique_id=1627956802]
+shape = SubResource("CemeteryShape_WestBoundary")
+
+[node name="EastBoundary" type="StaticBody2D" parent="Level/Ground" unique_id=1726917485]
+position = Vector2(10276, -226)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Ground/EastBoundary" unique_id=399770760]
+shape = SubResource("CemeteryShape_EastBoundary")
+
+[node name="Hills" type="Node2D" parent="Level/Ground" unique_id=729997613]
+
+[node name="HillSlope" type="StaticBody2D" parent="Level/Ground/Hills" unique_id=795425564]
+metadata/note = "Smooth cemetery hill: slope, terrace 1 (graves), slope, lookout terrace, broken stone stairs down"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Ground/Hills/HillSlope" unique_id=423946139]
+polygon = PackedVector2Array(478, 748, 760, 748, 1000, 620, 1220, 620, 1460, 492, 1760, 492, 2272, 748, 2782, 748, 2782, 1240, 478, 1240)
+
+[node name="ArenaGroundEast" type="StaticBody2D" parent="Level/Ground" unique_id=1105264696]
+position = Vector2(6430, 994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Ground/ArenaGroundEast" unique_id=211845860]
+shape = SubResource("br_arena_east")
+
+[node name="DarkCemeteryRoadGround" type="StaticBody2D" parent="Level/Ground" unique_id=1429366902]
+position = Vector2(8542, 1088)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Ground/DarkCemeteryRoadGround" unique_id=1776294476]
+shape = SubResource("DarkRoadShape")
+
+[node name="GroundTiles" type="Node2D" parent="Level" unique_id=416541698]
+z_index = -1
+
+[node name="Top_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1690544943]
+texture_filter = 1
+position = Vector2(-320, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_1_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=171115286]
+z_index = -1
+texture_filter = 1
+position = Vector2(-320, 940)
+texture = ExtResource("18_amn2u")
+
+[node name="Deep_1_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=1521992068]
+z_index = -1
+texture_filter = 1
+position = Vector2(-320, 1068)
+texture = ExtResource("19_gj544")
+
+[node name="Top_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=230174667]
+texture_filter = 1
+position = Vector2(-192, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_2_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=393300147]
+z_index = -1
+texture_filter = 1
+position = Vector2(-192, 940)
+texture = ExtResource("19_gj544")
+
+[node name="Deep_2_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=596432111]
+z_index = -1
+texture_filter = 1
+position = Vector2(-192, 1068)
+texture = ExtResource("17_wlg5c")
+
+[node name="Top_2" type="Sprite2D" parent="Level/GroundTiles" unique_id=1250324846]
+texture_filter = 1
+position = Vector2(-64, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_3_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1672760707]
+z_index = -1
+texture_filter = 1
+position = Vector2(-64, 940)
+texture = ExtResource("17_wlg5c")
+
+[node name="Deep_3_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=1061537802]
+z_index = -1
+texture_filter = 1
+position = Vector2(-64, 1068)
+texture = ExtResource("18_amn2u")
+
+[node name="Top_3" type="Sprite2D" parent="Level/GroundTiles" unique_id=1229725410]
+texture_filter = 1
+position = Vector2(64, 812)
+texture = ExtResource("39_hxk04")
+
+[node name="Deep_4_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=985987519]
+z_index = -1
+texture_filter = 1
+position = Vector2(64, 940)
+texture = ExtResource("9_c5j5y")
+
+[node name="Deep_4_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=540081648]
+z_index = -1
+texture_filter = 1
+position = Vector2(64, 1068)
+texture = ExtResource("9_c5j5y")
+
+[node name="Top_22" type="Sprite2D" parent="Level/GroundTiles" unique_id=950760097]
+texture_filter = 1
+position = Vector2(2846, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_22_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1134709124]
+z_index = -1
+texture_filter = 1
+position = Vector2(2846, 940)
+texture = ExtResource("18_amn2u")
+
+[node name="Deep_22_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=1488914292]
+z_index = -1
+texture_filter = 1
+position = Vector2(2846, 1068)
+texture = ExtResource("17_wlg5c")
+
+[node name="Top_23" type="Sprite2D" parent="Level/GroundTiles" unique_id=1497491978]
+texture_filter = 1
+position = Vector2(2974, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_23_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1895668313]
+z_index = -1
+texture_filter = 1
+position = Vector2(2974, 940)
+texture = ExtResource("19_gj544")
+
+[node name="Deep_23_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=779413522]
+z_index = -1
+texture_filter = 1
+position = Vector2(2974, 1068)
+texture = ExtResource("18_amn2u")
+
+[node name="Top_24" type="Sprite2D" parent="Level/GroundTiles" unique_id=557750132]
+texture_filter = 1
+position = Vector2(3102, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_24_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1709029664]
+z_index = -1
+texture_filter = 1
+position = Vector2(3102, 940)
+texture = ExtResource("17_wlg5c")
+
+[node name="Deep_24_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=304669610]
+z_index = -1
+texture_filter = 1
+position = Vector2(3102, 1068)
+texture = ExtResource("19_gj544")
+
+[node name="Top_25" type="Sprite2D" parent="Level/GroundTiles" unique_id=1796184767]
+texture_filter = 1
+position = Vector2(3230, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_25_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1758890875]
+z_index = -1
+texture_filter = 1
+position = Vector2(3230, 940)
+texture = ExtResource("18_amn2u")
+
+[node name="Deep_25_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=757802434]
+z_index = -1
+texture_filter = 1
+position = Vector2(3230, 1068)
+texture = ExtResource("17_wlg5c")
+
+[node name="Top_26" type="Sprite2D" parent="Level/GroundTiles" unique_id=2025068702]
+texture_filter = 1
+position = Vector2(3358, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_26_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=478597330]
+z_index = -1
+texture_filter = 1
+position = Vector2(3358, 940)
+texture = ExtResource("19_gj544")
+
+[node name="Deep_26_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=1302346260]
+z_index = -1
+texture_filter = 1
+position = Vector2(3358, 1068)
+texture = ExtResource("18_amn2u")
+
+[node name="Top_27" type="Sprite2D" parent="Level/GroundTiles" unique_id=1439496790]
+texture_filter = 1
+position = Vector2(3486, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_27_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=2109963755]
+z_index = -1
+texture_filter = 1
+position = Vector2(3486, 940)
+texture = ExtResource("17_wlg5c")
+
+[node name="Deep_27_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=1272136914]
+z_index = -1
+texture_filter = 1
+position = Vector2(3486, 1068)
+texture = ExtResource("19_gj544")
+
+[node name="Top_28" type="Sprite2D" parent="Level/GroundTiles" unique_id=1900248728]
+texture_filter = 1
+position = Vector2(3614, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_28_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1548509971]
+z_index = -1
+texture_filter = 1
+position = Vector2(3614, 940)
+texture = ExtResource("18_amn2u")
+
+[node name="Deep_28_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=733680363]
+z_index = -1
+texture_filter = 1
+position = Vector2(3614, 1068)
+texture = ExtResource("17_wlg5c")
+
+[node name="Top_29" type="Sprite2D" parent="Level/GroundTiles" unique_id=2032439131]
+texture_filter = 1
+position = Vector2(3742, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_29_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1093213258]
+z_index = -1
+texture_filter = 1
+position = Vector2(3742, 940)
+texture = ExtResource("19_gj544")
+
+[node name="Deep_29_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=726016577]
+z_index = -1
+texture_filter = 1
+position = Vector2(3742, 1068)
+texture = ExtResource("17_wlg5c")
+
+[node name="Top_30" type="Sprite2D" parent="Level/GroundTiles" unique_id=1249277159]
+texture_filter = 1
+position = Vector2(3870, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_30_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=177111419]
+z_index = -1
+texture_filter = 1
+position = Vector2(3870, 940)
+texture = ExtResource("17_wlg5c")
+
+[node name="Deep_30_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=665783770]
+z_index = -1
+texture_filter = 1
+position = Vector2(3870, 1068)
+texture = ExtResource("18_amn2u")
+
+[node name="Top_31" type="Sprite2D" parent="Level/GroundTiles" unique_id=1431245127]
+texture_filter = 1
+position = Vector2(3998, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_31_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1274177745]
+z_index = -1
+texture_filter = 1
+position = Vector2(3998, 940)
+texture = ExtResource("18_amn2u")
+
+[node name="Deep_31_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=1624363072]
+z_index = -1
+texture_filter = 1
+position = Vector2(3998, 1068)
+texture = ExtResource("19_gj544")
+
+[node name="Top_32" type="Sprite2D" parent="Level/GroundTiles" unique_id=1232042822]
+texture_filter = 1
+position = Vector2(4126, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_32_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1617294012]
+z_index = -1
+texture_filter = 1
+position = Vector2(4126, 940)
+texture = ExtResource("19_gj544")
+
+[node name="Deep_32_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=2016004148]
+z_index = -1
+texture_filter = 1
+position = Vector2(4126, 1068)
+texture = ExtResource("17_wlg5c")
+
+[node name="Top_33" type="Sprite2D" parent="Level/GroundTiles" unique_id=1492481065]
+texture_filter = 1
+position = Vector2(4254, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_33_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1370794220]
+z_index = -1
+texture_filter = 1
+position = Vector2(4254, 940)
+texture = ExtResource("17_wlg5c")
+
+[node name="Deep_33_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=1503921271]
+z_index = -1
+texture_filter = 1
+position = Vector2(4254, 1068)
+texture = ExtResource("18_amn2u")
+
+[node name="Top_34" type="Sprite2D" parent="Level/GroundTiles" unique_id=277211444]
+texture_filter = 1
+position = Vector2(4382, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_34_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1733357507]
+z_index = -1
+texture_filter = 1
+position = Vector2(4382, 940)
+texture = ExtResource("18_amn2u")
+
+[node name="Deep_34_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=597013685]
+z_index = -1
+texture_filter = 1
+position = Vector2(4382, 1068)
+texture = ExtResource("19_gj544")
+
+[node name="Top_35" type="Sprite2D" parent="Level/GroundTiles" unique_id=762487937]
+texture_filter = 1
+position = Vector2(4510, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_35_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1674475297]
+z_index = -1
+texture_filter = 1
+position = Vector2(4510, 940)
+texture = ExtResource("19_gj544")
+
+[node name="Deep_35_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=1054343691]
+z_index = -1
+texture_filter = 1
+position = Vector2(4510, 1068)
+texture = ExtResource("17_wlg5c")
+
+[node name="Top_36" type="Sprite2D" parent="Level/GroundTiles" unique_id=1902171934]
+texture_filter = 1
+position = Vector2(4638, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_36_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1250200153]
+z_index = -1
+texture_filter = 1
+position = Vector2(4638, 940)
+texture = ExtResource("17_wlg5c")
+
+[node name="Deep_36_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=152785029]
+z_index = -1
+texture_filter = 1
+position = Vector2(4638, 1068)
+texture = ExtResource("18_amn2u")
+
+[node name="Top_37" type="Sprite2D" parent="Level/GroundTiles" unique_id=323294759]
+texture_filter = 1
+position = Vector2(4766, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_37_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=517024082]
+z_index = -1
+texture_filter = 1
+position = Vector2(4766, 940)
+texture = ExtResource("18_amn2u")
+
+[node name="Deep_37_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=1637416972]
+z_index = -1
+texture_filter = 1
+position = Vector2(4766, 1068)
+texture = ExtResource("19_gj544")
+
+[node name="Top_38" type="Sprite2D" parent="Level/GroundTiles" unique_id=1292181433]
+texture_filter = 1
+position = Vector2(4894, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_38_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=357931220]
+z_index = -1
+texture_filter = 1
+position = Vector2(4894, 940)
+texture = ExtResource("19_gj544")
+
+[node name="Deep_38_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=1245668272]
+z_index = -1
+texture_filter = 1
+position = Vector2(4894, 1068)
+texture = ExtResource("17_wlg5c")
+
+[node name="Top_39" type="Sprite2D" parent="Level/GroundTiles" unique_id=390727359]
+texture_filter = 1
+position = Vector2(5022, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_39_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1001207045]
+z_index = -1
+texture_filter = 1
+position = Vector2(5022, 940)
+texture = ExtResource("17_wlg5c")
+
+[node name="Deep_39_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=1173175410]
+z_index = -1
+texture_filter = 1
+position = Vector2(5022, 1068)
+texture = ExtResource("18_amn2u")
+
+[node name="Top_40" type="Sprite2D" parent="Level/GroundTiles" unique_id=1587014691]
+texture_filter = 1
+position = Vector2(5150, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_40_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1512726406]
+z_index = -1
+texture_filter = 1
+position = Vector2(5150, 940)
+texture = ExtResource("18_amn2u")
+
+[node name="Deep_40_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=1747695387]
+z_index = -1
+texture_filter = 1
+position = Vector2(5150, 1068)
+texture = ExtResource("19_gj544")
+
+[node name="Top_41" type="Sprite2D" parent="Level/GroundTiles" unique_id=1583094070]
+texture_filter = 1
+position = Vector2(5278, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_41_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1764998875]
+z_index = -1
+texture_filter = 1
+position = Vector2(5278, 940)
+texture = ExtResource("19_gj544")
+
+[node name="Deep_41_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=969384663]
+z_index = -1
+texture_filter = 1
+position = Vector2(5278, 1068)
+texture = ExtResource("17_wlg5c")
+
+[node name="Top_42" type="Sprite2D" parent="Level/GroundTiles" unique_id=148578217]
+texture_filter = 1
+position = Vector2(5406, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_42_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1220117008]
+z_index = -1
+texture_filter = 1
+position = Vector2(5406, 940)
+texture = ExtResource("17_wlg5c")
+
+[node name="Deep_42_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=1367700211]
+z_index = -1
+texture_filter = 1
+position = Vector2(5406, 1068)
+texture = ExtResource("18_amn2u")
+
+[node name="Top_47" type="Sprite2D" parent="Level/GroundTiles" unique_id=924723428]
+texture_filter = 1
+position = Vector2(6046, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_47_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1119502198]
+z_index = -1
+texture_filter = 1
+position = Vector2(6046, 940)
+texture = ExtResource("19_gj544")
+
+[node name="Deep_47_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=1111981962]
+z_index = -1
+texture_filter = 1
+position = Vector2(6046, 1068)
+texture = ExtResource("17_wlg5c")
+
+[node name="Top_48" type="Sprite2D" parent="Level/GroundTiles" unique_id=471352226]
+texture_filter = 1
+position = Vector2(6174, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_48_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1238934479]
+z_index = -1
+texture_filter = 1
+position = Vector2(6174, 940)
+texture = ExtResource("17_wlg5c")
+
+[node name="Deep_48_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=1557504242]
+z_index = -1
+texture_filter = 1
+position = Vector2(6174, 1068)
+texture = ExtResource("18_amn2u")
+
+[node name="Top_49" type="Sprite2D" parent="Level/GroundTiles" unique_id=1517539820]
+texture_filter = 1
+position = Vector2(6302, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_49_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1278437586]
+z_index = -1
+texture_filter = 1
+position = Vector2(6302, 940)
+texture = ExtResource("18_amn2u")
+
+[node name="Deep_49_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=499513588]
+z_index = -1
+texture_filter = 1
+position = Vector2(6302, 1068)
+texture = ExtResource("19_gj544")
+
+[node name="Top_50" type="Sprite2D" parent="Level/GroundTiles" unique_id=1387012596]
+texture_filter = 1
+position = Vector2(6430, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_50_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1425143772]
+z_index = -1
+texture_filter = 1
+position = Vector2(6430, 940)
+texture = ExtResource("19_gj544")
+
+[node name="Deep_50_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=483878683]
+z_index = -1
+texture_filter = 1
+position = Vector2(6430, 1068)
+texture = ExtResource("17_wlg5c")
+
+[node name="Top_51" type="Sprite2D" parent="Level/GroundTiles" unique_id=1733287261]
+texture_filter = 1
+position = Vector2(6558, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_51_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=834732395]
+z_index = -1
+texture_filter = 1
+position = Vector2(6558, 940)
+texture = ExtResource("17_wlg5c")
+
+[node name="Deep_51_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=865093680]
+z_index = -1
+texture_filter = 1
+position = Vector2(6558, 1068)
+texture = ExtResource("18_amn2u")
+
+[node name="Top_52" type="Sprite2D" parent="Level/GroundTiles" unique_id=224715890]
+texture_filter = 1
+position = Vector2(6686, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_52_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1802340775]
+z_index = -1
+texture_filter = 1
+position = Vector2(6686, 940)
+texture = ExtResource("18_amn2u")
+
+[node name="Deep_52_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=893810136]
+z_index = -1
+texture_filter = 1
+position = Vector2(6686, 1068)
+texture = ExtResource("19_gj544")
+
+[node name="Top_53" type="Sprite2D" parent="Level/GroundTiles" unique_id=293295724]
+texture_filter = 1
+position = Vector2(6814, 812)
+texture = ExtResource("5_0mpmd")
+
+[node name="Deep_53_0" type="Sprite2D" parent="Level/GroundTiles" unique_id=1056980600]
+z_index = -1
+texture_filter = 1
+position = Vector2(6814, 940)
+texture = ExtResource("19_gj544")
+
+[node name="Deep_53_1" type="Sprite2D" parent="Level/GroundTiles" unique_id=1510785097]
+z_index = -1
+texture_filter = 1
+position = Vector2(6814, 1068)
+texture = ExtResource("17_wlg5c")
+
+[node name="LiftShaftWood" type="Sprite2D" parent="Level" unique_id=1777000102]
+z_index = -2
+texture_filter = 1
+position = Vector2(108, 784)
+scale = Vector2(2, 2)
+texture = ExtResource("lift_shaft_cemetery")
+centered = false
+
+[node name="CemeteryLift" type="Sprite2D" parent="Level" unique_id=300840845]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(303, 658)
+scale = Vector2(0.7127393, 0.66322637)
+texture = ExtResource("28_1w3in")
+script = ExtResource("lift_descent")
+bottom_scene = "res://Scenes/cemetery_road.tscn"
+bottom_lift_path = NodePath("RoadElevator")
+metadata/_edit_group_ = true
+
+[node name="FixedSupports" type="Node2D" parent="Level/CemeteryLift" unique_id=472758054]
+
+[node name="LeftSupport" type="Node2D" parent="Level/CemeteryLift/FixedSupports" unique_id=514015619]
+
+[node name="RightSupport" type="Node2D" parent="Level/CemeteryLift/FixedSupports" unique_id=161756637]
+
+[node name="Cables" type="Node2D" parent="Level/CemeteryLift" unique_id=2077869204]
+z_index = 1
+
+[node name="FixedForeground" type="Node2D" parent="Level/CemeteryLift" unique_id=1804866975]
+z_index = 3
+
+[node name="StaticBody2D" type="AnimatableBody2D" parent="Level/CemeteryLift" unique_id=1391474200]
+z_index = 2
+
+[node name="PlatformArt" type="Node2D" parent="Level/CemeteryLift/StaticBody2D" unique_id=904729513]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/CemeteryLift/StaticBody2D" unique_id=1593290258]
+z_index = -100
+position = Vector2(-1, 198.46167)
+scale = Vector2(0.9999999, 1)
+shape = SubResource("RectangleShape2D_3nkxo")
+
+[node name="Dressing" type="Node2D" parent="Level" unique_id=305396509]
+
+[node name="WestTree" type="Sprite2D" parent="Level/Dressing" unique_id=1537898031]
+modulate = Color(0.55, 0.6, 0.64, 0.85)
+z_index = -4
+texture_filter = 1
+position = Vector2(-150, 660.1)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("15_ip4fc")
+
+[node name="WestFence" type="Sprite2D" parent="Level/Dressing" unique_id=957215925]
+z_index = -2
+texture_filter = 1
+position = Vector2(-30, 711.6)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("25_lftyp")
+
+[node name="WestBush" type="Sprite2D" parent="Level/Dressing" unique_id=711636163]
+z_index = -1
+texture_filter = 1
+position = Vector2(-210, 718)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_wenad")
+
+[node name="ApproachLantern1Glow" type="Polygon2D" parent="Level/Dressing" unique_id=1739500120]
+z_index = -2
+position = Vector2(2945.5, 702.6)
+color = Color(1, 0.73, 0.24, 0.1)
+polygon = PackedVector2Array(-9.8, -22.5, 9.8, -22.5, 47.9, 50.8, -47.9, 48.8)
+metadata/note = "Same lantern glow as OuterGraveyardMoonlit (scaled to this lantern)"
+
+[node name="ApproachLantern1" type="Sprite2D" parent="Level/Dressing" unique_id=2054410386]
+z_index = -1
+texture_filter = 1
+position = Vector2(2944, 705)
+scale = Vector2(0.3516, 0.3516)
+texture = ExtResource("16_6e1lm")
+
+[node name="LampLight" type="PointLight2D" parent="Level/Dressing/ApproachLantern1" unique_id=756223059]
+position = Vector2(0, -72)
+color = Color(1, 0.78, 0.48, 1)
+energy = 0.7
+texture = SubResource("GradientTexture_torch_light")
+texture_scale = 1.3
+
+[node name="ApproachSign" type="Sprite2D" parent="Level/Dressing" unique_id=1494425549]
+z_index = -1
+texture_filter = 1
+position = Vector2(3064, 718)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("36_tthmt")
+
+[node name="HeadstoneA" type="Sprite2D" parent="Level/Dressing" unique_id=1902233842]
+z_index = -2
+texture_filter = 1
+position = Vector2(3234, 714.2)
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("28_tvjuj")
+
+[node name="HeadstoneB" type="Sprite2D" parent="Level/Dressing" unique_id=2000255756]
+z_index = -2
+texture_filter = 1
+position = Vector2(3364, 718)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("30_fukak")
+
+[node name="SkullA" type="Sprite2D" parent="Level/Dressing" unique_id=522825034]
+z_index = -1
+texture_filter = 1
+position = Vector2(3444, 739.1)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("31_u0vqy")
+
+[node name="FenceA" type="Sprite2D" parent="Level/Dressing" unique_id=344802329]
+z_index = -3
+texture_filter = 1
+position = Vector2(3564, 719)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("17_qil01")
+
+[node name="FenceB" type="Sprite2D" parent="Level/Dressing" unique_id=1076675663]
+z_index = -3
+texture_filter = 1
+position = Vector2(3644, 717.8)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("18_k753e")
+
+[node name="BackTreeA" type="Sprite2D" parent="Level/Dressing" unique_id=535082274]
+modulate = Color(0.5, 0.56, 0.6, 0.75)
+z_index = -4
+texture_filter = 1
+position = Vector2(3634, 648.5)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("19_1w3in")
+
+[node name="HeadstoneC" type="Sprite2D" parent="Level/Dressing" unique_id=1819157197]
+z_index = -2
+texture_filter = 1
+position = Vector2(3784, 716.7)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("34_nx30a")
+
+[node name="Coffin" type="Sprite2D" parent="Level/Dressing" unique_id=817112852]
+z_index = -2
+texture_filter = 1
+position = Vector2(3944, 710.1)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("32_0e5vl")
+
+[node name="BoneA" type="Sprite2D" parent="Level/Dressing" unique_id=1054935806]
+z_index = -1
+texture_filter = 1
+position = Vector2(4034, 737.4)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("20_1gjcc")
+
+[node name="ApproachLantern2Glow" type="Polygon2D" parent="Level/Dressing" unique_id=1739500121]
+z_index = -2
+position = Vector2(4135.5, 702.6)
+color = Color(1, 0.73, 0.24, 0.1)
+polygon = PackedVector2Array(-9.8, -22.5, 9.8, -22.5, 47.9, 50.8, -47.9, 48.8)
+metadata/note = "Same lantern glow as OuterGraveyardMoonlit (scaled to this lantern)"
+
+[node name="ApproachLantern2" type="Sprite2D" parent="Level/Dressing" unique_id=965292954]
+z_index = -1
+texture_filter = 1
+position = Vector2(4134, 705)
+scale = Vector2(0.3516, 0.3516)
+texture = ExtResource("16_6e1lm")
+
+[node name="LampLight" type="PointLight2D" parent="Level/Dressing/ApproachLantern2" unique_id=1794180811]
+position = Vector2(0, -72)
+color = Color(1, 0.78, 0.48, 1)
+energy = 0.7
+texture = SubResource("GradientTexture_torch_light")
+texture_scale = 1.3
+
+[node name="HeadstoneD" type="Sprite2D" parent="Level/Dressing" unique_id=204215502]
+z_index = -2
+texture_filter = 1
+position = Vector2(4264, 718)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("28_tvjuj")
+
+[node name="BushA" type="Sprite2D" parent="Level/Dressing" unique_id=1306197513]
+z_index = -1
+texture_filter = 1
+position = Vector2(4344, 718)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("21_uraxg")
+
+[node name="RockA" type="Sprite2D" parent="Level/Dressing" unique_id=1633300765]
+z_index = -1
+texture_filter = 1
+position = Vector2(3494, 738.3)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("19_whhd7")
+
+[node name="RockB" type="Sprite2D" parent="Level/Dressing" unique_id=353483179]
+z_index = -1
+texture_filter = 1
+position = Vector2(4314, 739.1)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("24_738wq")
+
+[node name="ArenaTorchWest" type="Sprite2D" parent="Level/Dressing" unique_id=674864760]
+z_index = -1
+texture_filter = 1
+material = SubResource("ShaderMaterial_wind_flame")
+position = Vector2(5370, 716.7)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("30_m3ixb")
+
+[node name="FlameLight" type="PointLight2D" parent="Level/Dressing/ArenaTorchWest" unique_id=312313003]
+position = Vector2(0, -38)
+color = Color(1, 0.72, 0.38, 1)
+energy = 1.1
+texture = SubResource("GradientTexture_torch_light")
+texture_scale = 2.4
+
+[node name="ArenaFenceWest" type="Sprite2D" parent="Level/Dressing" unique_id=1974987872]
+z_index = -3
+texture_filter = 1
+position = Vector2(5400, 711.6)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("25_lftyp")
+
+[node name="ArenaCrypt" type="Sprite2D" parent="Level/Dressing" unique_id=1468217456]
+modulate = Color(0.6, 0.64, 0.7, 0.92)
+z_index = -5
+texture_filter = 1
+position = Vector2(6126, 605)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("20_pfu5p")
+
+[node name="ArenaTreeWest" type="Sprite2D" parent="Level/Dressing" unique_id=356236121]
+modulate = Color(0.45, 0.5, 0.56, 0.7)
+z_index = -6
+texture_filter = 1
+position = Vector2(5250, 641.2)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("15_ip4fc")
+
+[node name="ArenaTreeEast" type="Sprite2D" parent="Level/Dressing" unique_id=516842138]
+modulate = Color(0.45, 0.5, 0.56, 0.7)
+z_index = 6
+texture_filter = 1
+position = Vector2(6390, 641.2)
+scale = Vector2(-0.75, 0.75)
+texture = ExtResource("19_1w3in")
+
+[node name="ArenaFenceEast" type="Sprite2D" parent="Level/Dressing" unique_id=531872288]
+z_index = -3
+texture_filter = 1
+position = Vector2(6560, 711.6)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("25_lftyp")
+
+[node name="ArenaTorchEast" type="Sprite2D" parent="Level/Dressing" unique_id=819864943]
+z_index = -1
+texture_filter = 1
+material = SubResource("ShaderMaterial_wind_flame")
+position = Vector2(6620, 716.7)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("30_m3ixb")
+
+[node name="FlameLight" type="PointLight2D" parent="Level/Dressing/ArenaTorchEast" unique_id=448642675]
+position = Vector2(0, -38)
+color = Color(1, 0.72, 0.38, 1)
+energy = 1.1
+texture = SubResource("GradientTexture_torch_light")
+texture_scale = 2.4
+
+[node name="EastHeadstone" type="Sprite2D" parent="Level/Dressing" unique_id=1632143142]
+z_index = -3
+texture_filter = 1
+position = Vector2(6640, 718)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("30_fukak")
+
+[node name="LiftTrees" type="Node2D" parent="Level" unique_id=1473158606]
+z_index = -3
+
+[node name="LiftTreeWest" type="Sprite2D" parent="Level/LiftTrees" unique_id=339081663]
+texture_filter = 1
+position = Vector2(0, 473)
+scale = Vector2(1.85, 1.85)
+texture = ExtResource("lift_tree")
+
+[node name="LiftTreeEast" type="Sprite2D" parent="Level/LiftTrees" unique_id=153710184]
+texture_filter = 1
+position = Vector2(610, 473)
+scale = Vector2(-1.85, 1.85)
+texture = ExtResource("lift_tree")
+
+[node name="CemeteryRoad" type="Node2D" parent="Level" unique_id=1692467581]
+
+[node name="RoadPiece0" type="Sprite2D" parent="Level/CemeteryRoad" unique_id=690620971]
+texture_filter = 1
+position = Vector2(2944, 762)
+scale = Vector2(1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="RoadPiece1" type="Sprite2D" parent="Level/CemeteryRoad" unique_id=625901256]
+texture_filter = 1
+position = Vector2(3179, 762)
+scale = Vector2(-1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="RoadPiece2" type="Sprite2D" parent="Level/CemeteryRoad" unique_id=579341423]
+texture_filter = 1
+position = Vector2(3414, 762)
+scale = Vector2(1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="RoadPiece3" type="Sprite2D" parent="Level/CemeteryRoad" unique_id=399655412]
+texture_filter = 1
+position = Vector2(3649, 762)
+scale = Vector2(-1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="RoadPiece4" type="Sprite2D" parent="Level/CemeteryRoad" unique_id=1681559892]
+texture_filter = 1
+position = Vector2(3884, 762)
+scale = Vector2(1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="RoadPiece5" type="Sprite2D" parent="Level/CemeteryRoad" unique_id=320106707]
+texture_filter = 1
+position = Vector2(4119, 762)
+scale = Vector2(-1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="RoadPiece6" type="Sprite2D" parent="Level/CemeteryRoad" unique_id=1553201078]
+texture_filter = 1
+position = Vector2(4354, 762)
+scale = Vector2(1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="RoadPiece7" type="Sprite2D" parent="Level/CemeteryRoad" unique_id=1880975133]
+texture_filter = 1
+position = Vector2(4589, 762)
+scale = Vector2(-1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="RoadPiece8" type="Sprite2D" parent="Level/CemeteryRoad" unique_id=2014241890]
+texture_filter = 1
+position = Vector2(4824, 762)
+scale = Vector2(1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="RoadPiece9" type="Sprite2D" parent="Level/CemeteryRoad" unique_id=2008700772]
+texture_filter = 1
+position = Vector2(5059, 762)
+scale = Vector2(-1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="IceShaft" type="Node2D" parent="Level" unique_id=1046362255]
+visible = false
+z_index = -2
+
+[node name="ShaftDark" type="ColorRect" parent="Level/IceShaft" unique_id=1215616866]
+offset_left = 128.0
+offset_top = 790.0
+offset_right = 478.0
+offset_bottom = 1132.0
+mouse_filter = 2
+color = Color(0.04, 0.07, 0.13, 1)
+
+[node name="ShaftIceGlow" type="ColorRect" parent="Level/IceShaft" unique_id=947876999]
+offset_left = 128.0
+offset_top = 990.0
+offset_right = 478.0
+offset_bottom = 1132.0
+mouse_filter = 2
+color = Color(0.16, 0.34, 0.5, 0.4)
+
+[node name="ShaftCrystals" type="Sprite2D" parent="Level/IceShaft" unique_id=255555737]
+texture_filter = 1
+position = Vector2(303, 1100)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("shaft_pile")
+
+[node name="ShaftCrystalWest" type="Sprite2D" parent="Level/IceShaft" unique_id=1863673106]
+texture_filter = 1
+position = Vector2(160, 1000)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("shaft_crystal")
+
+[node name="ShaftCrystalEast" type="Sprite2D" parent="Level/IceShaft" unique_id=1250797845]
+texture_filter = 1
+position = Vector2(448, 1060)
+scale = Vector2(-0.34, 0.34)
+texture = ExtResource("shaft_crystal")
+
+[node name="IceWallWest" type="Polygon2D" parent="Level/IceShaft" unique_id=1770975072]
+color = Color(0.33, 0.55, 0.72, 0.9)
+polygon = PackedVector2Array(124, 790, 152, 811, 134, 837, 151, 858, 130, 881, 151, 897, 129, 918, 149, 933, 129, 951, 152, 966, 127, 992, 147, 1015, 129, 1036, 135, 1059, 128, 1081, 136, 1095, 130, 1112, 135, 1132, 124, 1132)
+
+[node name="IceWallWestFrost" type="Polygon2D" parent="Level/IceShaft" unique_id=228620106]
+color = Color(0.7, 0.88, 0.97, 0.9)
+polygon = PackedVector2Array(124, 790, 134, 807, 127, 824, 132, 842, 128, 856, 139, 866, 128, 877, 135, 891, 127, 909, 134, 923, 128, 936, 130, 946, 128, 957, 133, 968, 127, 984, 139, 994, 127, 1004, 129, 1017, 128, 1034, 135, 1050, 127, 1061, 134, 1075, 128, 1086, 129, 1101, 127, 1117, 132, 1129, 127, 1132, 124, 1132)
+
+[node name="IceWallEast" type="Polygon2D" parent="Level/IceShaft" unique_id=1351413445]
+color = Color(0.33, 0.55, 0.72, 0.9)
+polygon = PackedVector2Array(482, 790, 456, 811, 476, 827, 455, 848, 477, 865, 451, 885, 478, 905, 458, 925, 479, 942, 453, 960, 479, 978, 466, 995, 478, 1015, 467, 1029, 472, 1046, 471, 1064, 474, 1090, 459, 1108, 478, 1123, 465, 1132, 482, 1132)
+
+[node name="IceWallEastFrost" type="Polygon2D" parent="Level/IceShaft" unique_id=248507776]
+color = Color(0.7, 0.88, 0.97, 0.9)
+polygon = PackedVector2Array(482, 790, 477, 803, 478, 818, 475, 835, 479, 852, 475, 868, 478, 880, 468, 893, 479, 906, 466, 918, 479, 936, 470, 952, 478, 963, 476, 973, 479, 984, 473, 1002, 478, 1015, 471, 1029, 478, 1046, 475, 1064, 479, 1075, 470, 1088, 479, 1106, 474, 1120, 479, 1132, 482, 1132)
+
+[node name="Icicles" type="Polygon2D" parent="Level/IceShaft" unique_id=1668732474]
+color = Color(0.62, 0.84, 0.96, 0.85)
+polygon = PackedVector2Array(128, 790, 141, 836, 154, 790, 170, 825, 186, 790, 195, 812, 205, 790, 216, 828, 228, 790, 242, 843, 257, 790, 268, 815, 279, 790, 293, 818, 308, 790, 324, 831, 340, 790, 357, 818, 374, 790, 383, 811, 393, 790, 409, 832, 426, 790, 439, 812, 453, 790, 462, 814, 471, 790, 474, 814, 478, 790)
+
+[node name="WestRockWall" type="Node2D" parent="Level" unique_id=768002831]
+position = Vector2(-640, -119)
+
+[node name="Rock_0_0" type="Sprite2D" parent="Level/WestRockWall" unique_id=784842184]
+z_index = 1
+position = Vector2(64, 64)
+texture = ExtResource("rock_wall_top")
+
+[node name="Rock_0_1" type="Sprite2D" parent="Level/WestRockWall" unique_id=393358724]
+z_index = 1
+position = Vector2(192, 64)
+texture = ExtResource("rock_wall_top")
+
+[node name="Rock_0_2" type="Sprite2D" parent="Level/WestRockWall" unique_id=255546661]
+z_index = 1
+position = Vector2(320, 64)
+scale = Vector2(-1, 1)
+texture = ExtResource("rock_wall_top_left")
+
+[node name="Rock_1_0" type="Sprite2D" parent="Level/WestRockWall" unique_id=261625852]
+z_index = 1
+position = Vector2(64, 192)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Rock_1_1" type="Sprite2D" parent="Level/WestRockWall" unique_id=1073005002]
+z_index = 1
+position = Vector2(192, 192)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Rock_1_2" type="Sprite2D" parent="Level/WestRockWall" unique_id=1272730854]
+z_index = 1
+position = Vector2(320, 192)
+scale = Vector2(-1, 1)
+texture = ExtResource("rock_wall_left")
+
+[node name="Rock_2_0" type="Sprite2D" parent="Level/WestRockWall" unique_id=889792720]
+z_index = 1
+position = Vector2(64, 320)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Rock_2_1" type="Sprite2D" parent="Level/WestRockWall" unique_id=1682707249]
+z_index = 1
+position = Vector2(192, 320)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Rock_2_2" type="Sprite2D" parent="Level/WestRockWall" unique_id=195487715]
+z_index = 1
+position = Vector2(320, 320)
+scale = Vector2(-1, 1)
+texture = ExtResource("rock_wall_left")
+
+[node name="Rock_3_0" type="Sprite2D" parent="Level/WestRockWall" unique_id=1682884706]
+z_index = 1
+position = Vector2(64, 448)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Rock_3_1" type="Sprite2D" parent="Level/WestRockWall" unique_id=1683016049]
+z_index = 1
+position = Vector2(192, 448)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Rock_3_2" type="Sprite2D" parent="Level/WestRockWall" unique_id=1611164100]
+z_index = 1
+position = Vector2(320, 448)
+scale = Vector2(-1, 1)
+texture = ExtResource("rock_wall_left")
+
+[node name="Rock_4_0" type="Sprite2D" parent="Level/WestRockWall" unique_id=378194588]
+z_index = 1
+position = Vector2(64, 576)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Rock_4_1" type="Sprite2D" parent="Level/WestRockWall" unique_id=1803527209]
+z_index = 1
+position = Vector2(192, 576)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Rock_4_2" type="Sprite2D" parent="Level/WestRockWall" unique_id=833610632]
+z_index = 1
+position = Vector2(320, 576)
+scale = Vector2(-1, 1)
+texture = ExtResource("rock_wall_left")
+
+[node name="Rock_5_0" type="Sprite2D" parent="Level/WestRockWall" unique_id=855557970]
+z_index = 1
+position = Vector2(64, 704)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Rock_5_1" type="Sprite2D" parent="Level/WestRockWall" unique_id=282378958]
+z_index = 1
+position = Vector2(192, 704)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Rock_5_2" type="Sprite2D" parent="Level/WestRockWall" unique_id=1571339730]
+z_index = 1
+position = Vector2(320, 704)
+scale = Vector2(-1, 1)
+texture = ExtResource("rock_wall_left")
+
+[node name="Rock_6_0" type="Sprite2D" parent="Level/WestRockWall" unique_id=1116357712]
+z_index = 1
+position = Vector2(64, 832)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Rock_6_1" type="Sprite2D" parent="Level/WestRockWall" unique_id=266793564]
+z_index = 1
+position = Vector2(192, 832)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Rock_6_2" type="Sprite2D" parent="Level/WestRockWall" unique_id=1970675709]
+z_index = 1
+position = Vector2(320, 832)
+scale = Vector2(-1, 1)
+texture = ExtResource("rock_wall_left")
+
+[node name="Rock_7_0" type="Sprite2D" parent="Level/WestRockWall" unique_id=1941028241]
+z_index = 1
+position = Vector2(64, 960)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Rock_7_1" type="Sprite2D" parent="Level/WestRockWall" unique_id=995829541]
+z_index = 1
+position = Vector2(192, 960)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Rock_7_2" type="Sprite2D" parent="Level/WestRockWall" unique_id=1797654548]
+z_index = 1
+position = Vector2(320, 960)
+scale = Vector2(-1, 1)
+texture = ExtResource("rock_wall_left")
+
+[node name="Rock_8_0" type="Sprite2D" parent="Level/WestRockWall" unique_id=165003595]
+z_index = 1
+position = Vector2(64, 1088)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Rock_8_1" type="Sprite2D" parent="Level/WestRockWall" unique_id=1954293450]
+z_index = 1
+position = Vector2(192, 1088)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Rock_8_2" type="Sprite2D" parent="Level/WestRockWall" unique_id=1173582195]
+z_index = 1
+position = Vector2(320, 1088)
+scale = Vector2(-1, 1)
+texture = ExtResource("rock_wall_left")
+
+[node name="Rock_9_0" type="Sprite2D" parent="Level/WestRockWall" unique_id=1330094740]
+z_index = 1
+position = Vector2(64, 1216)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Rock_9_1" type="Sprite2D" parent="Level/WestRockWall" unique_id=131208371]
+z_index = 1
+position = Vector2(192, 1216)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Rock_9_2" type="Sprite2D" parent="Level/WestRockWall" unique_id=1442092556]
+z_index = 1
+position = Vector2(320, 1216)
+scale = Vector2(-1, 1)
+texture = ExtResource("rock_wall_left")
+
+[node name="Rock_10_0" type="Sprite2D" parent="Level/WestRockWall" unique_id=1522203799]
+z_index = 1
+position = Vector2(64, 1344)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Rock_10_1" type="Sprite2D" parent="Level/WestRockWall" unique_id=921054999]
+z_index = 1
+position = Vector2(192, 1344)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Rock_10_2" type="Sprite2D" parent="Level/WestRockWall" unique_id=914275162]
+z_index = 1
+position = Vector2(320, 1344)
+scale = Vector2(-1, 1)
+texture = ExtResource("rock_wall_left")
+
+[node name="LayoutSkeleton" type="Node2D" parent="Level" unique_id=397884545]
+metadata/architecture_only = true
+metadata/step = "C1 skeleton markers only"
+
+[node name="Branch_SkyWest" type="Node2D" parent="Level/LayoutSkeleton" unique_id=307744367]
+
+[node name="Entrance" type="Marker2D" parent="Level/LayoutSkeleton/Branch_SkyWest" unique_id=583566470]
+position = Vector2(1860, 748)
+
+[node name="Exit" type="Marker2D" parent="Level/LayoutSkeleton/Branch_SkyWest" unique_id=1596740336]
+position = Vector2(2550, -460)
+metadata/leads_to = "FinalGate"
+
+[node name="OptionalBossArena" type="Marker2D" parent="Level/LayoutSkeleton/Branch_SkyWest" unique_id=1796039591]
+position = Vector2(2260, -460)
+metadata/arena_bounds = Rect2(2004, -720, 512, 260)
+metadata/optional_boss = "empty - boss supplied later"
+
+[node name="RewardSpot_01" type="Marker2D" parent="Level/LayoutSkeleton/Branch_SkyWest" unique_id=653814632]
+position = Vector2(2260, 360)
+
+[node name="RewardSpot_02" type="Marker2D" parent="Level/LayoutSkeleton/Branch_SkyWest" unique_id=1293780071]
+position = Vector2(2360, -110)
+
+[node name="RewardSpot_03" type="Marker2D" parent="Level/LayoutSkeleton/Branch_SkyWest" unique_id=1017475771]
+position = Vector2(2490, -460)
+
+[node name="Lamp" type="Marker2D" parent="Level/LayoutSkeleton/Branch_SkyWest" unique_id=1292059818]
+position = Vector2(2230, -110)
+metadata/placeholder = "save lamp - no existing save-lamp pattern found"
+
+[node name="ShortcutBack" type="Marker2D" parent="Level/LayoutSkeleton/Branch_SkyWest" unique_id=868325571]
+position = Vector2(2540, -460)
+metadata/one_way = true
+metadata/placeholder = true
+
+[node name="Branch_SkyEast" type="Node2D" parent="Level/LayoutSkeleton" unique_id=2016462949]
+
+[node name="Entrance" type="Marker2D" parent="Level/LayoutSkeleton/Branch_SkyEast" unique_id=1761166844]
+position = Vector2(4580, 748)
+
+[node name="Exit" type="Marker2D" parent="Level/LayoutSkeleton/Branch_SkyEast" unique_id=947605547]
+position = Vector2(4890, 748)
+metadata/leads_to = "FinalGate"
+
+[node name="OptionalBossArena" type="Marker2D" parent="Level/LayoutSkeleton/Branch_SkyEast" unique_id=1641763476]
+position = Vector2(4650, -200)
+metadata/arena_bounds = Rect2(4428, -460, 448, 260)
+metadata/optional_boss = "empty - boss supplied later"
+
+[node name="RewardSpot_01" type="Marker2D" parent="Level/LayoutSkeleton/Branch_SkyEast" unique_id=1787435757]
+position = Vector2(4300, 470)
+
+[node name="RewardSpot_02" type="Marker2D" parent="Level/LayoutSkeleton/Branch_SkyEast" unique_id=2005515350]
+position = Vector2(4340, -60)
+
+[node name="RewardSpot_03" type="Marker2D" parent="Level/LayoutSkeleton/Branch_SkyEast" unique_id=373691552]
+position = Vector2(4850, -200)
+
+[node name="Lamp" type="Marker2D" parent="Level/LayoutSkeleton/Branch_SkyEast" unique_id=1354144810]
+position = Vector2(4400, 190)
+metadata/placeholder = "save lamp - no existing save-lamp pattern found"
+
+[node name="ShortcutBack" type="Marker2D" parent="Level/LayoutSkeleton/Branch_SkyEast" unique_id=1729121345]
+position = Vector2(4890, -200)
+metadata/one_way = true
+metadata/placeholder = true
+
+[node name="Branch_DownWest" type="Node2D" parent="Level/LayoutSkeleton" unique_id=1579095044]
+
+[node name="Entrance" type="Marker2D" parent="Level/LayoutSkeleton/Branch_DownWest" unique_id=841866441]
+position = Vector2(1000, 760)
+
+[node name="Exit" type="Marker2D" parent="Level/LayoutSkeleton/Branch_DownWest" unique_id=110895212]
+position = Vector2(1400, 1650)
+metadata/leads_to = "FinalGate"
+
+[node name="OptionalBossArena" type="Marker2D" parent="Level/LayoutSkeleton/Branch_DownWest" unique_id=420709757]
+position = Vector2(900, 1600)
+metadata/arena_bounds = Rect2(650, 1450, 500, 240)
+metadata/optional_boss = "empty - boss supplied later"
+
+[node name="RewardSpot_01" type="Marker2D" parent="Level/LayoutSkeleton/Branch_DownWest" unique_id=1351542713]
+position = Vector2(700, 1100)
+
+[node name="RewardSpot_02" type="Marker2D" parent="Level/LayoutSkeleton/Branch_DownWest" unique_id=1389159096]
+position = Vector2(1150, 1300)
+
+[node name="RewardSpot_03" type="Marker2D" parent="Level/LayoutSkeleton/Branch_DownWest" unique_id=1619616450]
+position = Vector2(800, 1780)
+
+[node name="Lamp" type="Marker2D" parent="Level/LayoutSkeleton/Branch_DownWest" unique_id=2113291004]
+position = Vector2(1050, 1250)
+metadata/placeholder = "save lamp - no existing save-lamp pattern found"
+
+[node name="ShortcutBack" type="Marker2D" parent="Level/LayoutSkeleton/Branch_DownWest" unique_id=1403274322]
+position = Vector2(1000, 900)
+metadata/one_way = true
+metadata/placeholder = true
+
+[node name="Branch_DownEast" type="Node2D" parent="Level/LayoutSkeleton" unique_id=1452443362]
+
+[node name="Entrance" type="Marker2D" parent="Level/LayoutSkeleton/Branch_DownEast" unique_id=1385359462]
+position = Vector2(1450, 1650)
+
+[node name="Exit" type="Marker2D" parent="Level/LayoutSkeleton/Branch_DownEast" unique_id=1298331425]
+position = Vector2(2150, 900)
+metadata/leads_to = "FinalGate"
+
+[node name="OptionalBossArena" type="Marker2D" parent="Level/LayoutSkeleton/Branch_DownEast" unique_id=1122031601]
+position = Vector2(1800, 1600)
+metadata/arena_bounds = Rect2(1550, 1450, 500, 240)
+metadata/optional_boss = "empty - boss supplied later"
+
+[node name="RewardSpot_01" type="Marker2D" parent="Level/LayoutSkeleton/Branch_DownEast" unique_id=1608658054]
+position = Vector2(1600, 1200)
+
+[node name="RewardSpot_02" type="Marker2D" parent="Level/LayoutSkeleton/Branch_DownEast" unique_id=349437916]
+position = Vector2(2000, 1350)
+
+[node name="RewardSpot_03" type="Marker2D" parent="Level/LayoutSkeleton/Branch_DownEast" unique_id=920262339]
+position = Vector2(1750, 1780)
+
+[node name="Lamp" type="Marker2D" parent="Level/LayoutSkeleton/Branch_DownEast" unique_id=1868964186]
+position = Vector2(1900, 1250)
+metadata/placeholder = "save lamp - no existing save-lamp pattern found"
+
+[node name="ShortcutBack" type="Marker2D" parent="Level/LayoutSkeleton/Branch_DownEast" unique_id=1857965729]
+position = Vector2(2150, 800)
+metadata/one_way = true
+metadata/placeholder = true
+
+[node name="FinalGate" type="Marker2D" parent="Level/LayoutSkeleton" unique_id=1995886441]
+position = Vector2(5400, 748)
+metadata/near = "MothReaperArenaPlaceholder"
+
+[node name="EastGraves" type="Marker2D" parent="Level/LayoutSkeleton" unique_id=1075711127]
+position = Vector2(1960, 748)
+
+[node name="HillTiles" type="Node2D" parent="Level" unique_id=197123341]
+
+[node name="HillArt" type="Sprite2D" parent="Level/HillTiles" unique_id=361709455]
+z_index = -1
+texture_filter = 1
+position = Vector2(478, 488)
+texture = ExtResource("hill_art")
+centered = false
+
+[node name="HillDressing" type="Node2D" parent="Level/HillTiles" unique_id=1497871144]
+
+[node name="Terrace1Fence" type="Sprite2D" parent="Level/HillTiles/HillDressing" unique_id=203694312]
+z_index = -3
+texture_filter = 1
+position = Vector2(1112, 591)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("17_qil01")
+
+[node name="Terrace1HeadstoneA" type="Sprite2D" parent="Level/HillTiles/HillDressing" unique_id=1990246690]
+z_index = -2
+texture_filter = 1
+position = Vector2(1046, 586.2)
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("28_tvjuj")
+
+[node name="Terrace1HeadstoneB" type="Sprite2D" parent="Level/HillTiles/HillDressing" unique_id=986896148]
+z_index = -2
+texture_filter = 1
+position = Vector2(1118, 590)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("30_fukak")
+
+[node name="Terrace1HeadstoneC" type="Sprite2D" parent="Level/HillTiles/HillDressing" unique_id=1607838630]
+z_index = -2
+texture_filter = 1
+position = Vector2(1188, 588.7)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("34_nx30a")
+
+[node name="LookoutHeadstone" type="Sprite2D" parent="Level/HillTiles/HillDressing" unique_id=302142728]
+z_index = -2
+texture_filter = 1
+position = Vector2(1500, 460.7)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("34_nx30a")
+
+[node name="StairsSkull" type="Sprite2D" parent="Level/HillTiles/HillDressing" unique_id=885310972]
+z_index = -1
+texture_filter = 1
+position = Vector2(2306, 739.1)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("31_u0vqy")
+
+[node name="StairsBone" type="Sprite2D" parent="Level/HillTiles/HillDressing" unique_id=1351527726]
+z_index = -1
+texture_filter = 1
+position = Vector2(2410, 737.4)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("20_1gjcc")
+
+[node name="EastBush" type="Sprite2D" parent="Level/HillTiles/HillDressing" unique_id=224551738]
+z_index = -1
+texture_filter = 1
+position = Vector2(2620, 718)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("21_uraxg")
+
+[node name="LookoutLanternGlow" type="Polygon2D" parent="Level/HillTiles/HillDressing" unique_id=2053574602]
+z_index = -2
+position = Vector2(1721.5, 446.6)
+color = Color(1, 0.73, 0.24, 0.1)
+polygon = PackedVector2Array(-9.8, -22.5, 9.8, -22.5, 47.9, 50.8, -47.9, 48.8)
+
+[node name="LookoutLantern" type="Sprite2D" parent="Level/HillTiles/HillDressing" unique_id=1189709946]
+z_index = -1
+texture_filter = 1
+position = Vector2(1720, 449)
+scale = Vector2(0.3516, 0.3516)
+texture = ExtResource("16_6e1lm")
+
+[node name="LampLight" type="PointLight2D" parent="Level/HillTiles/HillDressing/LookoutLantern" unique_id=561060838]
+position = Vector2(0, -72)
+color = Color(1, 0.78, 0.48, 1)
+energy = 0.7
+texture = SubResource("GradientTexture_torch_light")
+texture_scale = 1.3
+
+[node name="Lookout" type="Area2D" parent="Level/HillTiles/HillDressing" unique_id=180521324]
+position = Vector2(1600, 437)
+script = ExtResource("lookout_script")
+focus_target = NodePath("../../../Dressing/ArenaCrypt")
+metadata/note = "Hilltop lookout: first visit pans the camera to the cemetery crypt and back"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/HillTiles/HillDressing/Lookout" unique_id=284570285]
+shape = SubResource("LookoutShape")
+
+[node name="UpperRoute" type="Node2D" parent="Level" unique_id=1239808509]
+metadata/note = "Tile platforms rising above the cemetery road: empty optional boss arenas + crate placeholders"
+
+[node name="Step1" type="StaticBody2D" parent="Level/UpperRoute" unique_id=689503123]
+position = Vector2(3010, 492)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/Step1" unique_id=2026367501]
+position = Vector2(128, 8)
+shape = SubResource("UpperShape_256x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperRoute/Step1" unique_id=1959556040]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("za_a_cap_left")
+
+[node name="Tile1" type="Sprite2D" parent="Level/UpperRoute/Step1" unique_id=767041527]
+texture_filter = 1
+position = Vector2(192, 64)
+texture = ExtResource("za_a_cap_left")
+flip_h = true
+
+[node name="Step2" type="StaticBody2D" parent="Level/UpperRoute" unique_id=556338081]
+position = Vector2(3330, 364)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/Step2" unique_id=1100017561]
+position = Vector2(128, 8)
+shape = SubResource("UpperShape_256x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperRoute/Step2" unique_id=282211491]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("za_a_cap_left_broken")
+
+[node name="Tile1" type="Sprite2D" parent="Level/UpperRoute/Step2" unique_id=922403859]
+texture_filter = 1
+position = Vector2(192, 64)
+texture = ExtResource("za_a_cap_left_broken")
+flip_h = true
+
+[node name="Step3" type="StaticBody2D" parent="Level/UpperRoute" unique_id=1446135610]
+position = Vector2(3650, 236)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/Step3" unique_id=1178156261]
+position = Vector2(128, 8)
+shape = SubResource("UpperShape_256x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperRoute/Step3" unique_id=1244355384]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("za_a_cap_left")
+
+[node name="Tile1" type="Sprite2D" parent="Level/UpperRoute/Step3" unique_id=1807670467]
+texture_filter = 1
+position = Vector2(192, 64)
+texture = ExtResource("za_a_cap_left")
+flip_h = true
+
+[node name="BossArenaA_Floor" type="StaticBody2D" parent="Level/UpperRoute" unique_id=936221866]
+position = Vector2(3970, 108)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/BossArenaA_Floor" unique_id=253219945]
+position = Vector2(320, 8)
+shape = SubResource("UpperShape_640x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperRoute/BossArenaA_Floor" unique_id=205317972]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("za_a_cap_left")
+
+[node name="Tile1" type="Sprite2D" parent="Level/UpperRoute/BossArenaA_Floor" unique_id=1294126309]
+texture_filter = 1
+position = Vector2(192, 64)
+texture = ExtResource("za_a_mid_skull")
+
+[node name="Tile2" type="Sprite2D" parent="Level/UpperRoute/BossArenaA_Floor" unique_id=353509491]
+texture_filter = 1
+position = Vector2(320, 64)
+texture = ExtResource("za_a_mid_broken")
+
+[node name="Tile3" type="Sprite2D" parent="Level/UpperRoute/BossArenaA_Floor" unique_id=632383104]
+texture_filter = 1
+position = Vector2(448, 64)
+texture = ExtResource("za_a_mid")
+
+[node name="Tile4" type="Sprite2D" parent="Level/UpperRoute/BossArenaA_Floor" unique_id=1547847741]
+texture_filter = 1
+position = Vector2(576, 64)
+texture = ExtResource("za_a_cap_left")
+flip_h = true
+
+[node name="CrateNook" type="StaticBody2D" parent="Level/UpperRoute" unique_id=1895056458]
+position = Vector2(4674, 236)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/CrateNook" unique_id=948081780]
+position = Vector2(64, 8)
+shape = SubResource("UpperShape_128x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperRoute/CrateNook" unique_id=175342744]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("za_a_single")
+
+[node name="Step5" type="StaticBody2D" parent="Level/UpperRoute" unique_id=1622740090]
+position = Vector2(3650, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/Step5" unique_id=1525341210]
+position = Vector2(128, 8)
+shape = SubResource("UpperShape_256x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperRoute/Step5" unique_id=1335560721]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("za_a_cap_left_broken")
+
+[node name="Tile1" type="Sprite2D" parent="Level/UpperRoute/Step5" unique_id=525071811]
+texture_filter = 1
+position = Vector2(192, 64)
+texture = ExtResource("za_a_cap_left_broken")
+flip_h = true
+
+[node name="Step6" type="StaticBody2D" parent="Level/UpperRoute" unique_id=811123664]
+position = Vector2(3330, -148)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/Step6" unique_id=666307583]
+position = Vector2(128, 8)
+shape = SubResource("UpperShape_256x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperRoute/Step6" unique_id=754761034]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("za_a_cap_left")
+
+[node name="Tile1" type="Sprite2D" parent="Level/UpperRoute/Step6" unique_id=1462945889]
+texture_filter = 1
+position = Vector2(192, 64)
+texture = ExtResource("za_a_cap_left")
+flip_h = true
+
+[node name="Step7" type="StaticBody2D" parent="Level/UpperRoute" unique_id=406504202]
+position = Vector2(3650, -276)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/Step7" unique_id=346668659]
+position = Vector2(128, 8)
+shape = SubResource("UpperShape_256x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperRoute/Step7" unique_id=1878073489]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("za_a_cap_left_broken")
+
+[node name="Tile1" type="Sprite2D" parent="Level/UpperRoute/Step7" unique_id=1330346223]
+texture_filter = 1
+position = Vector2(192, 64)
+texture = ExtResource("za_a_cap_left_broken")
+flip_h = true
+
+[node name="BossArenaB_Floor" type="StaticBody2D" parent="Level/UpperRoute" unique_id=1355460245]
+position = Vector2(3970, -404)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/BossArenaB_Floor" unique_id=271000709]
+position = Vector2(384, 8)
+shape = SubResource("UpperShape_768x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperRoute/BossArenaB_Floor" unique_id=428547980]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("za_a_cap_left_broken")
+
+[node name="Tile1" type="Sprite2D" parent="Level/UpperRoute/BossArenaB_Floor" unique_id=1051761557]
+texture_filter = 1
+position = Vector2(192, 64)
+texture = ExtResource("za_a_mid_broken_b")
+
+[node name="Tile2" type="Sprite2D" parent="Level/UpperRoute/BossArenaB_Floor" unique_id=1594369014]
+texture_filter = 1
+position = Vector2(320, 64)
+texture = ExtResource("za_a_mid_ribs")
+
+[node name="Tile3" type="Sprite2D" parent="Level/UpperRoute/BossArenaB_Floor" unique_id=721044901]
+texture_filter = 1
+position = Vector2(448, 64)
+texture = ExtResource("za_a_mid_broken")
+
+[node name="Tile4" type="Sprite2D" parent="Level/UpperRoute/BossArenaB_Floor" unique_id=237578699]
+texture_filter = 1
+position = Vector2(576, 64)
+texture = ExtResource("za_a_mid")
+
+[node name="Tile5" type="Sprite2D" parent="Level/UpperRoute/BossArenaB_Floor" unique_id=1782733356]
+texture_filter = 1
+position = Vector2(704, 64)
+texture = ExtResource("za_a_cap_left")
+flip_h = true
+
+[node name="Step8" type="StaticBody2D" parent="Level/UpperRoute" unique_id=669014420]
+position = Vector2(4802, -276)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/Step8" unique_id=1275208799]
+position = Vector2(128, 8)
+shape = SubResource("UpperShape_256x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperRoute/Step8" unique_id=1943950864]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("za_a_cap_left")
+
+[node name="Tile1" type="Sprite2D" parent="Level/UpperRoute/Step8" unique_id=980851560]
+texture_filter = 1
+position = Vector2(192, 64)
+texture = ExtResource("za_a_cap_left")
+flip_h = true
+
+[node name="Step9" type="StaticBody2D" parent="Level/UpperRoute" unique_id=302157620]
+position = Vector2(5122, -108)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/Step9" unique_id=1599105914]
+position = Vector2(64, 8)
+shape = SubResource("UpperShape_128x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperRoute/Step9" unique_id=910377866]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("za_a_single_broken")
+
+[node name="LadderToUpperRoute" type="Area2D" parent="Level/UpperRoute" unique_id=1071511186 groups=["ladder"]]
+position = Vector2(3138, 492)
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/LadderToUpperRoute" unique_id=1510418286]
+position = Vector2(0, 128)
+shape = SubResource("UpperShape_48x256")
+
+[node name="LadderArt0" type="Sprite2D" parent="Level/UpperRoute/LadderToUpperRoute" unique_id=1741959735]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 230.4)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="LadderArt1" type="Sprite2D" parent="Level/UpperRoute/LadderToUpperRoute" unique_id=1615524783]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 179.2)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="LadderArt2" type="Sprite2D" parent="Level/UpperRoute/LadderToUpperRoute" unique_id=1404227343]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 128)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="LadderArt3" type="Sprite2D" parent="Level/UpperRoute/LadderToUpperRoute" unique_id=1582790975]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 76.8)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="LadderArt4" type="Sprite2D" parent="Level/UpperRoute/LadderToUpperRoute" unique_id=1629169140]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 25.6)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="OptionalBossArena_A" type="Marker2D" parent="Level/UpperRoute" unique_id=1523881543]
+position = Vector2(4290, 108)
+metadata/arena_bounds = Rect2(3970, -152, 640, 260)
+metadata/optional_boss = "empty - boss supplied later"
+metadata/defeated_flag = "cemetery_upper_boss_a_defeated"
+
+[node name="OptionalBossArena_B" type="Marker2D" parent="Level/UpperRoute" unique_id=219024329]
+position = Vector2(4354, -404)
+metadata/arena_bounds = Rect2(3970, -664, 768, 260)
+metadata/optional_boss = "empty - boss supplied later"
+metadata/defeated_flag = "cemetery_upper_boss_b_defeated"
+
+[node name="Crate_01" type="StaticBody2D" parent="Level/UpperRoute" unique_id=1752579971]
+position = Vector2(4738, 214)
+metadata/breakable_crate_placeholder = true
+metadata/points = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/Crate_01" unique_id=422333531]
+shape = SubResource("UpperShape_44x44")
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/UpperRoute/Crate_01" unique_id=568131487]
+texture_filter = 1
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("upper_crate")
+
+[node name="Crate_02" type="StaticBody2D" parent="Level/UpperRoute" unique_id=1575719313]
+position = Vector2(4520, 86)
+metadata/breakable_crate_placeholder = true
+metadata/points = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/Crate_02" unique_id=660889486]
+shape = SubResource("UpperShape_44x44")
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/UpperRoute/Crate_02" unique_id=124173958]
+texture_filter = 1
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("upper_crate")
+
+[node name="Crate_03" type="StaticBody2D" parent="Level/UpperRoute" unique_id=1680425115]
+position = Vector2(3394, -170)
+metadata/breakable_crate_placeholder = true
+metadata/points = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/Crate_03" unique_id=611121554]
+shape = SubResource("UpperShape_44x44")
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/UpperRoute/Crate_03" unique_id=596411196]
+texture_filter = 1
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("upper_crate")
+
+[node name="Crate_04" type="StaticBody2D" parent="Level/UpperRoute" unique_id=1003915772]
+position = Vector2(4620, -426)
+metadata/breakable_crate_placeholder = true
+metadata/points = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/Crate_04" unique_id=1322641778]
+shape = SubResource("UpperShape_44x44")
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/UpperRoute/Crate_04" unique_id=954480662]
+texture_filter = 1
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("upper_crate")
+
+[node name="Crate_05" type="StaticBody2D" parent="Level/UpperRoute" unique_id=1573932324]
+position = Vector2(4900, -298)
+metadata/breakable_crate_placeholder = true
+metadata/points = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/Crate_05" unique_id=1786033380]
+shape = SubResource("UpperShape_44x44")
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/UpperRoute/Crate_05" unique_id=398175397]
+texture_filter = 1
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("upper_crate")
+
+[node name="ZoneA_East" type="Node2D" parent="Level/UpperRoute" unique_id=1990943013]
+metadata/note = "Zone A east extension (before the gate): steps, crate nook, optional arena C, ladder down near the gate"
+
+[node name="ZoneA_Step01" type="StaticBody2D" parent="Level/UpperRoute/ZoneA_East" unique_id=369615468]
+position = Vector2(5314, -236)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_Step01" unique_id=196021311]
+position = Vector2(128, 8)
+shape = SubResource("UpperShape_256x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_Step01" unique_id=2023281527]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("za_a_cap_left")
+
+[node name="Tile1" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_Step01" unique_id=475507089]
+texture_filter = 1
+position = Vector2(192, 64)
+texture = ExtResource("za_a_cap_left")
+flip_h = true
+
+[node name="ZoneA_CrateNook" type="StaticBody2D" parent="Level/UpperRoute/ZoneA_East" unique_id=766337474]
+position = Vector2(5634, -108)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_CrateNook" unique_id=682036425]
+position = Vector2(64, 8)
+shape = SubResource("UpperShape_128x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_CrateNook" unique_id=764278447]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("za_a_single")
+
+[node name="Crate_06" type="StaticBody2D" parent="Level/UpperRoute/ZoneA_East" unique_id=283805355]
+position = Vector2(5666, -130)
+metadata/breakable_crate_placeholder = true
+metadata/points = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/ZoneA_East/Crate_06" unique_id=1267090754]
+shape = SubResource("UpperShape_44x44")
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/Crate_06" unique_id=2024456639]
+texture_filter = 1
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("upper_crate")
+
+[node name="Crate_07" type="StaticBody2D" parent="Level/UpperRoute/ZoneA_East" unique_id=880969183]
+position = Vector2(5730, -130)
+metadata/breakable_crate_placeholder = true
+metadata/points = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/ZoneA_East/Crate_07" unique_id=380636686]
+shape = SubResource("UpperShape_44x44")
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/Crate_07" unique_id=1924040352]
+texture_filter = 1
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("upper_crate")
+
+[node name="ZoneA_ArenaC_Floor" type="StaticBody2D" parent="Level/UpperRoute/ZoneA_East" unique_id=300692610]
+position = Vector2(5634, -364)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_ArenaC_Floor" unique_id=1460321449]
+position = Vector2(320, 8)
+shape = SubResource("UpperShape_640x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_ArenaC_Floor" unique_id=1251780402]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("za_a_cap_left")
+
+[node name="Tile1" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_ArenaC_Floor" unique_id=1013439659]
+texture_filter = 1
+position = Vector2(192, 64)
+texture = ExtResource("za_a_mid")
+
+[node name="Tile2" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_ArenaC_Floor" unique_id=2049885861]
+texture_filter = 1
+position = Vector2(320, 64)
+texture = ExtResource("za_a_mid_skull")
+
+[node name="Tile3" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_ArenaC_Floor" unique_id=1047190420]
+texture_filter = 1
+position = Vector2(448, 64)
+texture = ExtResource("za_a_mid_ribs")
+
+[node name="Tile4" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_ArenaC_Floor" unique_id=1581688109]
+texture_filter = 1
+position = Vector2(576, 64)
+texture = ExtResource("za_a_cap_left")
+flip_h = true
+
+[node name="OptionalBossArena_C" type="Marker2D" parent="Level/UpperRoute/ZoneA_East" unique_id=1691321729]
+position = Vector2(5954, -364)
+metadata/arena_bounds = Rect2(5634, -624, 640, 260)
+metadata/optional_boss = "empty - boss supplied later"
+metadata/defeated_flag = "cemetery_upper_boss_c_defeated"
+
+[node name="ZoneA_Step02" type="StaticBody2D" parent="Level/UpperRoute/ZoneA_East" unique_id=1562085713]
+position = Vector2(6338, -236)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_Step02" unique_id=423049740]
+position = Vector2(128, 8)
+shape = SubResource("UpperShape_256x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_Step02" unique_id=1710372544]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("za_a_cap_left_broken")
+
+[node name="Tile1" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_Step02" unique_id=1008373804]
+texture_filter = 1
+position = Vector2(192, 64)
+texture = ExtResource("za_a_cap_left_broken")
+flip_h = true
+
+[node name="ZoneA_EastEnd" type="StaticBody2D" parent="Level/UpperRoute/ZoneA_East" unique_id=759366306]
+position = Vector2(6658, -364)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_EastEnd" unique_id=475638125]
+position = Vector2(64, 8)
+shape = SubResource("UpperShape_128x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_EastEnd" unique_id=1297238680]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("za_a_single_broken_b")
+
+[node name="ZoneA_Down01" type="StaticBody2D" parent="Level/UpperRoute/ZoneA_East" unique_id=678253409]
+position = Vector2(6658, -108)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_Down01" unique_id=1307181775]
+position = Vector2(64, 8)
+shape = SubResource("UpperShape_128x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_Down01" unique_id=1047044654]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("za_a_single_broken")
+
+[node name="ZoneA_Down02" type="StaticBody2D" parent="Level/UpperRoute/ZoneA_East" unique_id=1227817823]
+position = Vector2(6338, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_Down02" unique_id=382113720]
+position = Vector2(128, 8)
+shape = SubResource("UpperShape_256x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_Down02" unique_id=1477097619]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("37_6muqy")
+
+[node name="Tile1" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_Down02" unique_id=945881144]
+texture_filter = 1
+position = Vector2(192, 64)
+texture = ExtResource("39_hxk04")
+
+[node name="ZoneA_LadderLedge" type="StaticBody2D" parent="Level/UpperRoute/ZoneA_East" unique_id=175500934]
+position = Vector2(6594, 148)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_LadderLedge" unique_id=946775804]
+position = Vector2(64, 8)
+shape = SubResource("UpperShape_128x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/ZoneA_LadderLedge" unique_id=1740998145]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("za_a_single")
+
+[node name="LadderToZoneAEast" type="Area2D" parent="Level/UpperRoute/ZoneA_East" unique_id=1211289551 groups=["ladder"]]
+position = Vector2(6658, 148)
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperRoute/ZoneA_East/LadderToZoneAEast" unique_id=1091175150]
+position = Vector2(0, 314)
+shape = SubResource("UpperShape_48x600")
+
+[node name="LadderArt0" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/LadderToZoneAEast" unique_id=181044681]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 574.4)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="LadderArt1" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/LadderToZoneAEast" unique_id=1067134658]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 523.2)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="LadderArt2" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/LadderToZoneAEast" unique_id=103982819]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 472)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="LadderArt3" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/LadderToZoneAEast" unique_id=2069180485]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 420.8)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="LadderArt4" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/LadderToZoneAEast" unique_id=1987687310]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 369.6)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="LadderArt5" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/LadderToZoneAEast" unique_id=1336584400]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 318.4)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="LadderArt6" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/LadderToZoneAEast" unique_id=1045391566]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 267.2)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="LadderArt7" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/LadderToZoneAEast" unique_id=457665642]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 216)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="LadderArt8" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/LadderToZoneAEast" unique_id=739900947]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 164.8)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="LadderArt9" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/LadderToZoneAEast" unique_id=735486496]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 113.6)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="LadderArt10" type="Sprite2D" parent="Level/UpperRoute/ZoneA_East/LadderToZoneAEast" unique_id=1804662081]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 62.4)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="DemoBridge" type="Node2D" parent="Level" unique_id=660807939]
+position = Vector2(5470, 770)
+script = ExtResource("br_12_hk8g7")
+
+[node name="BridgeDeck" type="Node2D" parent="Level/DemoBridge" unique_id=324355811]
+
+[node name="WalkingSurface" type="StaticBody2D" parent="Level/DemoBridge/BridgeDeck" unique_id=918152263]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/DemoBridge/BridgeDeck/WalkingSurface" unique_id=296311572]
+polygon = PackedVector2Array(-64, -22, 32, -22, 96, -19, 160, -15, 224, -12, 288, -12, 352, -15, 416, -19, 480, -22, 576, -22, 576, 64, -64, 64)
+
+[node name="Plank_00" type="AnimatableBody2D" parent="Level/DemoBridge/BridgeDeck" unique_id=658752789]
+physics_interpolation_mode = 2
+position = Vector2(32, -14)
+rotation = 0.035
+sync_to_physics = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/DemoBridge/BridgeDeck/Plank_00" unique_id=638346044]
+shape = SubResource("br_RectangleShape2D_uraxg")
+disabled = true
+
+[node name="BridgePiece" type="Sprite2D" parent="Level/DemoBridge/BridgeDeck/Plank_00" unique_id=2109220274]
+z_index = 1
+scale = Vector2(1.1, 1)
+texture = ExtResource("br_13_1su6u")
+
+[node name="Plank_01" type="AnimatableBody2D" parent="Level/DemoBridge/BridgeDeck" unique_id=784477199]
+physics_interpolation_mode = 2
+position = Vector2(96, -11)
+rotation = 0.028
+sync_to_physics = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/DemoBridge/BridgeDeck/Plank_01" unique_id=2113800879]
+shape = SubResource("br_RectangleShape2D_ub0fu")
+disabled = true
+
+[node name="BridgePiece" type="Sprite2D" parent="Level/DemoBridge/BridgeDeck/Plank_01" unique_id=1810951639]
+z_index = 1
+scale = Vector2(1.1, 1)
+texture = ExtResource("br_14_4ko12")
+
+[node name="Plank_02" type="AnimatableBody2D" parent="Level/DemoBridge/BridgeDeck" unique_id=487146161]
+physics_interpolation_mode = 2
+position = Vector2(160, -7)
+rotation = 0.018
+sync_to_physics = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/DemoBridge/BridgeDeck/Plank_02" unique_id=980041145]
+shape = SubResource("br_RectangleShape2D_738wq")
+disabled = true
+
+[node name="BridgePiece" type="Sprite2D" parent="Level/DemoBridge/BridgeDeck/Plank_02" unique_id=2051608905]
+z_index = 1
+scale = Vector2(1.1, 1)
+texture = ExtResource("br_13_1su6u")
+
+[node name="Plank_03" type="AnimatableBody2D" parent="Level/DemoBridge/BridgeDeck" unique_id=1841070913]
+physics_interpolation_mode = 2
+position = Vector2(224, -4)
+rotation = 0.006
+sync_to_physics = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/DemoBridge/BridgeDeck/Plank_03" unique_id=757525281]
+shape = SubResource("br_RectangleShape2D_lftyp")
+disabled = true
+
+[node name="BridgePiece" type="Sprite2D" parent="Level/DemoBridge/BridgeDeck/Plank_03" unique_id=990371991]
+z_index = 1
+scale = Vector2(1.1, 1)
+texture = ExtResource("br_14_4ko12")
+
+[node name="Plank_04" type="AnimatableBody2D" parent="Level/DemoBridge/BridgeDeck" unique_id=1180388251]
+physics_interpolation_mode = 2
+position = Vector2(288, -4)
+rotation = -0.006
+sync_to_physics = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/DemoBridge/BridgeDeck/Plank_04" unique_id=923346906]
+shape = SubResource("br_RectangleShape2D_ga476")
+disabled = true
+
+[node name="BridgePiece" type="Sprite2D" parent="Level/DemoBridge/BridgeDeck/Plank_04" unique_id=1941775245]
+z_index = 1
+scale = Vector2(1.1, 1)
+texture = ExtResource("br_13_1su6u")
+
+[node name="Plank_05" type="AnimatableBody2D" parent="Level/DemoBridge/BridgeDeck" unique_id=1320136732]
+physics_interpolation_mode = 2
+position = Vector2(352, -7)
+rotation = -0.018
+sync_to_physics = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/DemoBridge/BridgeDeck/Plank_05" unique_id=1814520578]
+shape = SubResource("br_RectangleShape2D_vf3go")
+disabled = true
+
+[node name="BridgePiece" type="Sprite2D" parent="Level/DemoBridge/BridgeDeck/Plank_05" unique_id=570303473]
+z_index = 1
+scale = Vector2(1.1, 1)
+texture = ExtResource("br_14_4ko12")
+
+[node name="Plank_06" type="AnimatableBody2D" parent="Level/DemoBridge/BridgeDeck" unique_id=870997799]
+physics_interpolation_mode = 2
+position = Vector2(416, -11)
+rotation = -0.028
+sync_to_physics = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/DemoBridge/BridgeDeck/Plank_06" unique_id=946292727]
+shape = SubResource("br_RectangleShape2D_1k0py")
+disabled = true
+
+[node name="BridgePiece" type="Sprite2D" parent="Level/DemoBridge/BridgeDeck/Plank_06" unique_id=1436224381]
+z_index = 1
+scale = Vector2(1.1, 1)
+texture = ExtResource("br_13_1su6u")
+
+[node name="Plank_07" type="AnimatableBody2D" parent="Level/DemoBridge/BridgeDeck" unique_id=1409609730]
+physics_interpolation_mode = 2
+position = Vector2(480, -14)
+rotation = -0.035
+sync_to_physics = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/DemoBridge/BridgeDeck/Plank_07" unique_id=662659495]
+shape = SubResource("br_RectangleShape2D_coe7x")
+disabled = true
+
+[node name="BridgePiece" type="Sprite2D" parent="Level/DemoBridge/BridgeDeck/Plank_07" unique_id=1158743955]
+z_index = 1
+scale = Vector2(1.1, 1)
+texture = ExtResource("br_14_4ko12")
+
+[node name="PlayerTrigger" type="Area2D" parent="Level/DemoBridge" unique_id=2000164457]
+position = Vector2(256, -10)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/DemoBridge/PlayerTrigger" unique_id=1192765581]
+z_index = -50
+position = Vector2(5, 9)
+shape = SubResource("br_RectangleShape2D_bridge_trigger")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Level/DemoBridge" unique_id=112693198]
+callback_mode_process = 0
+libraries/ = SubResource("br_AnimationLibrary_iprd0")
+
+[node name="PitKillZone" type="Area2D" parent="Level" unique_id=745961627]
+position = Vector2(5726, 1320)
+script = ExtResource("br_kill_zone")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/PitKillZone" unique_id=686214199]
+shape = SubResource("br_pit_kill")
+
+[node name="Timer" type="Timer" parent="Level/PitKillZone" unique_id=1755852448]
+wait_time = 0.15
+one_shot = true
+
+[node name="DarkCemeteryRoad" type="Node2D" parent="Level" unique_id=1328514657]
+modulate = Color(0.5, 0.5, 0.56, 1)
+metadata/note = "Serious dark cemetery road, one step below the arena (demo)"
+
+[node name="Tiles" type="Node2D" parent="Level/DarkCemeteryRoad" unique_id=1968714138]
+
+[node name="Top_00" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1130797167]
+texture_filter = 1
+position = Vector2(6942, 940)
+texture = ExtResource("rock_wall_top_left")
+
+[node name="Fill_00_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1532162202]
+z_index = -1
+texture_filter = 1
+position = Vector2(6942, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_00_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1046262777]
+z_index = -1
+texture_filter = 1
+position = Vector2(6942, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_01" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=319813818]
+texture_filter = 1
+position = Vector2(7070, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_01_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1889290890]
+z_index = -1
+texture_filter = 1
+position = Vector2(7070, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_01_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=777301476]
+z_index = -1
+texture_filter = 1
+position = Vector2(7070, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_02" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=264267496]
+texture_filter = 1
+position = Vector2(7198, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_02_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=851452759]
+z_index = -1
+texture_filter = 1
+position = Vector2(7198, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_02_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1414610203]
+z_index = -1
+texture_filter = 1
+position = Vector2(7198, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_03" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=131051954]
+texture_filter = 1
+position = Vector2(7326, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_03_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1429061312]
+z_index = -1
+texture_filter = 1
+position = Vector2(7326, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_03_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1469031504]
+z_index = -1
+texture_filter = 1
+position = Vector2(7326, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_04" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1606847095]
+texture_filter = 1
+position = Vector2(7454, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_04_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=966454492]
+z_index = -1
+texture_filter = 1
+position = Vector2(7454, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_04_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1345277900]
+z_index = -1
+texture_filter = 1
+position = Vector2(7454, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_05" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1973552801]
+texture_filter = 1
+position = Vector2(7582, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_05_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=525069170]
+z_index = -1
+texture_filter = 1
+position = Vector2(7582, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_05_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=823283968]
+z_index = -1
+texture_filter = 1
+position = Vector2(7582, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_06" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=941496566]
+texture_filter = 1
+position = Vector2(7710, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_06_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=359109763]
+z_index = -1
+texture_filter = 1
+position = Vector2(7710, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_06_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1528750943]
+z_index = -1
+texture_filter = 1
+position = Vector2(7710, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_07" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=689676642]
+texture_filter = 1
+position = Vector2(7838, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_07_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=817802581]
+z_index = -1
+texture_filter = 1
+position = Vector2(7838, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_07_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1371560238]
+z_index = -1
+texture_filter = 1
+position = Vector2(7838, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_08" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1190278244]
+texture_filter = 1
+position = Vector2(7966, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_08_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1972405964]
+z_index = -1
+texture_filter = 1
+position = Vector2(7966, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_08_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=704761425]
+z_index = -1
+texture_filter = 1
+position = Vector2(7966, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_09" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=655224302]
+texture_filter = 1
+position = Vector2(8094, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_09_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1111754025]
+z_index = -1
+texture_filter = 1
+position = Vector2(8094, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_09_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1956402395]
+z_index = -1
+texture_filter = 1
+position = Vector2(8094, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_10" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=514769856]
+texture_filter = 1
+position = Vector2(8222, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_10_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=2036020441]
+z_index = -1
+texture_filter = 1
+position = Vector2(8222, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_10_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=562138803]
+z_index = -1
+texture_filter = 1
+position = Vector2(8222, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_11" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=923180317]
+texture_filter = 1
+position = Vector2(8350, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_11_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1987842901]
+z_index = -1
+texture_filter = 1
+position = Vector2(8350, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_11_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=2005521995]
+z_index = -1
+texture_filter = 1
+position = Vector2(8350, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_12" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1898083897]
+texture_filter = 1
+position = Vector2(8478, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_12_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1831704101]
+z_index = -1
+texture_filter = 1
+position = Vector2(8478, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_12_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1734931795]
+z_index = -1
+texture_filter = 1
+position = Vector2(8478, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_13" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=588299200]
+texture_filter = 1
+position = Vector2(8606, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_13_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1371489499]
+z_index = -1
+texture_filter = 1
+position = Vector2(8606, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_13_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=776232934]
+z_index = -1
+texture_filter = 1
+position = Vector2(8606, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_14" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=460733774]
+texture_filter = 1
+position = Vector2(8734, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_14_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1906071196]
+z_index = -1
+texture_filter = 1
+position = Vector2(8734, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_14_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1335101552]
+z_index = -1
+texture_filter = 1
+position = Vector2(8734, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_15" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1284291953]
+texture_filter = 1
+position = Vector2(8862, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_15_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=972425674]
+z_index = -1
+texture_filter = 1
+position = Vector2(8862, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_15_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=514407771]
+z_index = -1
+texture_filter = 1
+position = Vector2(8862, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_16" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=791744666]
+texture_filter = 1
+position = Vector2(8990, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_16_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=626516803]
+z_index = -1
+texture_filter = 1
+position = Vector2(8990, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_16_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1722126391]
+z_index = -1
+texture_filter = 1
+position = Vector2(8990, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_17" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=999616419]
+texture_filter = 1
+position = Vector2(9118, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_17_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1173710453]
+z_index = -1
+texture_filter = 1
+position = Vector2(9118, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_17_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1250448514]
+z_index = -1
+texture_filter = 1
+position = Vector2(9118, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_18" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1679238652]
+texture_filter = 1
+position = Vector2(9246, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_18_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=376096964]
+z_index = -1
+texture_filter = 1
+position = Vector2(9246, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_18_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1632149639]
+z_index = -1
+texture_filter = 1
+position = Vector2(9246, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_19" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=451178255]
+texture_filter = 1
+position = Vector2(9374, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_19_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=832887806]
+z_index = -1
+texture_filter = 1
+position = Vector2(9374, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_19_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1501339618]
+z_index = -1
+texture_filter = 1
+position = Vector2(9374, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_20" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=684874534]
+texture_filter = 1
+position = Vector2(9502, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_20_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=609771296]
+z_index = -1
+texture_filter = 1
+position = Vector2(9502, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_20_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1495181267]
+z_index = -1
+texture_filter = 1
+position = Vector2(9502, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_21" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1334231147]
+texture_filter = 1
+position = Vector2(9630, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_21_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=703781216]
+z_index = -1
+texture_filter = 1
+position = Vector2(9630, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_21_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1477507505]
+z_index = -1
+texture_filter = 1
+position = Vector2(9630, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_22" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=927975413]
+texture_filter = 1
+position = Vector2(9758, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_22_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1402128879]
+z_index = -1
+texture_filter = 1
+position = Vector2(9758, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_22_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=518266371]
+z_index = -1
+texture_filter = 1
+position = Vector2(9758, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_23" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1077620281]
+texture_filter = 1
+position = Vector2(9886, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_23_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=857794588]
+z_index = -1
+texture_filter = 1
+position = Vector2(9886, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_23_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=844464845]
+z_index = -1
+texture_filter = 1
+position = Vector2(9886, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_24" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=835360471]
+texture_filter = 1
+position = Vector2(10014, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_24_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=648799569]
+z_index = -1
+texture_filter = 1
+position = Vector2(10014, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_24_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1583544273]
+z_index = -1
+texture_filter = 1
+position = Vector2(10014, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Top_25" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1615567848]
+texture_filter = 1
+position = Vector2(10142, 940)
+texture = ExtResource("rock_wall_top")
+
+[node name="Fill_25_0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=563546799]
+z_index = -1
+texture_filter = 1
+position = Vector2(10142, 1068)
+texture = ExtResource("rock_wall_fill")
+
+[node name="Fill_25_1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Tiles" unique_id=1825780150]
+z_index = -1
+texture_filter = 1
+position = Vector2(10142, 1196)
+texture = ExtResource("rock_wall_fill")
+
+[node name="RoadStones" type="Node2D" parent="Level/DarkCemeteryRoad" unique_id=634363271]
+modulate = Color(0.75, 0.75, 0.8, 1)
+
+[node name="Stone00" type="Sprite2D" parent="Level/DarkCemeteryRoad/RoadStones" unique_id=335383271]
+texture_filter = 1
+position = Vector2(7058, 890)
+scale = Vector2(1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="Stone01" type="Sprite2D" parent="Level/DarkCemeteryRoad/RoadStones" unique_id=333840236]
+texture_filter = 1
+position = Vector2(7293, 890)
+scale = Vector2(-1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="Stone02" type="Sprite2D" parent="Level/DarkCemeteryRoad/RoadStones" unique_id=1222312054]
+texture_filter = 1
+position = Vector2(7528, 890)
+scale = Vector2(1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="Stone03" type="Sprite2D" parent="Level/DarkCemeteryRoad/RoadStones" unique_id=1034671931]
+texture_filter = 1
+position = Vector2(7763, 890)
+scale = Vector2(-1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="Stone04" type="Sprite2D" parent="Level/DarkCemeteryRoad/RoadStones" unique_id=1567443476]
+texture_filter = 1
+position = Vector2(7998, 890)
+scale = Vector2(1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="Stone05" type="Sprite2D" parent="Level/DarkCemeteryRoad/RoadStones" unique_id=764122063]
+texture_filter = 1
+position = Vector2(8233, 890)
+scale = Vector2(-1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="Stone06" type="Sprite2D" parent="Level/DarkCemeteryRoad/RoadStones" unique_id=2081353155]
+texture_filter = 1
+position = Vector2(8468, 890)
+scale = Vector2(1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="Stone07" type="Sprite2D" parent="Level/DarkCemeteryRoad/RoadStones" unique_id=1141344749]
+texture_filter = 1
+position = Vector2(8703, 890)
+scale = Vector2(-1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="Stone08" type="Sprite2D" parent="Level/DarkCemeteryRoad/RoadStones" unique_id=2129708780]
+texture_filter = 1
+position = Vector2(8938, 890)
+scale = Vector2(1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="Stone09" type="Sprite2D" parent="Level/DarkCemeteryRoad/RoadStones" unique_id=244104675]
+texture_filter = 1
+position = Vector2(9173, 890)
+scale = Vector2(-1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="Stone10" type="Sprite2D" parent="Level/DarkCemeteryRoad/RoadStones" unique_id=1367409844]
+texture_filter = 1
+position = Vector2(9408, 890)
+scale = Vector2(1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="Stone11" type="Sprite2D" parent="Level/DarkCemeteryRoad/RoadStones" unique_id=622622506]
+texture_filter = 1
+position = Vector2(9643, 890)
+scale = Vector2(-1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="Stone12" type="Sprite2D" parent="Level/DarkCemeteryRoad/RoadStones" unique_id=1672387798]
+texture_filter = 1
+position = Vector2(9878, 890)
+scale = Vector2(1, 0.45)
+texture = ExtResource("road_stones")
+
+[node name="Dressing" type="Node2D" parent="Level/DarkCemeteryRoad" unique_id=384892568]
+
+[node name="DeadTree00" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=1216053504]
+z_index = -5
+texture_filter = 1
+position = Vector2(7050, 776.5)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("15_ip4fc")
+
+[node name="Fence03" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=1160359615]
+z_index = -3
+texture_filter = 1
+position = Vector2(7480, 847)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("18_k753e")
+
+[node name="Skull04" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=904716684]
+z_index = -1
+texture_filter = 1
+position = Vector2(7560, 867.1)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("31_u0vqy")
+
+[node name="Headstone05" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=343348810]
+z_index = -2
+texture_filter = 1
+position = Vector2(7700, 844.7)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("34_nx30a")
+
+[node name="DeadTree06" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=1991508356]
+z_index = -5
+texture_filter = 1
+position = Vector2(7900, 776.5)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("19_1w3in")
+
+[node name="Coffin07" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=943719429]
+z_index = -2
+texture_filter = 1
+position = Vector2(8050, 838.1)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("32_0e5vl")
+
+[node name="Headstone08" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=1285383133]
+z_index = -2
+texture_filter = 1
+position = Vector2(8200, 842.2)
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("28_tvjuj")
+
+[node name="Fence09" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=1171147419]
+z_index = -3
+texture_filter = 1
+position = Vector2(8350, 847)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("17_qil01")
+
+[node name="Headstone10" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=440078745]
+z_index = -2
+texture_filter = 1
+position = Vector2(8480, 846)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("30_fukak")
+
+[node name="Bone11" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=968271012]
+z_index = -1
+texture_filter = 1
+position = Vector2(8560, 865.4)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("20_1gjcc")
+
+[node name="StoneFence12" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=670458379]
+z_index = -3
+texture_filter = 1
+position = Vector2(8750, 839.6)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("25_lftyp")
+
+[node name="Headstone13" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=1924860225]
+z_index = -2
+texture_filter = 1
+position = Vector2(8950, 844.7)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("34_nx30a")
+
+[node name="DeadTree14" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=1877513281]
+z_index = -5
+texture_filter = 1
+position = Vector2(9150, 776.5)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("15_ip4fc")
+
+[node name="Headstone15" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=240471693]
+z_index = -2
+texture_filter = 1
+position = Vector2(9300, 842.2)
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("28_tvjuj")
+
+[node name="Skull16" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=867379597]
+z_index = -1
+texture_filter = 1
+position = Vector2(9380, 867.1)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("31_u0vqy")
+
+[node name="Headstone17" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=454463238]
+z_index = -2
+texture_filter = 1
+position = Vector2(9520, 846)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("30_fukak")
+
+[node name="Fence18" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=904062595]
+z_index = -3
+texture_filter = 1
+position = Vector2(9700, 847)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("18_k753e")
+
+[node name="Headstone19" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=342452233]
+z_index = -2
+texture_filter = 1
+position = Vector2(9900, 844.7)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("34_nx30a")
+
+[node name="Torch0" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=869020866]
+z_index = -1
+texture_filter = 1
+position = Vector2(7140, 844.7)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("30_m3ixb")
+
+[node name="FlameLight" type="PointLight2D" parent="Level/DarkCemeteryRoad/Dressing/Torch0" unique_id=1283913766]
+position = Vector2(0, -38)
+color = Color(1, 0.6, 0.35, 1)
+energy = 0.55
+texture = SubResource("GradientTexture_torch_light")
+texture_scale = 1.1
+
+[node name="Torch1" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=1054883576]
+z_index = -1
+texture_filter = 1
+position = Vector2(8650, 844.7)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("30_m3ixb")
+
+[node name="FlameLight" type="PointLight2D" parent="Level/DarkCemeteryRoad/Dressing/Torch1" unique_id=327460199]
+position = Vector2(0, -38)
+color = Color(1, 0.6, 0.35, 1)
+energy = 0.55
+texture = SubResource("GradientTexture_torch_light")
+texture_scale = 1.1
+
+[node name="Torch2" type="Sprite2D" parent="Level/DarkCemeteryRoad/Dressing" unique_id=1645110312]
+z_index = -1
+texture_filter = 1
+position = Vector2(9800, 844.7)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("30_m3ixb")
+
+[node name="FlameLight" type="PointLight2D" parent="Level/DarkCemeteryRoad/Dressing/Torch2" unique_id=1794222688]
+position = Vector2(0, -38)
+color = Color(1, 0.6, 0.35, 1)
+energy = 0.55
+texture = SubResource("GradientTexture_torch_light")
+texture_scale = 1.1
+
+[node name="UpperCemeteryB" type="Node2D" parent="Level" unique_id=640325020]
+modulate = Color(0.55, 0.55, 0.62, 1)
+metadata/note = "Zone B upper cemetery (after the gate): darker Forbidden Graveyard ledges, two harder optional arenas, crates, lamp placeholder"
+
+[node name="ZoneB_LadderLedge" type="StaticBody2D" parent="Level/UpperCemeteryB" unique_id=691912338]
+position = Vector2(7166, 620)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperCemeteryB/ZoneB_LadderLedge" unique_id=1965242468]
+position = Vector2(64, 8)
+shape = SubResource("UpperShape_128x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_LadderLedge" unique_id=807936029]
+texture_filter = 1
+position = Vector2(32, 32)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_stone")
+
+[node name="Tile1" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_LadderLedge" unique_id=2064862845]
+texture_filter = 1
+position = Vector2(96, 32)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_stone")
+
+[node name="LadderToZoneB" type="Area2D" parent="Level/UpperCemeteryB" unique_id=662585400 groups=["ladder"]]
+position = Vector2(7230, 620)
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperCemeteryB/LadderToZoneB" unique_id=995908325]
+position = Vector2(0, 128)
+shape = SubResource("UpperShape_48x256")
+
+[node name="LadderArt0" type="Sprite2D" parent="Level/UpperCemeteryB/LadderToZoneB" unique_id=249230659]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 230.4)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="LadderArt1" type="Sprite2D" parent="Level/UpperCemeteryB/LadderToZoneB" unique_id=358929208]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 179.2)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="LadderArt2" type="Sprite2D" parent="Level/UpperCemeteryB/LadderToZoneB" unique_id=1929268955]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 128)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="LadderArt3" type="Sprite2D" parent="Level/UpperCemeteryB/LadderToZoneB" unique_id=1023617698]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 76.8)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="LadderArt4" type="Sprite2D" parent="Level/UpperCemeteryB/LadderToZoneB" unique_id=495496626]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 25.6)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("upper_ladder")
+
+[node name="ZoneB_Ledge01" type="StaticBody2D" parent="Level/UpperCemeteryB" unique_id=335922297]
+position = Vector2(7486, 492)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperCemeteryB/ZoneB_Ledge01" unique_id=1709706033]
+position = Vector2(64, 8)
+shape = SubResource("UpperShape_128x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_Ledge01" unique_id=741627619]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("zb_whole")
+
+[node name="ZoneB_Ledge02" type="StaticBody2D" parent="Level/UpperCemeteryB" unique_id=1724538049]
+position = Vector2(7806, 364)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperCemeteryB/ZoneB_Ledge02" unique_id=298521028]
+position = Vector2(64, 8)
+shape = SubResource("UpperShape_128x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_Ledge02" unique_id=1382310712]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("zb_br_a")
+
+[node name="ZoneB_Ledge03" type="StaticBody2D" parent="Level/UpperCemeteryB" unique_id=799702546]
+position = Vector2(8126, 236)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperCemeteryB/ZoneB_Ledge03" unique_id=2016876802]
+position = Vector2(64, 8)
+shape = SubResource("UpperShape_128x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_Ledge03" unique_id=445797146]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("zb_whole")
+
+[node name="ZoneB_Ledge04" type="StaticBody2D" parent="Level/UpperCemeteryB" unique_id=729817533]
+position = Vector2(8190, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperCemeteryB/ZoneB_Ledge04" unique_id=1677277838]
+position = Vector2(64, 8)
+shape = SubResource("UpperShape_128x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_Ledge04" unique_id=706149432]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("zb_br_b")
+
+[node name="ZoneB_Ledge05" type="StaticBody2D" parent="Level/UpperCemeteryB" unique_id=1753525006]
+position = Vector2(7870, -148)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperCemeteryB/ZoneB_Ledge05" unique_id=1382740916]
+position = Vector2(64, 8)
+shape = SubResource("UpperShape_128x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_Ledge05" unique_id=1092535695]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("zb_br_c")
+
+[node name="ZoneB_Ledge06" type="StaticBody2D" parent="Level/UpperCemeteryB" unique_id=1410883881]
+position = Vector2(7550, -276)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperCemeteryB/ZoneB_Ledge06" unique_id=2020937362]
+position = Vector2(64, 8)
+shape = SubResource("UpperShape_128x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_Ledge06" unique_id=189100125]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("zb_whole")
+
+[node name="ZoneB_Ledge07" type="StaticBody2D" parent="Level/UpperCemeteryB" unique_id=262506918]
+position = Vector2(7870, -404)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperCemeteryB/ZoneB_Ledge07" unique_id=1314719559]
+position = Vector2(64, 8)
+shape = SubResource("UpperShape_128x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_Ledge07" unique_id=1853136658]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("zb_br_a")
+
+[node name="ZoneB_Nook01" type="StaticBody2D" parent="Level/UpperCemeteryB" unique_id=146605735]
+position = Vector2(8126, 492)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperCemeteryB/ZoneB_Nook01" unique_id=1146497465]
+position = Vector2(64, 8)
+shape = SubResource("UpperShape_128x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_Nook01" unique_id=998021489]
+texture_filter = 1
+position = Vector2(32, 32)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="Tile1" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_Nook01" unique_id=338113487]
+texture_filter = 1
+position = Vector2(96, 32)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="Crate_B1" type="StaticBody2D" parent="Level/UpperCemeteryB" unique_id=276855489]
+position = Vector2(8190, 470)
+metadata/breakable_crate_placeholder = true
+metadata/points = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperCemeteryB/Crate_B1" unique_id=1497624744]
+shape = SubResource("UpperShape_44x44")
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/UpperCemeteryB/Crate_B1" unique_id=107432926]
+texture_filter = 1
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("upper_crate")
+
+[node name="ZoneB_Nook02" type="StaticBody2D" parent="Level/UpperCemeteryB" unique_id=572438940]
+position = Vector2(8446, -148)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperCemeteryB/ZoneB_Nook02" unique_id=1371845399]
+position = Vector2(64, 8)
+shape = SubResource("UpperShape_128x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_Nook02" unique_id=946699611]
+texture_filter = 1
+position = Vector2(32, 32)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="Tile1" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_Nook02" unique_id=1159277858]
+texture_filter = 1
+position = Vector2(96, 32)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="Crate_B2" type="StaticBody2D" parent="Level/UpperCemeteryB" unique_id=1839495127]
+position = Vector2(8510, -170)
+metadata/breakable_crate_placeholder = true
+metadata/points = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperCemeteryB/Crate_B2" unique_id=394978268]
+shape = SubResource("UpperShape_44x44")
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/UpperCemeteryB/Crate_B2" unique_id=579932973]
+texture_filter = 1
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("upper_crate")
+
+[node name="ZoneB_Nook03" type="StaticBody2D" parent="Level/UpperCemeteryB" unique_id=983185822]
+position = Vector2(7230, -148)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperCemeteryB/ZoneB_Nook03" unique_id=937778972]
+position = Vector2(64, 8)
+shape = SubResource("UpperShape_128x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_Nook03" unique_id=1428087554]
+texture_filter = 1
+position = Vector2(32, 32)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="Tile1" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_Nook03" unique_id=1390629153]
+texture_filter = 1
+position = Vector2(96, 32)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="Crate_B3" type="StaticBody2D" parent="Level/UpperCemeteryB" unique_id=2074565040]
+position = Vector2(7294, -170)
+metadata/breakable_crate_placeholder = true
+metadata/points = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperCemeteryB/Crate_B3" unique_id=443259194]
+shape = SubResource("UpperShape_44x44")
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/UpperCemeteryB/Crate_B3" unique_id=1163365194]
+texture_filter = 1
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("upper_crate")
+
+[node name="ZoneB_HardArena1_Floor" type="StaticBody2D" parent="Level/UpperCemeteryB" unique_id=1599316444]
+position = Vector2(7422, 108)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperCemeteryB/ZoneB_HardArena1_Floor" unique_id=1676576451]
+position = Vector2(320, 8)
+shape = SubResource("UpperShape_640x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_HardArena1_Floor" unique_id=738078479]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("zb_cap")
+
+[node name="Tile1" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_HardArena1_Floor" unique_id=1227455845]
+texture_filter = 1
+position = Vector2(192, 64)
+texture = ExtResource("zb_mid")
+
+[node name="Tile2" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_HardArena1_Floor" unique_id=544871136]
+texture_filter = 1
+position = Vector2(320, 64)
+texture = ExtResource("zb_mid_br")
+
+[node name="Tile3" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_HardArena1_Floor" unique_id=263534801]
+texture_filter = 1
+position = Vector2(448, 64)
+texture = ExtResource("zb_mid")
+
+[node name="Tile4" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_HardArena1_Floor" unique_id=460189822]
+texture_filter = 1
+position = Vector2(576, 64)
+texture = ExtResource("zb_cap")
+flip_h = true
+
+[node name="OptionalBossArena_Hard_1" type="Marker2D" parent="Level/UpperCemeteryB" unique_id=183486932]
+position = Vector2(7742, 108)
+metadata/arena_bounds = Rect2(7422, -152, 640, 260)
+metadata/optional_boss = "empty - boss supplied later"
+metadata/defeated_flag = "cemetery_upper_boss_hard_1_defeated"
+metadata/note = "harder optional boss, to be supplied by user"
+
+[node name="ZoneB_HardArena2_Floor" type="StaticBody2D" parent="Level/UpperCemeteryB" unique_id=1284784263]
+position = Vector2(7042, -492)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperCemeteryB/ZoneB_HardArena2_Floor" unique_id=378880442]
+position = Vector2(320, 8)
+shape = SubResource("UpperShape_640x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_HardArena2_Floor" unique_id=459696162]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("zb_cap_br")
+
+[node name="Tile1" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_HardArena2_Floor" unique_id=1562063304]
+texture_filter = 1
+position = Vector2(192, 64)
+texture = ExtResource("zb_mid")
+
+[node name="Tile2" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_HardArena2_Floor" unique_id=807048689]
+texture_filter = 1
+position = Vector2(320, 64)
+texture = ExtResource("zb_mid")
+
+[node name="Tile3" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_HardArena2_Floor" unique_id=1653973922]
+texture_filter = 1
+position = Vector2(448, 64)
+texture = ExtResource("zb_mid_br")
+
+[node name="Tile4" type="Sprite2D" parent="Level/UpperCemeteryB/ZoneB_HardArena2_Floor" unique_id=2141927615]
+texture_filter = 1
+position = Vector2(576, 64)
+texture = ExtResource("zb_cap")
+flip_h = true
+
+[node name="OptionalBossArena_Hard_2" type="Marker2D" parent="Level/UpperCemeteryB" unique_id=546304504]
+position = Vector2(7362, -492)
+metadata/arena_bounds = Rect2(7042, -752, 640, 260)
+metadata/optional_boss = "empty - boss supplied later"
+metadata/defeated_flag = "cemetery_upper_boss_hard_2_defeated"
+metadata/note = "harder optional boss, to be supplied by user"
+
+[node name="Lamp" type="Marker2D" parent="Level/UpperCemeteryB" unique_id=742207237]
+position = Vector2(7106, -492)
+metadata/note = "Lamp / save point placeholder"
+
+[node name="Dressing" type="Node2D" parent="Level/UpperCemeteryB" unique_id=1857948897]
+
+[node name="Headstone00" type="Sprite2D" parent="Level/UpperCemeteryB/Dressing" unique_id=1579224000]
+z_index = -2
+texture_filter = 1
+position = Vector2(7480, 75)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("28_tvjuj")
+
+[node name="Fence01" type="Sprite2D" parent="Level/UpperCemeteryB/Dressing" unique_id=507960965]
+z_index = -3
+texture_filter = 1
+position = Vector2(7990, 79)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("17_qil01")
+
+[node name="Skull02" type="Sprite2D" parent="Level/UpperCemeteryB/Dressing" unique_id=542879133]
+z_index = -1
+texture_filter = 1
+position = Vector2(7700, 99)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("31_u0vqy")
+
+[node name="Headstone03" type="Sprite2D" parent="Level/UpperCemeteryB/Dressing" unique_id=1738962940]
+z_index = -2
+texture_filter = 1
+position = Vector2(7640, -525)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("30_fukak")
+
+[node name="Coffin04" type="Sprite2D" parent="Level/UpperCemeteryB/Dressing" unique_id=1654004091]
+z_index = -2
+texture_filter = 1
+position = Vector2(7400, -530)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("32_0e5vl")
+
+[node name="Fire05" type="Sprite2D" parent="Level/UpperCemeteryB/Dressing" unique_id=1348661562]
+z_index = -1
+texture_filter = 1
+position = Vector2(7150, -522)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("30_m3ixb")
+
+[node name="Headstone06" type="Sprite2D" parent="Level/UpperCemeteryB/Dressing" unique_id=322988043]
+z_index = -2
+texture_filter = 1
+position = Vector2(8250, -53)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("34_nx30a")
+
+[node name="Skull07" type="Sprite2D" parent="Level/UpperCemeteryB/Dressing" unique_id=500995303]
+z_index = -1
+texture_filter = 1
+position = Vector2(7600, -285)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("31_u0vqy")
+
+[node name="UpperGateLink" type="Node2D" parent="Level" unique_id=144601647]
+modulate = Color(0.6, 0.6, 0.66, 1)
+metadata/note = "One-way link over the gate: from Zone B drop west onto ZoneA_EastEnd; OneWayWall blocks eastward travel from Zone A"
+
+[node name="LinkLedge" type="StaticBody2D" parent="Level/UpperGateLink" unique_id=1344015390]
+position = Vector2(6850, -492)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/UpperGateLink/LinkLedge" unique_id=2122332303]
+position = Vector2(64, 8)
+shape = SubResource("UpperShape_128x16")
+one_way_collision = true
+
+[node name="Tile0" type="Sprite2D" parent="Level/UpperGateLink/LinkLedge" unique_id=372614007]
+texture_filter = 1
+position = Vector2(32, 32)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick2")
+
+[node name="Tile1" type="Sprite2D" parent="Level/UpperGateLink/LinkLedge" unique_id=791393029]
+texture_filter = 1
+position = Vector2(96, 32)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick2")
+
+[node name="OneWayWall" type="StaticBody2D" parent="Level/UpperGateLink" unique_id=1884243795]
+position = Vector2(6830, -300)
+metadata/note = "Invisible; blocks eastward movement only (Zone A cannot cross over the gate)"
+
+[node name="CemeteryGate" type="Node2D" parent="Level" unique_id=908841968]
+modulate = Color(0.68, 0.68, 0.74, 1)
+metadata/note = "Brick cemetery gate joining the arena ground (y748) and the dark cemetery road (y876)"
+
+[node name="StairStep" type="StaticBody2D" parent="Level/CemeteryGate" unique_id=1820059074]
+position = Vector2(6910, 524)
+metadata/note = "Stone gate (raised up to the lintel). Level/StoneGate lowers it 320 px into the ground on F / Triangle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/CemeteryGate/StairStep" unique_id=1430655722]
+shape = SubResource("GateStairShape")
+
+[node name="GateWall" type="CollisionShape2D" parent="Level/CemeteryGate/StairStep" unique_id=1739500140]
+position = Vector2(0, 192)
+shape = SubResource("StoneGateWallShape")
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/CemeteryGate/StairStep" unique_id=1350026120]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_stone")
+
+[node name="PillarWest_0" type="Sprite2D" parent="Level/CemeteryGate" unique_id=389828332]
+z_index = -2
+texture_filter = 1
+position = Vector2(6720, 716)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="PillarWest_1" type="Sprite2D" parent="Level/CemeteryGate" unique_id=1845267658]
+z_index = -2
+texture_filter = 1
+position = Vector2(6720, 652)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="PillarWest_2" type="Sprite2D" parent="Level/CemeteryGate" unique_id=1912193594]
+z_index = -2
+texture_filter = 1
+position = Vector2(6720, 588)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="PillarWest_3" type="Sprite2D" parent="Level/CemeteryGate" unique_id=1089081768]
+z_index = -2
+texture_filter = 1
+position = Vector2(6720, 524)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="PillarEast_0" type="Sprite2D" parent="Level/CemeteryGate" unique_id=1992560168]
+z_index = -2
+texture_filter = 1
+position = Vector2(7072, 844)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="PillarEast_1" type="Sprite2D" parent="Level/CemeteryGate" unique_id=682398627]
+z_index = -2
+texture_filter = 1
+position = Vector2(7072, 780)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="PillarEast_2" type="Sprite2D" parent="Level/CemeteryGate" unique_id=1373966001]
+z_index = -2
+texture_filter = 1
+position = Vector2(7072, 716)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="PillarEast_3" type="Sprite2D" parent="Level/CemeteryGate" unique_id=1432971303]
+z_index = -2
+texture_filter = 1
+position = Vector2(7072, 652)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="PillarEast_4" type="Sprite2D" parent="Level/CemeteryGate" unique_id=667147648]
+z_index = -2
+texture_filter = 1
+position = Vector2(7072, 588)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="PillarEast_5" type="Sprite2D" parent="Level/CemeteryGate" unique_id=569716258]
+z_index = -2
+texture_filter = 1
+position = Vector2(7072, 524)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="Lintel_0" type="Sprite2D" parent="Level/CemeteryGate" unique_id=905406383]
+z_index = -2
+texture_filter = 1
+position = Vector2(6720, 460)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick2")
+
+[node name="Lintel_1" type="Sprite2D" parent="Level/CemeteryGate" unique_id=1350148924]
+z_index = -2
+texture_filter = 1
+position = Vector2(6784, 460)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick2")
+
+[node name="Lintel_2" type="Sprite2D" parent="Level/CemeteryGate" unique_id=2135647706]
+z_index = -2
+texture_filter = 1
+position = Vector2(6848, 460)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick2")
+
+[node name="Lintel_3" type="Sprite2D" parent="Level/CemeteryGate" unique_id=1063279521]
+z_index = -2
+texture_filter = 1
+position = Vector2(6912, 460)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick2")
+
+[node name="Lintel_4" type="Sprite2D" parent="Level/CemeteryGate" unique_id=172396409]
+z_index = -2
+texture_filter = 1
+position = Vector2(6976, 460)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick2")
+
+[node name="Lintel_5" type="Sprite2D" parent="Level/CemeteryGate" unique_id=1426432100]
+z_index = -2
+texture_filter = 1
+position = Vector2(7040, 460)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick2")
+
+[node name="Lintel_6" type="Sprite2D" parent="Level/CemeteryGate" unique_id=2055145236]
+z_index = -2
+texture_filter = 1
+position = Vector2(7104, 460)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick2")
+
+[node name="LanternWest" type="Sprite2D" parent="Level/CemeteryGate" unique_id=1020420101]
+z_index = -2
+texture_filter = 1
+position = Vector2(6720, 377)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("16_6e1lm")
+
+[node name="LampLight" type="PointLight2D" parent="Level/CemeteryGate/LanternWest" unique_id=999583031]
+position = Vector2(0, -20)
+color = Color(1, 0.78, 0.48, 1)
+energy = 1.1
+texture = SubResource("GradientTexture_torch_light")
+texture_scale = 2.4
+
+[node name="LanternEast" type="Sprite2D" parent="Level/CemeteryGate" unique_id=654684949]
+z_index = -2
+texture_filter = 1
+position = Vector2(7072, 377)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("16_6e1lm")
+
+[node name="LampLight" type="PointLight2D" parent="Level/CemeteryGate/LanternEast" unique_id=1133234314]
+position = Vector2(0, -20)
+color = Color(1, 0.78, 0.48, 1)
+energy = 1.1
+texture = SubResource("GradientTexture_torch_light")
+texture_scale = 2.4
+
+[node name="LintelSkull" type="Sprite2D" parent="Level/CemeteryGate" unique_id=368301024]
+z_index = -1
+texture_filter = 1
+position = Vector2(6912, 450)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("31_u0vqy")
+
+[node name="WarningSign" type="Sprite2D" parent="Level/CemeteryGate" unique_id=1847758818]
+z_index = -2
+texture_filter = 1
+position = Vector2(6590, 719)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("gate_sign")
+
+[node name="StairBase_0" type="Sprite2D" parent="Level/CemeteryGate" unique_id=1348927698]
+texture_filter = 1
+position = Vector2(6910, 588)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="StairBase_1" type="Sprite2D" parent="Level/CemeteryGate" unique_id=1706936252]
+texture_filter = 1
+position = Vector2(6910, 652)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="StairBase_2" type="Sprite2D" parent="Level/CemeteryGate" unique_id=1013416796]
+texture_filter = 1
+position = Vector2(6910, 716)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="StairBase_3" type="Sprite2D" parent="Level/CemeteryGate" unique_id=1484258090]
+texture_filter = 1
+position = Vector2(6910, 780)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="StairBase_4" type="Sprite2D" parent="Level/CemeteryGate" unique_id=1739500142]
+texture_filter = 1
+position = Vector2(6910, 844)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("gate_brick1")
+
+[node name="StoneGate" type="Node2D" parent="Level" unique_id=1739500141]
+position = Vector2(6910, 876)
+script = ExtResource("stone_gate_script")
+parts = Array[NodePath]([NodePath("../CemeteryGate/StairStep"), NodePath("../CemeteryGate/StairBase_0"), NodePath("../CemeteryGate/StairBase_1"), NodePath("../CemeteryGate/StairBase_2"), NodePath("../CemeteryGate/StairBase_3"), NodePath("../CemeteryGate/StairBase_4")])
+lower_distance = 320.0
+rumble_sound = ExtResource("stone_gate_rumble")
+metadata/note = "Raised stone gate; F / Triangle lowers it (story hook later: call open_gate())"
+
+[node name="LevelDeadZone" type="Area2D" parent="Level" unique_id=766906145]
+position = Vector2(4900, 1600)
+script = ExtResource("br_kill_zone")
+metadata/note = "Whole-level fall dead zone below all ground (y1480-1720)"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/LevelDeadZone" unique_id=385049369]
+shape = SubResource("LevelDeadZoneShape")
+
+[node name="Timer" type="Timer" parent="Level/LevelDeadZone" unique_id=977684354]
+wait_time = 0.15
+one_shot = true
+
+[node name="GateLampHalos" type="Node2D" parent="Level" unique_id=958901006]
+metadata/note = "Additive halos for the cemetery gate lanterns; z above Nightfall so they shine"
+
+[node name="HaloWest" type="Sprite2D" parent="Level/GateLampHalos" unique_id=415388047]
+z_index = 210
+material = SubResource("HaloAdd")
+position = Vector2(6720, 350)
+scale = Vector2(2.4, 2.4)
+texture = SubResource("HaloTexture")
+
+[node name="CoreWest" type="Sprite2D" parent="Level/GateLampHalos" unique_id=378788119]
+z_index = 211
+material = SubResource("HaloAdd")
+position = Vector2(6720, 352)
+scale = Vector2(0.55, 0.55)
+texture = SubResource("HaloTexture")
+
+[node name="LightConeWest" type="Polygon2D" parent="Level/GateLampHalos" unique_id=1123286088]
+z_index = 209
+material = SubResource("HaloAdd")
+position = Vector2(6720, 360)
+color = Color(1, 0.72, 0.36, 0.07)
+polygon = PackedVector2Array(-14, 0, 14, 0, 110, 388, -110, 388)
+
+[node name="HaloEast" type="Sprite2D" parent="Level/GateLampHalos" unique_id=154166215]
+z_index = 210
+material = SubResource("HaloAdd")
+position = Vector2(7072, 350)
+scale = Vector2(2.4, 2.4)
+texture = SubResource("HaloTexture")
+
+[node name="CoreEast" type="Sprite2D" parent="Level/GateLampHalos" unique_id=804881955]
+z_index = 211
+material = SubResource("HaloAdd")
+position = Vector2(7072, 352)
+scale = Vector2(0.55, 0.55)
+texture = SubResource("HaloTexture")
+
+[node name="LightConeEast" type="Polygon2D" parent="Level/GateLampHalos" unique_id=781349605]
+z_index = 209
+material = SubResource("HaloAdd")
+position = Vector2(7072, 360)
+color = Color(1, 0.72, 0.36, 0.07)
+polygon = PackedVector2Array(-14, 0, 14, 0, 140, 516, -140, 516)
+
+[node name="CemeteryStartGraveEncounter" type="Node2D" parent="Level" unique_id=440358180]
+position = Vector2(7330, 876)
+script = ExtResource("cem_grave_encounter")
+enemy_kinds = PackedStringArray("skeleton", "skeleton", "skeleton")
+grave_offsets = PackedVector2Array(-130, 0, 0, 0, 130, 0)
+trigger_offset = Vector2(-300, -100)
+trigger_size = Vector2(520, 260)
+max_concurrent = 2
+stagger_delay = 0.8
+tell_duration = 1.0
+metadata/note = "Cemetery start: graves shake, soil bursts and skeletons rise when the player passes the gate"
+
+[node name="DarkRoadGraveEncounterMid" type="Node2D" parent="Level" unique_id=1739500130]
+position = Vector2(8850, 876)
+script = ExtResource("cem_grave_encounter")
+enemy_kinds = PackedStringArray("skeleton", "skeleton")
+grave_offsets = PackedVector2Array(-70, 0, 70, 0)
+trigger_offset = Vector2(-300, -100)
+trigger_size = Vector2(520, 260)
+max_concurrent = 2
+stagger_delay = 0.8
+tell_duration = 1.0
+metadata/note = "Dark cemetery road: second grave group further along"
+
+[node name="DarkRoadGraveEncounterEnd" type="Node2D" parent="Level" unique_id=1739500131]
+position = Vector2(10040, 876)
+script = ExtResource("cem_grave_encounter")
+enemy_kinds = PackedStringArray("skeleton", "skeleton", "skeleton")
+grave_offsets = PackedVector2Array(-90, 0, 0, 0, 90, 0)
+trigger_offset = Vector2(-300, -100)
+trigger_size = Vector2(520, 260)
+max_concurrent = 2
+stagger_delay = 0.8
+tell_duration = 1.0
+metadata/note = "Dark cemetery road: last grave group near the end of the road"
+
+[node name="MothReaperArenaPlaceholder" type="Marker2D" parent="." unique_id=1934142091]
+position = Vector2(6000, 748)
+metadata/arena_bounds = Rect2(5400, 200, 1200, 548)
+metadata/architecture_only = true
+metadata/final_boss = "Moth Reaper (not implemented)"
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=426140954]
+z_index = 10
+position = Vector2(700, 714)
+script = ExtResource("39_djj6u")
+jump_sound = ExtResource("40_h1b5i")
+run_sound = ExtResource("41_tuktd")
+attack_sound = ExtResource("42_2a70d")
+kick_sound = ExtResource("43_5b677")
+hit_sound = ExtResource("43_5b677")
+landing_sound = ExtResource("44_srpt6")
+max_coin_power = 30
+dynamic_frames_root = "res://Characters/Active_Players/Ash_Golem/Polished"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1121529002]
+position = Vector2(0, 25)
+shape = SubResource("CapsuleShape2D_yp222")
+
+[node name="LadderDetector" type="Area2D" parent="Player" unique_id=224462954]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/LadderDetector" unique_id=1169763880]
+position = Vector2(0, 25)
+shape = SubResource("CircleShape2D_ladder_detector")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1413468679]
+z_index = 10
+position = Vector2(-2, 25)
+scale = Vector2(0.22, 0.22)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1793156068]
+position = Vector2(0, -60)
+zoom = Vector2(1.9, 1.9)
+process_callback = 0
+limit_left = -420
+limit_top = -800
+limit_right = 8600
+limit_bottom = 1241
+
+[node name="PlayerHUD" type="CanvasLayer" parent="." unique_id=1199584123]
+process_mode = 3
+script = ExtResource("46_ibsnp")
+
+[node name="HealthBar" type="TextureProgressBar" parent="PlayerHUD" unique_id=697003780]
+offset_left = 16.0
+offset_top = 34.0
+offset_right = 166.0
+offset_bottom = 53.0
+value = 100.0
+texture_under = ExtResource("47_n2pes")
+texture_progress = ExtResource("48_l8tr1")
+
+[node name="HealthLabel" type="Label" parent="PlayerHUD" unique_id=1947641875]
+visible = false
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 160.0
+offset_bottom = 30.0
+text = "Life:"
+
+[node name="CoinPowerBar" type="TextureProgressBar" parent="PlayerHUD" unique_id=899723843]
+offset_left = 16.0
+offset_top = 88.0
+offset_right = 166.0
+offset_bottom = 107.0
+max_value = 30.0
+texture_under = ExtResource("49_wenad")
+texture_progress = ExtResource("50_55jme")
+
+[node name="CoinPowerLabel" type="Label" parent="PlayerHUD" unique_id=1415809026]
+visible = false
+offset_left = 16.0
+offset_top = 62.0
+offset_right = 260.0
+offset_bottom = 84.0
+text = "Power:"
+
+[node name="EnemyCountLabel" type="Label" parent="PlayerHUD" unique_id=1152814897]
+visible = false
+offset_left = 128.0
+offset_top = 120.0
+offset_right = 182.0
+offset_bottom = 144.0
+text = "0"
+
+[node name="LivesText" type="TextureRect" parent="PlayerHUD" unique_id=1466282264]
+visible = false
+offset_left = 16.0
+offset_top = 148.0
+offset_right = 88.0
+offset_bottom = 178.0
+texture = ExtResource("51_whhd7")
+expand_mode = 1
+
+[node name="LivesLabel" type="Label" parent="PlayerHUD" unique_id=1368486368]
+visible = false
+offset_left = 106.0
+offset_top = 152.0
+offset_right = 172.0
+offset_bottom = 176.0
+text = "0/5"
+
+[node name="RoundLabel" type="Label" parent="PlayerHUD" unique_id=181767786]
+visible = false
+offset_left = 16.0
+offset_top = 114.0
+offset_right = 100.0
+offset_bottom = 138.0
+text = "0/0"
+
+[node name="MenuButton" type="Button" parent="PlayerHUD" unique_id=1935134825]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -52.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 44.0
+text = "..."
+
+[node name="PauseMenu" type="Panel" parent="PlayerHUD" unique_id=340560897]
+process_mode = 3
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -95.0
+offset_right = 150.0
+offset_bottom = 95.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_pause_panel")
+
+[node name="Box" type="VBoxContainer" parent="PlayerHUD/PauseMenu" unique_id=1142437061]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 16.0
+offset_right = -18.0
+offset_bottom = -16.0
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="PlayerHUD/PauseMenu/Box" unique_id=396204572]
+layout_mode = 2
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="OnlineStatusLabel" type="Label" parent="PlayerHUD/PauseMenu/Box" unique_id=1812188456]
+layout_mode = 2
+text = "Online: offline"
+horizontal_alignment = 1
+
+[node name="ReturnButton" type="Button" parent="PlayerHUD/PauseMenu/Box" unique_id=1657201151]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+text = "Return to Game"
+
+[node name="MainMenuButton" type="Button" parent="PlayerHUD/PauseMenu/Box" unique_id=1401938181]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+text = "Main Menu"
+
+[node name="Nightfall" type="Sprite2D" parent="." unique_id=1987654321]
+z_index = 200
+texture_filter = 2
+position = Vector2(5073.9995, 720)
+scale = Vector2(21.484375, 475)
+texture = SubResource("NightfallGradientTexture")
+metadata/_edit_lock_ = true

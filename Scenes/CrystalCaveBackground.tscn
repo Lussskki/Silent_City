@@ -1,0 +1,3328 @@
+[gd_scene load_steps=36 format=3]
+
+[ext_resource type="Texture2D" path="res://Sprites/Crystal Caves/PNG/Platfromer/Crystal_Caves_Forest_2D_Platformer_Tileset_Platformer - Ground 06.png" id="NativeFill"]
+[ext_resource type="Texture2D" path="res://Sprites/Crystal Caves/PNG/Environment/Crystal_Caves_Forest_2D_Platformer_Tileset_Environment - Stone 01.png" id="Stone01"]
+[ext_resource type="Texture2D" path="res://Sprites/Crystal Caves/PNG/Environment/Crystal_Caves_Forest_2D_Platformer_Tileset_Environment - Stone 02.png" id="Stone02"]
+[ext_resource type="Texture2D" path="res://Sprites/Crystal Caves/PNG/Environment/Crystal_Caves_Forest_2D_Platformer_Tileset_Environment - Crystal 01.png" id="Crystal01"]
+[ext_resource type="Texture2D" path="res://Sprites/Crystal Caves/PNG/Environment/Crystal_Caves_Forest_2D_Platformer_Tileset_Environment - Crystal 02.png" id="Crystal02"]
+[ext_resource type="Texture2D" path="res://Sprites/Crystal Caves/PNG/Environment/Crystal_Caves_Forest_2D_Platformer_Tileset_Environment - Crystal 03.png" id="Crystal03"]
+[ext_resource type="Texture2D" path="res://Sprites/Crystal Caves/PNG/Environment/Crystal_Caves_Forest_2D_Platformer_Tileset_Environment - Crystal pile 01.png" id="Crystalpile01"]
+[ext_resource type="Texture2D" path="res://Sprites/Crystal Caves/PNG/Environment/Crystal_Caves_Forest_2D_Platformer_Tileset_Environment - Crystal pile 02.png" id="Crystalpile02"]
+[ext_resource type="Texture2D" path="res://Sprites/Crystal Caves/PNG/Environment/Crystal_Caves_Forest_2D_Platformer_Tileset_Environment - Crystal spike.png" id="Crystalspike"]
+[ext_resource type="Shader" path="res://Scripts/Environment/cave_background_stone.gdshader" id="RockWallShader"]
+
+[ext_resource type="Texture2D" path="res://Sprites/Crystal Caves/PNG/Environment/Crystal_Caves_Forest_2D_Platformer_Tileset_Environment - Pile Stones.png" id="PileStones"]
+[ext_resource type="Texture2D" path="res://Resources/Levels/CaveStoneBaked/continuous_stone_00_00.png" id="BakedStone_00"]
+[ext_resource type="Texture2D" path="res://Resources/Levels/CaveStoneBaked/continuous_stone_01_00.png" id="BakedStone_01"]
+[ext_resource type="Texture2D" path="res://Resources/Levels/CaveStoneBaked/continuous_stone_02_00.png" id="BakedStone_02"]
+[ext_resource type="Texture2D" path="res://Resources/Levels/CaveStoneBaked/continuous_stone_03_00.png" id="BakedStone_03"]
+[ext_resource type="Texture2D" path="res://Resources/Levels/CaveStoneBaked/continuous_stone_04_00.png" id="BakedStone_04"]
+[ext_resource type="Texture2D" path="res://Resources/Levels/CaveStoneBaked/continuous_stone_05_00.png" id="BakedStone_05"]
+[ext_resource type="Texture2D" path="res://Resources/Levels/CaveStoneBaked/continuous_stone_00_01.png" id="BakedStone_06"]
+[ext_resource type="Texture2D" path="res://Resources/Levels/CaveStoneBaked/continuous_stone_01_01.png" id="BakedStone_07"]
+[ext_resource type="Texture2D" path="res://Resources/Levels/CaveStoneBaked/continuous_stone_02_01.png" id="BakedStone_08"]
+[ext_resource type="Texture2D" path="res://Resources/Levels/CaveStoneBaked/continuous_stone_03_01.png" id="BakedStone_09"]
+[ext_resource type="Texture2D" path="res://Resources/Levels/CaveStoneBaked/continuous_stone_04_01.png" id="BakedStone_10"]
+[ext_resource type="Texture2D" path="res://Resources/Levels/CaveStoneBaked/continuous_stone_05_01.png" id="BakedStone_11"]
+[ext_resource type="Texture2D" path="res://Resources/Levels/CaveStoneBaked/continuous_stone_00_02.png" id="BakedStone_12"]
+[ext_resource type="Texture2D" path="res://Resources/Levels/CaveStoneBaked/continuous_stone_01_02.png" id="BakedStone_13"]
+[ext_resource type="Texture2D" path="res://Resources/Levels/CaveStoneBaked/continuous_stone_02_02.png" id="BakedStone_14"]
+[ext_resource type="Texture2D" path="res://Resources/Levels/CaveStoneBaked/continuous_stone_03_02.png" id="BakedStone_15"]
+[ext_resource type="Texture2D" path="res://Resources/Levels/CaveStoneBaked/continuous_stone_04_02.png" id="BakedStone_16"]
+[ext_resource type="Texture2D" path="res://Resources/Levels/CaveStoneBaked/continuous_stone_05_02.png" id="BakedStone_17"]
+
+[sub_resource type="ShaderMaterial" id="RockWall"]
+shader = ExtResource("RockWallShader")
+shader_parameter/native_stone = ExtResource("NativeFill")
+
+[sub_resource type="CanvasItemMaterial" id="Unshaded"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="GlowFalloff"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(0.08, 0.28, 0.40, 0.19, 0.05, 0.17, 0.28, 0.07, 0.03, 0.06, 0.12, 0)
+
+[sub_resource type="GradientTexture2D" id="Glow"]
+gradient = SubResource("GlowFalloff")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="ShaderMaterial" id="NativeBoulderMaterial"]
+shader = ExtResource("RockWallShader")
+shader_parameter/native_stone = ExtResource("NativeFill")
+shader_parameter/native_boulder = true
+
+[sub_resource type="ShaderMaterial" id="LargeMassMaterial"]
+shader = ExtResource("RockWallShader")
+shader_parameter/native_stone = ExtResource("NativeFill")
+shader_parameter/large_mass = true
+
+[node name="CrystalCaveBackground" type="Node2D"]
+texture_filter = 1
+metadata/purpose = "Stationary continuous native-stone background; visual only"
+metadata/_edit_lock_ = true
+
+[node name="BaseRockWall" type="Node2D" parent="."]
+z_index = -93
+metadata/_edit_lock_ = true
+
+[node name="ContinuousStone" type="Polygon2D" parent="BaseRockWall"]
+visible = false
+material = SubResource("RockWall")
+polygon = PackedVector2Array(-11000.0, -5000.0, 11000.0, -5000.0, 11000.0, 9500.0, -11000.0, 9500.0)
+color = Color(1, 1, 1, 1)
+metadata/_edit_lock_ = true
+
+[node name="BakedContinuousStone0000" type="Polygon2D" parent="BaseRockWall"]
+texture_filter = 1
+material = SubResource("Unshaded")
+texture = ExtResource("BakedStone_00")
+polygon = PackedVector2Array(-11000, -300, -7929, -300, -7929, 2772, -11000, 2772)
+uv = PackedVector2Array(0.6667, 0, 2048, 0, 2048, 2048, 0.6667, 2048)
+metadata/baked_from = "ContinuousStone (tmp/autotest/bake_cave_stone.tscn)"
+metadata/_edit_lock_ = true
+
+[node name="BakedContinuousStone0100" type="Polygon2D" parent="BaseRockWall"]
+texture_filter = 1
+material = SubResource("Unshaded")
+texture = ExtResource("BakedStone_01")
+polygon = PackedVector2Array(-7929, -300, -4857, -300, -4857, 2772, -7929, 2772)
+uv = PackedVector2Array(0, 0, 2048, 0, 2048, 2048, 0, 2048)
+metadata/baked_from = "ContinuousStone (tmp/autotest/bake_cave_stone.tscn)"
+metadata/_edit_lock_ = true
+
+[node name="BakedContinuousStone0200" type="Polygon2D" parent="BaseRockWall"]
+texture_filter = 1
+material = SubResource("Unshaded")
+texture = ExtResource("BakedStone_02")
+polygon = PackedVector2Array(-4857, -300, -1785, -300, -1785, 2772, -4857, 2772)
+uv = PackedVector2Array(0, 0, 2048, 0, 2048, 2048, 0, 2048)
+metadata/baked_from = "ContinuousStone (tmp/autotest/bake_cave_stone.tscn)"
+metadata/_edit_lock_ = true
+
+[node name="BakedContinuousStone0300" type="Polygon2D" parent="BaseRockWall"]
+texture_filter = 1
+material = SubResource("Unshaded")
+texture = ExtResource("BakedStone_03")
+polygon = PackedVector2Array(-1785, -300, 1287, -300, 1287, 2772, -1785, 2772)
+uv = PackedVector2Array(0, 0, 2048, 0, 2048, 2048, 0, 2048)
+metadata/baked_from = "ContinuousStone (tmp/autotest/bake_cave_stone.tscn)"
+metadata/_edit_lock_ = true
+
+[node name="BakedContinuousStone0400" type="Polygon2D" parent="BaseRockWall"]
+texture_filter = 1
+material = SubResource("Unshaded")
+texture = ExtResource("BakedStone_04")
+polygon = PackedVector2Array(1287, -300, 4359, -300, 4359, 2772, 1287, 2772)
+uv = PackedVector2Array(0, 0, 2048, 0, 2048, 2048, 0, 2048)
+metadata/baked_from = "ContinuousStone (tmp/autotest/bake_cave_stone.tscn)"
+metadata/_edit_lock_ = true
+
+[node name="BakedContinuousStone0500" type="Polygon2D" parent="BaseRockWall"]
+texture_filter = 1
+material = SubResource("Unshaded")
+texture = ExtResource("BakedStone_05")
+polygon = PackedVector2Array(4359, -300, 5511, -300, 5511, 2772, 4359, 2772)
+uv = PackedVector2Array(0, 0, 768, 0, 768, 2048, 0, 2048)
+metadata/baked_from = "ContinuousStone (tmp/autotest/bake_cave_stone.tscn)"
+metadata/_edit_lock_ = true
+
+[node name="BakedContinuousStone0001" type="Polygon2D" parent="BaseRockWall"]
+texture_filter = 1
+material = SubResource("Unshaded")
+texture = ExtResource("BakedStone_06")
+polygon = PackedVector2Array(-11000, 2772, -7929, 2772, -7929, 5844, -11000, 5844)
+uv = PackedVector2Array(0.6667, 0, 2048, 0, 2048, 2048, 0.6667, 2048)
+metadata/baked_from = "ContinuousStone (tmp/autotest/bake_cave_stone.tscn)"
+metadata/_edit_lock_ = true
+
+[node name="BakedContinuousStone0101" type="Polygon2D" parent="BaseRockWall"]
+texture_filter = 1
+material = SubResource("Unshaded")
+texture = ExtResource("BakedStone_07")
+polygon = PackedVector2Array(-7929, 2772, -4857, 2772, -4857, 5844, -7929, 5844)
+uv = PackedVector2Array(0, 0, 2048, 0, 2048, 2048, 0, 2048)
+metadata/baked_from = "ContinuousStone (tmp/autotest/bake_cave_stone.tscn)"
+metadata/_edit_lock_ = true
+
+[node name="BakedContinuousStone0201" type="Polygon2D" parent="BaseRockWall"]
+texture_filter = 1
+material = SubResource("Unshaded")
+texture = ExtResource("BakedStone_08")
+polygon = PackedVector2Array(-4857, 2772, -1785, 2772, -1785, 5844, -4857, 5844)
+uv = PackedVector2Array(0, 0, 2048, 0, 2048, 2048, 0, 2048)
+metadata/baked_from = "ContinuousStone (tmp/autotest/bake_cave_stone.tscn)"
+metadata/_edit_lock_ = true
+
+[node name="BakedContinuousStone0301" type="Polygon2D" parent="BaseRockWall"]
+texture_filter = 1
+material = SubResource("Unshaded")
+texture = ExtResource("BakedStone_09")
+polygon = PackedVector2Array(-1785, 2772, 1287, 2772, 1287, 5844, -1785, 5844)
+uv = PackedVector2Array(0, 0, 2048, 0, 2048, 2048, 0, 2048)
+metadata/baked_from = "ContinuousStone (tmp/autotest/bake_cave_stone.tscn)"
+metadata/_edit_lock_ = true
+
+[node name="BakedContinuousStone0401" type="Polygon2D" parent="BaseRockWall"]
+texture_filter = 1
+material = SubResource("Unshaded")
+texture = ExtResource("BakedStone_10")
+polygon = PackedVector2Array(1287, 2772, 4359, 2772, 4359, 5844, 1287, 5844)
+uv = PackedVector2Array(0, 0, 2048, 0, 2048, 2048, 0, 2048)
+metadata/baked_from = "ContinuousStone (tmp/autotest/bake_cave_stone.tscn)"
+metadata/_edit_lock_ = true
+
+[node name="BakedContinuousStone0501" type="Polygon2D" parent="BaseRockWall"]
+texture_filter = 1
+material = SubResource("Unshaded")
+texture = ExtResource("BakedStone_11")
+polygon = PackedVector2Array(4359, 2772, 5511, 2772, 5511, 5844, 4359, 5844)
+uv = PackedVector2Array(0, 0, 768, 0, 768, 2048, 0, 2048)
+metadata/baked_from = "ContinuousStone (tmp/autotest/bake_cave_stone.tscn)"
+metadata/_edit_lock_ = true
+
+[node name="BakedContinuousStone0002" type="Polygon2D" parent="BaseRockWall"]
+texture_filter = 1
+material = SubResource("Unshaded")
+texture = ExtResource("BakedStone_12")
+polygon = PackedVector2Array(-11000, 5844, -7929, 5844, -7929, 8550, -11000, 8550)
+uv = PackedVector2Array(0.6667, 0, 2048, 0, 2048, 1804, 0.6667, 1804)
+metadata/baked_from = "ContinuousStone (tmp/autotest/bake_cave_stone.tscn)"
+metadata/_edit_lock_ = true
+
+[node name="BakedContinuousStone0102" type="Polygon2D" parent="BaseRockWall"]
+texture_filter = 1
+material = SubResource("Unshaded")
+texture = ExtResource("BakedStone_13")
+polygon = PackedVector2Array(-7929, 5844, -4857, 5844, -4857, 8550, -7929, 8550)
+uv = PackedVector2Array(0, 0, 2048, 0, 2048, 1804, 0, 1804)
+metadata/baked_from = "ContinuousStone (tmp/autotest/bake_cave_stone.tscn)"
+metadata/_edit_lock_ = true
+
+[node name="BakedContinuousStone0202" type="Polygon2D" parent="BaseRockWall"]
+texture_filter = 1
+material = SubResource("Unshaded")
+texture = ExtResource("BakedStone_14")
+polygon = PackedVector2Array(-4857, 5844, -1785, 5844, -1785, 8550, -4857, 8550)
+uv = PackedVector2Array(0, 0, 2048, 0, 2048, 1804, 0, 1804)
+metadata/baked_from = "ContinuousStone (tmp/autotest/bake_cave_stone.tscn)"
+metadata/_edit_lock_ = true
+
+[node name="BakedContinuousStone0302" type="Polygon2D" parent="BaseRockWall"]
+texture_filter = 1
+material = SubResource("Unshaded")
+texture = ExtResource("BakedStone_15")
+polygon = PackedVector2Array(-1785, 5844, 1287, 5844, 1287, 8550, -1785, 8550)
+uv = PackedVector2Array(0, 0, 2048, 0, 2048, 1804, 0, 1804)
+metadata/baked_from = "ContinuousStone (tmp/autotest/bake_cave_stone.tscn)"
+metadata/_edit_lock_ = true
+
+[node name="BakedContinuousStone0402" type="Polygon2D" parent="BaseRockWall"]
+texture_filter = 1
+material = SubResource("Unshaded")
+texture = ExtResource("BakedStone_16")
+polygon = PackedVector2Array(1287, 5844, 4359, 5844, 4359, 8550, 1287, 8550)
+uv = PackedVector2Array(0, 0, 2048, 0, 2048, 1804, 0, 1804)
+metadata/baked_from = "ContinuousStone (tmp/autotest/bake_cave_stone.tscn)"
+metadata/_edit_lock_ = true
+
+[node name="BakedContinuousStone0502" type="Polygon2D" parent="BaseRockWall"]
+texture_filter = 1
+material = SubResource("Unshaded")
+texture = ExtResource("BakedStone_17")
+polygon = PackedVector2Array(4359, 5844, 5511, 5844, 5511, 8550, 4359, 8550)
+uv = PackedVector2Array(0, 0, 768, 0, 768, 1804, 0, 1804)
+metadata/baked_from = "ContinuousStone (tmp/autotest/bake_cave_stone.tscn)"
+metadata/_edit_lock_ = true
+
+[node name="LargeConnectedMasses" type="Node2D" parent="."]
+z_index = -91
+metadata/_edit_lock_ = true
+
+[node name="UpperWestShelf" type="Polygon2D" parent="LargeConnectedMasses"]
+material = SubResource("LargeMassMaterial")
+polygon = PackedVector2Array(-7100.0, -700.0, -7005.0, -705.0, -6912.0, -660.0, -6816.0, -666.0, -6723.0, -657.0, -6630.0, -627.0, -6534.0, -621.0, -6438.0, -639.0, -6345.0, -600.0, -6249.0, -615.0, -6156.0, -594.0, -6060.0, -579.0, -5967.0, -564.0, -5871.0, -564.0, -5775.0, -561.0, -5685.0, -519.0, -5586.0, -537.0, -5493.0, -525.0, -5400.0, -500.0, -5352.0, -417.0, -5307.0, -333.0, -5268.0, -246.0, -5217.0, -165.0, -5172.0, -78.0, -5157.0, 21.0, -5100.0, 100.0, -5196.0, 171.0, -5280.0, 258.0, -5370.0, 335.0, -5469.0, 372.0, -5574.0, 384.0, -5679.0, 396.0, -5780.0, 420.0, -5850.0, 489.0, -5898.0, 573.0, -5946.0, 660.0, -6021.0, 723.0, -6080.0, 800.0, -6180.0, 828.0, -6282.0, 849.0, -6390.0, 846.0, -6489.0, 882.0, -6591.0, 900.0, -6690.0, 927.0, -6792.0, 945.0, -6894.0, 978.0, -6999.0, 969.0, -7100.0, 1000.0, -7086.0, 900.0, -7110.0, 801.0, -7107.0, 699.0, -7092.0, 600.0, -7101.0, 501.0, -7110.0, 399.0, -7107.0, 300.0, -7098.0, 201.0, -7104.0, 99.0, -7086.0, 0.0, -7086.0, -99.0, -7083.0, -201.0, -7083.0, -300.0, -7089.0, -399.0, -7113.0, -501.0, -7089.0, -600.0)
+color = Color(0.77, 0.83, 0.94, 1)
+metadata/_edit_lock_ = true
+
+[node name="SlopingUpperFace" type="Polygon2D" parent="LargeConnectedMasses"]
+material = SubResource("LargeMassMaterial")
+polygon = PackedVector2Array(-5200.0, -700.0, -5103.0, -708.0, -5007.0, -696.0, -4911.0, -699.0, -4815.0, -714.0, -4719.0, -735.0, -4623.0, -720.0, -4527.0, -726.0, -4428.0, -726.0, -4332.0, -732.0, -4239.0, -750.0, -4140.0, -741.0, -4044.0, -759.0, -3948.0, -756.0, -3852.0, -753.0, -3756.0, -759.0, -3660.0, -771.0, -3564.0, -765.0, -3468.0, -771.0, -3369.0, -756.0, -3273.0, -783.0, -3177.0, -777.0, -3081.0, -798.0, -2985.0, -789.0, -2889.0, -771.0, -2793.0, -786.0, -2697.0, -798.0, -2600.0, -800.0, -2562.0, -702.0, -2541.0, -603.0, -2514.0, -504.0, -2499.0, -402.0, -2472.0, -303.0, -2442.0, -204.0, -2424.0, -102.0, -2410.0, 0.0, -2508.0, 33.0, -2601.0, 84.0, -2700.0, 117.0, -2808.0, 123.0, -2900.0, 170.0, -2967.0, 243.0, -3030.0, 318.0, -3075.0, 405.0, -3140.0, 480.0, -3237.0, 504.0, -3333.0, 525.0, -3426.0, 561.0, -3528.0, 573.0, -3620.0, 610.0, -3702.0, 666.0, -3771.0, 741.0, -3846.0, 807.0, -3924.0, 867.0, -4011.0, 918.0, -4090.0, 980.0, -4188.0, 954.0, -4269.0, 894.0, -4362.0, 858.0, -4458.0, 828.0, -4550.0, 790.0, -4575.0, 672.0, -4614.0, 561.0, -4659.0, 453.0, -4700.0, 340.0, -4743.0, 255.0, -4797.0, 174.0, -4839.0, 87.0, -4869.0, -6.0, -4896.0, -99.0, -4962.0, -174.0, -4992.0, -267.0, -5031.0, -354.0, -5064.0, -447.0, -5100.0, -534.0, -5157.0, -612.0)
+color = Color(0.77, 0.83, 0.94, 1)
+metadata/_edit_lock_ = true
+
+[node name="UpperEastOverhang" type="Polygon2D" parent="LargeConnectedMasses"]
+material = SubResource("LargeMassMaterial")
+polygon = PackedVector2Array(-2100.0, -1000.0, -2004.0, -1008.0, -1905.0, -984.0, -1809.0, -1002.0, -1710.0, -1011.0, -1614.0, -999.0, -1518.0, -987.0, -1419.0, -984.0, -1323.0, -1014.0, -1227.0, -999.0, -1128.0, -999.0, -1032.0, -1017.0, -933.0, -1011.0, -837.0, -993.0, -741.0, -987.0, -642.0, -1017.0, -546.0, -999.0, -450.0, -984.0, -351.0, -1011.0, -255.0, -987.0, -156.0, -1014.0, -60.0, -1014.0, 36.0, -984.0, 135.0, -1011.0, 231.0, -984.0, 330.0, -1008.0, 426.0, -1014.0, 522.0, -1017.0, 621.0, -1002.0, 717.0, -1014.0, 813.0, -1014.0, 912.0, -984.0, 1008.0, -987.0, 1107.0, -1002.0, 1203.0, -1002.0, 1300.0, -1000.0, 1317.0, -897.0, 1338.0, -798.0, 1380.0, -702.0, 1398.0, -600.0, 1413.0, -498.0, 1428.0, -396.0, 1467.0, -300.0, 1490.0, -200.0, 1392.0, -120.0, 1314.0, -21.0, 1220.0, 60.0, 1128.0, 87.0, 1032.0, 96.0, 945.0, 138.0, 850.0, 155.0, 738.0, 123.0, 621.0, 129.0, 510.0, 90.0, 414.0, 156.0, 309.0, 207.0, 219.0, 282.0, 110.0, 325.0, 0.0, 348.0, -99.0, 402.0, -210.0, 420.0, -315.0, 453.0, -420.0, 490.0, -504.0, 444.0, -591.0, 405.0, -690.0, 390.0, -774.0, 345.0, -858.0, 297.0, -950.0, 270.0, -1047.0, 285.0, -1134.0, 333.0, -1227.0, 363.0, -1320.0, 390.0, -1425.0, 345.0, -1518.0, 276.0, -1611.0, 210.0, -1704.0, 147.0, -1810.0, 100.0, -1833.0, 0.0, -1860.0, -102.0, -1887.0, -201.0, -1920.0, -297.0, -1941.0, -399.0, -1956.0, -504.0, -1998.0, -600.0, -2025.0, -699.0, -2040.0, -801.0, -2079.0, -897.0)
+color = Color(0.77, 0.83, 0.94, 1)
+metadata/_edit_lock_ = true
+
+[node name="LakeBrokenVault" type="Polygon2D" parent="LargeConnectedMasses"]
+material = SubResource("LargeMassMaterial")
+polygon = PackedVector2Array(1600.0, -2200.0, 1695.0, -2202.0, 1791.0, -2187.0, 1887.0, -2193.0, 1983.0, -2199.0, 2079.0, -2190.0, 2175.0, -2187.0, 2271.0, -2205.0, 2367.0, -2190.0, 2463.0, -2205.0, 2559.0, -2214.0, 2655.0, -2190.0, 2751.0, -2187.0, 2847.0, -2214.0, 2943.0, -2214.0, 3036.0, -2193.0, 3132.0, -2199.0, 3228.0, -2196.0, 3324.0, -2205.0, 3420.0, -2196.0, 3516.0, -2196.0, 3612.0, -2205.0, 3708.0, -2193.0, 3804.0, -2196.0, 3900.0, -2193.0, 3996.0, -2211.0, 4092.0, -2199.0, 4188.0, -2214.0, 4284.0, -2199.0, 4380.0, -2214.0, 4476.0, -2208.0, 4572.0, -2187.0, 4668.0, -2205.0, 4764.0, -2202.0, 4857.0, -2184.0, 4953.0, -2181.0, 5049.0, -2214.0, 5145.0, -2190.0, 5241.0, -2184.0, 5337.0, -2196.0, 5433.0, -2205.0, 5529.0, -2211.0, 5625.0, -2196.0, 5721.0, -2205.0, 5817.0, -2193.0, 5913.0, -2184.0, 6009.0, -2202.0, 6105.0, -2208.0, 6200.0, -2200.0, 6204.0, -2103.0, 6210.0, -2007.0, 6189.0, -1911.0, 6183.0, -1815.0, 6186.0, -1719.0, 6195.0, -1623.0, 6192.0, -1527.0, 6198.0, -1431.0, 6213.0, -1335.0, 6207.0, -1239.0, 6195.0, -1143.0, 6183.0, -1047.0, 6204.0, -951.0, 6210.0, -852.0, 6186.0, -756.0, 6207.0, -660.0, 6192.0, -564.0, 6201.0, -468.0, 6213.0, -372.0, 6207.0, -276.0, 6200.0, -180.0, 6111.0, -105.0, 6003.0, -66.0, 5916.0, 15.0, 5810.0, 60.0, 5751.0, 141.0, 5727.0, 237.0, 5670.0, 321.0, 5610.0, 399.0, 5565.0, 489.0, 5530.0, 580.0, 5442.0, 645.0, 5343.0, 684.0, 5244.0, 723.0, 5148.0, 774.0, 5067.0, 846.0, 4970.0, 890.0, 4890.0, 816.0, 4800.0, 756.0, 4728.0, 675.0, 4647.0, 603.0, 4560.0, 540.0, 4518.0, 444.0, 4467.0, 351.0, 4419.0, 255.0, 4359.0, 168.0, 4296.0, 81.0, 4260.0, -20.0, 4170.0, -69.0, 4077.0, -108.0, 3984.0, -150.0, 3888.0, -183.0, 3798.0, -231.0, 3710.0, -280.0, 3606.0, -264.0, 3516.0, -213.0, 3417.0, -186.0, 3318.0, -156.0, 3219.0, -123.0, 3120.0, -100.0, 3048.0, -177.0, 2991.0, -267.0, 2925.0, -348.0, 2868.0, -438.0, 2796.0, -516.0, 2720.0, -590.0, 2646.0, -513.0, 2553.0, -465.0, 2475.0, -396.0, 2391.0, -330.0, 2300.0, -280.0, 2184.0, -327.0, 2055.0, -342.0, 1940.0, -390.0, 1926.0, -486.0, 1914.0, -582.0, 1902.0, -678.0, 1857.0, -768.0, 1848.0, -867.0, 1839.0, -963.0, 1800.0, -1053.0, 1779.0, -1149.0, 1779.0, -1248.0, 1761.0, -1344.0, 1740.0, -1437.0, 1710.0, -1530.0, 1704.0, -1629.0, 1707.0, -1728.0, 1683.0, -1821.0, 1668.0, -1917.0, 1626.0, -2007.0, 1626.0, -2106.0)
+color = Color(0.77, 0.83, 0.94, 1)
+metadata/_edit_lock_ = true
+
+[node name="LakeStoneBank" type="Polygon2D" parent="LargeConnectedMasses"]
+material = SubResource("LargeMassMaterial")
+polygon = PackedVector2Array(1800.0, 1350.0, 1905.0, 1308.0, 2001.0, 1245.0, 2118.0, 1227.0, 2220.0, 1176.0, 2320.0, 1120.0, 2421.0, 1083.0, 2511.0, 1023.0, 2610.0, 980.0, 2712.0, 987.0, 2814.0, 987.0, 2916.0, 1011.0, 3018.0, 1023.0, 3120.0, 1020.0, 3210.0, 975.0, 3297.0, 921.0, 3378.0, 861.0, 3470.0, 820.0, 3561.0, 864.0, 3654.0, 897.0, 3747.0, 939.0, 3849.0, 945.0, 3940.0, 990.0, 4041.0, 945.0, 4140.0, 897.0, 4227.0, 822.0, 4330.0, 780.0, 4428.0, 810.0, 4521.0, 852.0, 4614.0, 897.0, 4710.0, 936.0, 4803.0, 981.0, 4900.0, 1010.0, 5001.0, 996.0, 5100.0, 966.0, 5202.0, 957.0, 5301.0, 921.0, 5403.0, 906.0, 5499.0, 876.0, 5601.0, 861.0, 5700.0, 830.0, 5769.0, 903.0, 5835.0, 981.0, 5901.0, 1059.0, 5940.0, 1158.0, 6000.0, 1239.0, 6075.0, 1308.0, 6147.0, 1383.0, 6200.0, 1470.0, 6105.0, 1461.0, 6009.0, 1464.0, 5913.0, 1452.0, 5817.0, 1464.0, 5721.0, 1452.0, 5625.0, 1440.0, 5532.0, 1446.0, 5436.0, 1434.0, 5340.0, 1461.0, 5244.0, 1449.0, 5148.0, 1452.0, 5052.0, 1440.0, 4956.0, 1443.0, 4860.0, 1425.0, 4767.0, 1419.0, 4668.0, 1434.0, 4575.0, 1431.0, 4479.0, 1407.0, 4383.0, 1410.0, 4287.0, 1416.0, 4191.0, 1419.0, 4095.0, 1407.0, 3999.0, 1404.0, 3903.0, 1407.0, 3810.0, 1392.0, 3714.0, 1389.0, 3618.0, 1407.0, 3522.0, 1401.0, 3426.0, 1410.0, 3330.0, 1392.0, 3234.0, 1374.0, 3138.0, 1395.0, 3042.0, 1401.0, 2946.0, 1398.0, 2853.0, 1386.0, 2757.0, 1386.0, 2661.0, 1362.0, 2565.0, 1380.0, 2469.0, 1374.0, 2373.0, 1356.0, 2280.0, 1350.0, 2184.0, 1353.0, 2088.0, 1365.0, 1992.0, 1350.0, 1896.0, 1356.0)
+color = Color(0.77, 0.83, 0.94, 1)
+metadata/_edit_lock_ = true
+
+[node name="LowerWestFold" type="Polygon2D" parent="LargeConnectedMasses"]
+material = SubResource("LargeMassMaterial")
+polygon = PackedVector2Array(-7100.0, 1300.0, -6999.0, 1305.0, -6900.0, 1311.0, -6798.0, 1305.0, -6699.0, 1320.0, -6600.0, 1347.0, -6501.0, 1347.0, -6399.0, 1329.0, -6300.0, 1344.0, -6198.0, 1353.0, -6102.0, 1380.0, -6000.0, 1356.0, -5901.0, 1383.0, -5799.0, 1374.0, -5700.0, 1383.0, -5598.0, 1389.0, -5499.0, 1410.0, -5400.0, 1398.0, -5300.0, 1420.0, -5208.0, 1482.0, -5118.0, 1545.0, -5013.0, 1587.0, -4920.0, 1650.0, -5001.0, 1734.0, -5091.0, 1812.0, -5180.0, 1890.0, -5292.0, 1911.0, -5403.0, 1938.0, -5517.0, 1956.0, -5630.0, 1980.0, -5706.0, 2046.0, -5784.0, 2112.0, -5859.0, 2178.0, -5940.0, 2240.0, -6045.0, 2268.0, -6153.0, 2286.0, -6258.0, 2304.0, -6363.0, 2340.0, -6470.0, 2350.0, -6561.0, 2313.0, -6648.0, 2271.0, -6744.0, 2250.0, -6825.0, 2196.0, -6921.0, 2172.0, -7011.0, 2136.0, -7100.0, 2100.0, -7095.0, 2001.0, -7092.0, 1899.0, -7098.0, 1800.0, -7086.0, 1701.0, -7113.0, 1599.0, -7098.0, 1500.0, -7113.0, 1401.0)
+color = Color(0.77, 0.83, 0.94, 1)
+metadata/_edit_lock_ = true
+
+[node name="LowerCentralSlab" type="Polygon2D" parent="LargeConnectedMasses"]
+material = SubResource("LargeMassMaterial")
+polygon = PackedVector2Array(-4300.0, 1290.0, -4200.0, 1299.0, -4101.0, 1311.0, -4002.0, 1317.0, -3900.0, 1332.0, -3801.0, 1329.0, -3699.0, 1329.0, -3600.0, 1332.0, -3498.0, 1338.0, -3399.0, 1356.0, -3300.0, 1374.0, -3198.0, 1359.0, -3099.0, 1365.0, -3000.0, 1392.0, -2898.0, 1374.0, -2802.0, 1407.0, -2700.0, 1400.0, -2625.0, 1461.0, -2532.0, 1494.0, -2445.0, 1539.0, -2370.0, 1600.0, -2274.0, 1614.0, -2178.0, 1635.0, -2091.0, 1674.0, -1998.0, 1710.0, -1905.0, 1728.0, -1810.0, 1750.0, -1704.0, 1743.0, -1599.0, 1716.0, -1494.0, 1701.0, -1392.0, 1674.0, -1290.0, 1640.0, -1200.0, 1704.0, -1125.0, 1785.0, -1038.0, 1854.0, -960.0, 1930.0, -1047.0, 1980.0, -1152.0, 1980.0, -1236.0, 2043.0, -1332.0, 2067.0, -1425.0, 2106.0, -1520.0, 2130.0, -1629.0, 2115.0, -1734.0, 2085.0, -1839.0, 2070.0, -1944.0, 2037.0, -2055.0, 2043.0, -2160.0, 2010.0, -2253.0, 2046.0, -2352.0, 2061.0, -2439.0, 2112.0, -2532.0, 2148.0, -2631.0, 2160.0, -2718.0, 2211.0, -2817.0, 2232.0, -2910.0, 2260.0, -3009.0, 2226.0, -3117.0, 2226.0, -3210.0, 2175.0, -3321.0, 2187.0, -3417.0, 2145.0, -3522.0, 2133.0, -3620.0, 2100.0, -3699.0, 2031.0, -3786.0, 1968.0, -3882.0, 1920.0, -3957.0, 1845.0, -4040.0, 1780.0, -4095.0, 1683.0, -4146.0, 1584.0, -4200.0, 1488.0, -4254.0, 1392.0)
+color = Color(0.77, 0.83, 0.94, 1)
+metadata/_edit_lock_ = true
+
+[node name="LowerEastFold" type="Polygon2D" parent="LargeConnectedMasses"]
+material = SubResource("LargeMassMaterial")
+polygon = PackedVector2Array(-500.0, 1400.0, -402.0, 1389.0, -306.0, 1380.0, -207.0, 1368.0, -111.0, 1356.0, -12.0, 1365.0, 84.0, 1359.0, 183.0, 1362.0, 282.0, 1356.0, 378.0, 1326.0, 477.0, 1338.0, 573.0, 1317.0, 672.0, 1326.0, 768.0, 1317.0, 864.0, 1284.0, 963.0, 1284.0, 1059.0, 1275.0, 1158.0, 1278.0, 1254.0, 1263.0, 1353.0, 1272.0, 1450.0, 1250.0, 1539.0, 1317.0, 1629.0, 1380.0, 1731.0, 1425.0, 1827.0, 1479.0, 1920.0, 1540.0, 2013.0, 1563.0, 2112.0, 1569.0, 2196.0, 1620.0, 2298.0, 1611.0, 2388.0, 1647.0, 2484.0, 1665.0, 2580.0, 1671.0, 2670.0, 1710.0, 2760.0, 1671.0, 2856.0, 1656.0, 2949.0, 1629.0, 3036.0, 1578.0, 3132.0, 1563.0, 3220.0, 1520.0, 3333.0, 1536.0, 3441.0, 1572.0, 3558.0, 1557.0, 3672.0, 1575.0, 3780.0, 1610.0, 3876.0, 1641.0, 3948.0, 1710.0, 4038.0, 1752.0, 4128.0, 1797.0, 4210.0, 1850.0, 4308.0, 1818.0, 4410.0, 1821.0, 4509.0, 1785.0, 4611.0, 1779.0, 4707.0, 1746.0, 4812.0, 1755.0, 4908.0, 1719.0, 5010.0, 1710.0, 5112.0, 1698.0, 5210.0, 1670.0, 5295.0, 1713.0, 5391.0, 1734.0, 5475.0, 1782.0, 5562.0, 1824.0, 5661.0, 1833.0, 5739.0, 1893.0, 5832.0, 1917.0, 5925.0, 1941.0, 6015.0, 1977.0, 6100.0, 2020.0, 6081.0, 2127.0, 6102.0, 2235.0, 6090.0, 2343.0, 6100.0, 2450.0, 5997.0, 2463.0, 5898.0, 2445.0, 5796.0, 2427.0, 5694.0, 2418.0, 5592.0, 2421.0, 5490.0, 2445.0, 5391.0, 2436.0, 5289.0, 2409.0, 5187.0, 2433.0, 5085.0, 2415.0, 4986.0, 2397.0, 4884.0, 2418.0, 4782.0, 2400.0, 4680.0, 2400.0, 4572.0, 2385.0, 4464.0, 2370.0, 4359.0, 2346.0, 4260.0, 2295.0, 4155.0, 2274.0, 4050.0, 2250.0, 3940.0, 2240.0, 3837.0, 2256.0, 3735.0, 2256.0, 3633.0, 2274.0, 3528.0, 2271.0, 3426.0, 2286.0, 3321.0, 2295.0, 3222.0, 2322.0, 3120.0, 2331.0, 3015.0, 2319.0, 2913.0, 2340.0, 2810.0, 2360.0, 2715.0, 2328.0, 2610.0, 2331.0, 2514.0, 2298.0, 2412.0, 2295.0, 2313.0, 2271.0, 2220.0, 2223.0, 2121.0, 2211.0, 2020.0, 2200.0, 1926.0, 2220.0, 1833.0, 2241.0, 1734.0, 2241.0, 1641.0, 2277.0, 1548.0, 2292.0, 1452.0, 2313.0, 1356.0, 2322.0, 1260.0, 2319.0, 1167.0, 2346.0, 1070.0, 2360.0, 975.0, 2331.0, 885.0, 2286.0, 792.0, 2256.0, 699.0, 2217.0, 609.0, 2178.0, 513.0, 2151.0, 420.0, 2120.0, 315.0, 2133.0, 204.0, 2121.0, 99.0, 2151.0, -9.0, 2148.0, -114.0, 2160.0, -220.0, 2180.0, -267.0, 2088.0, -279.0, 1980.0, -324.0, 1887.0, -375.0, 1797.0, -402.0, 1695.0, -420.0, 1590.0, -459.0, 1494.0)
+color = Color(0.77, 0.83, 0.94, 1)
+metadata/_edit_lock_ = true
+
+[node name="DeepWestOverhang" type="Polygon2D" parent="LargeConnectedMasses"]
+material = SubResource("LargeMassMaterial")
+polygon = PackedVector2Array(-7100.0, 2420.0, -7005.0, 2424.0, -6909.0, 2427.0, -6813.0, 2403.0, -6720.0, 2409.0, -6624.0, 2418.0, -6528.0, 2397.0, -6432.0, 2400.0, -6336.0, 2415.0, -6243.0, 2403.0, -6147.0, 2388.0, -6051.0, 2415.0, -5955.0, 2403.0, -5862.0, 2382.0, -5766.0, 2403.0, -5670.0, 2409.0, -5574.0, 2397.0, -5480.0, 2390.0, -5394.0, 2457.0, -5304.0, 2523.0, -5214.0, 2586.0, -5130.0, 2660.0, -5214.0, 2760.0, -5300.0, 2860.0, -5409.0, 2916.0, -5526.0, 2946.0, -5640.0, 2980.0, -5700.0, 3090.0, -5781.0, 3189.0, -5840.0, 3300.0, -5940.0, 3327.0, -6030.0, 3378.0, -6120.0, 3426.0, -6220.0, 3450.0, -6324.0, 3411.0, -6417.0, 3351.0, -6504.0, 3285.0, -6600.0, 3230.0, -6690.0, 3276.0, -6771.0, 3330.0, -6852.0, 3390.0, -6933.0, 3441.0, -7008.0, 3510.0, -7100.0, 3550.0, -7089.0, 3447.0, -7104.0, 3345.0, -7110.0, 3243.0, -7104.0, 3138.0, -7092.0, 3036.0, -7092.0, 2934.0, -7083.0, 2832.0, -7101.0, 2727.0, -7104.0, 2625.0, -7089.0, 2523.0)
+color = Color(0.77, 0.83, 0.94, 1)
+metadata/_edit_lock_ = true
+
+[node name="DeepChamberFold" type="Polygon2D" parent="LargeConnectedMasses"]
+material = SubResource("LargeMassMaterial")
+polygon = PackedVector2Array(-5800.0, 3320.0, -5715.0, 3273.0, -5658.0, 3186.0, -5571.0, 3141.0, -5496.0, 3081.0, -5420.0, 3020.0, -5325.0, 2988.0, -5223.0, 2997.0, -5127.0, 2973.0, -5028.0, 2970.0, -4930.0, 2950.0, -4851.0, 3015.0, -4755.0, 3054.0, -4662.0, 3099.0, -4572.0, 3147.0, -4490.0, 3210.0, -4401.0, 3252.0, -4320.0, 3309.0, -4221.0, 3333.0, -4140.0, 3390.0, -4110.0, 3501.0, -4095.0, 3615.0, -4050.0, 3720.0, -4146.0, 3708.0, -4242.0, 3705.0, -4338.0, 3699.0, -4434.0, 3684.0, -4530.0, 3670.0, -4623.0, 3705.0, -4704.0, 3759.0, -4791.0, 3804.0, -4881.0, 3843.0, -4960.0, 3900.0, -5073.0, 3846.0, -5178.0, 3780.0, -5280.0, 3710.0, -5358.0, 3633.0, -5460.0, 3591.0, -5535.0, 3510.0, -5625.0, 3447.0, -5706.0, 3375.0)
+color = Color(0.77, 0.83, 0.94, 1)
+metadata/_edit_lock_ = true
+
+[node name="DeepLowerMass" type="Polygon2D" parent="LargeConnectedMasses"]
+material = SubResource("LargeMassMaterial")
+polygon = PackedVector2Array(-7100.0, 4600.0, -7017.0, 4539.0, -6939.0, 4476.0, -6855.0, 4413.0, -6777.0, 4347.0, -6702.0, 4278.0, -6609.0, 4230.0, -6519.0, 4176.0, -6450.0, 4100.0, -6357.0, 4062.0, -6255.0, 4041.0, -6159.0, 4017.0, -6054.0, 4008.0, -5960.0, 3970.0, -5865.0, 4017.0, -5769.0, 4068.0, -5664.0, 4089.0, -5570.0, 4140.0, -5448.0, 4116.0, -5322.0, 4098.0, -5200.0, 4070.0, -5097.0, 4122.0, -5007.0, 4191.0, -4914.0, 4254.0, -4820.0, 4320.0, -4719.0, 4263.0, -4611.0, 4230.0, -4509.0, 4179.0, -4407.0, 4128.0, -4300.0, 4090.0, -4209.0, 4149.0, -4128.0, 4227.0, -4044.0, 4296.0, -3984.0, 4392.0, -3890.0, 4450.0, -3882.0, 4545.0, -3864.0, 4638.0, -3858.0, 4734.0, -3840.0, 4830.0, -3849.0, 4926.0, -3840.0, 5019.0, -3831.0, 5115.0, -3810.0, 5208.0, -3804.0, 5304.0, -3800.0, 5400.0, -3897.0, 5403.0, -3993.0, 5415.0, -4092.0, 5418.0, -4188.0, 5415.0, -4284.0, 5385.0, -4383.0, 5412.0, -4479.0, 5385.0, -4575.0, 5382.0, -4674.0, 5415.0, -4770.0, 5400.0, -4869.0, 5397.0, -4965.0, 5415.0, -5061.0, 5406.0, -5160.0, 5394.0, -5256.0, 5394.0, -5352.0, 5385.0, -5451.0, 5391.0, -5547.0, 5382.0, -5643.0, 5415.0, -5742.0, 5385.0, -5838.0, 5385.0, -5934.0, 5415.0, -6033.0, 5412.0, -6129.0, 5415.0, -6225.0, 5400.0, -6324.0, 5400.0, -6420.0, 5394.0, -6519.0, 5385.0, -6615.0, 5415.0, -6711.0, 5409.0, -6810.0, 5409.0, -6906.0, 5406.0, -7002.0, 5400.0, -7100.0, 5400.0, -7092.0, 5301.0, -7116.0, 5199.0, -7110.0, 5100.0, -7092.0, 5001.0, -7086.0, 4899.0, -7107.0, 4800.0, -7119.0, 4701.0)
+color = Color(0.77, 0.83, 0.94, 1)
+metadata/_edit_lock_ = true
+
+[node name="EmbeddedDeposits" type="Node2D" parent="."]
+z_index = -89
+material = SubResource("Unshaded")
+metadata/_edit_lock_ = true
+
+[node name="UpperPassages" type="Node2D" parent="EmbeddedDeposits"]
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow01" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(-6130, 590)
+scale = Vector2(2.987, 2.491)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal01_0" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(-6130.0, 590.0)
+rotation = 0.2026
+scale = Vector2(0.242, 0.242)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile01")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow02" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(-5560, 180)
+scale = Vector2(1.843, 1.939)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal02_0" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(-5560.0, 180.0)
+rotation = -0.6641
+scale = Vector2(0.212, 0.212)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal03")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow03" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(-4930, 790)
+scale = Vector2(2.434, 1.986)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal03_0" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(-4930.0, 790.0)
+rotation = -0.0230
+scale = Vector2(0.313, 0.313)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile02")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow04" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(-4330, 340)
+scale = Vector2(2.469, 1.816)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal04_0" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(-4330.0, 340.0)
+rotation = 0.6964
+scale = Vector2(0.279, 0.279)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal01")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow05" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(-3590, 610)
+scale = Vector2(2.243, 2.432)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal05_0" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(-3590.0, 610.0)
+rotation = -0.8405
+scale = Vector2(0.305, 0.305)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal01")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow06" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(-2890, 195)
+scale = Vector2(1.834, 1.834)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal06_0" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(-2890.0, 195.0)
+rotation = -0.2071
+scale = Vector2(0.231, 0.231)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile01")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow07" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(-2140, 475)
+scale = Vector2(3.070, 2.037)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal07_0" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(-2140.0, 475.0)
+rotation = -0.4366
+scale = Vector2(0.176, 0.176)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile02")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow08" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(-1300, 180)
+scale = Vector2(2.110, 2.350)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal08_0" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(-1300.0, 180.0)
+rotation = -0.4326
+scale = Vector2(0.321, 0.321)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal02")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow09" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(-730, 460)
+scale = Vector2(2.050, 2.332)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal09_0" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(-730.0, 460.0)
+rotation = -0.7733
+scale = Vector2(0.325, 0.325)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal02")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow10" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(190, 80)
+scale = Vector2(2.173, 1.796)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal10_0" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(190.0, 80.0)
+rotation = 0.8308
+scale = Vector2(0.230, 0.230)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile02")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow11" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(890, 340)
+scale = Vector2(2.110, 1.482)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal11_0" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(890.0, 340.0)
+rotation = 0.1708
+scale = Vector2(0.271, 0.271)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal02")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow12" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(1430, 105)
+scale = Vector2(3.178, 1.545)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal12_0" type="Sprite2D" parent="EmbeddedDeposits/UpperPassages"]
+use_parent_material = true
+position = Vector2(1430.0, 105.0)
+rotation = 0.7350
+scale = Vector2(0.173, 0.173)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile01")
+metadata/_edit_lock_ = true
+
+[node name="LakeChamber" type="Node2D" parent="EmbeddedDeposits"]
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow13" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(1980, 160)
+scale = Vector2(2.780, 1.967)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal13_0" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(1980.0, 160.0)
+rotation = 0.7564
+scale = Vector2(0.294, 0.294)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal03")
+metadata/_edit_lock_ = true
+
+[node name="Crystal13_1" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(1998.0, 167.0)
+rotation = 1.1564
+scale = Vector2(0.294, 0.294)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile02")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow14" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(2460, 870)
+scale = Vector2(2.007, 2.023)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal14_0" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(2460.0, 870.0)
+rotation = 0.2454
+scale = Vector2(0.269, 0.269)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile01")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow15" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(2820, -420)
+scale = Vector2(3.098, 1.439)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal15_0" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(2820.0, -420.0)
+rotation = 0.6941
+scale = Vector2(0.301, 0.301)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal01")
+metadata/_edit_lock_ = true
+
+[node name="Crystal15_1" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(2838.0, -413.0)
+rotation = 1.0941
+scale = Vector2(0.301, 0.301)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal01")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow16" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(3280, 500)
+scale = Vector2(2.340, 1.643)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal16_0" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(3280.0, 500.0)
+rotation = 0.9718
+scale = Vector2(0.321, 0.321)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile02")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow17" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(3750, -810)
+scale = Vector2(2.904, 1.832)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal17_0" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(3750.0, -810.0)
+rotation = -1.0618
+scale = Vector2(0.213, 0.213)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal02")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow18" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(4140, 1020)
+scale = Vector2(2.341, 1.966)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal18_0" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(4140.0, 1020.0)
+rotation = -0.1224
+scale = Vector2(0.302, 0.302)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal03")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow19" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(4530, 140)
+scale = Vector2(2.074, 2.425)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal19_0" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(4530.0, 140.0)
+rotation = 0.4538
+scale = Vector2(0.206, 0.206)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal01")
+metadata/_edit_lock_ = true
+
+[node name="Crystal19_1" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(4548.0, 147.0)
+rotation = 0.8538
+scale = Vector2(0.206, 0.206)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal01")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow20" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(5110, -320)
+scale = Vector2(1.893, 2.321)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal20_0" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(5110.0, -320.0)
+rotation = 0.5571
+scale = Vector2(0.175, 0.175)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile02")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow21" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(5480, 700)
+scale = Vector2(3.042, 1.694)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal21_0" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(5480.0, 700.0)
+rotation = 0.7895
+scale = Vector2(0.312, 0.312)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal01")
+metadata/_edit_lock_ = true
+
+[node name="Crystal21_1" type="Sprite2D" parent="EmbeddedDeposits/LakeChamber"]
+use_parent_material = true
+position = Vector2(5498.0, 707.0)
+rotation = 1.1895
+scale = Vector2(0.312, 0.312)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal03")
+metadata/_edit_lock_ = true
+
+[node name="LowerTunnels" type="Node2D" parent="EmbeddedDeposits"]
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow22" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(-6040, 1830)
+scale = Vector2(2.737, 1.830)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal22_0" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(-6040.0, 1830.0)
+rotation = -0.0578
+scale = Vector2(0.240, 0.240)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal02")
+metadata/_edit_lock_ = true
+
+[node name="Crystal22_1" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(-6022.0, 1837.0)
+rotation = 0.3422
+scale = Vector2(0.240, 0.240)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal01")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow23" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(-5260, 1980)
+scale = Vector2(1.985, 2.365)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal23_0" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(-5260.0, 1980.0)
+rotation = 0.4577
+scale = Vector2(0.150, 0.150)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile01")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow24" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(-4490, 1660)
+scale = Vector2(1.888, 1.244)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal24_0" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(-4490.0, 1660.0)
+rotation = 0.1301
+scale = Vector2(0.268, 0.268)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal01")
+metadata/_edit_lock_ = true
+
+[node name="Crystal24_1" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(-4472.0, 1667.0)
+rotation = 0.5301
+scale = Vector2(0.268, 0.268)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal03")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow25" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(-3710, 2100)
+scale = Vector2(2.281, 1.819)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal25_0" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(-3710.0, 2100.0)
+rotation = -0.2320
+scale = Vector2(0.164, 0.164)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal01")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow26" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(-3050, 1770)
+scale = Vector2(2.165, 1.616)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal26_0" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(-3050.0, 1770.0)
+rotation = 0.0449
+scale = Vector2(0.192, 0.192)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile01")
+metadata/_edit_lock_ = true
+
+[node name="Crystal26_1" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(-3032.0, 1777.0)
+rotation = 0.4449
+scale = Vector2(0.192, 0.192)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile02")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow27" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(-2390, 1940)
+scale = Vector2(2.187, 1.646)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal27_0" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(-2390.0, 1940.0)
+rotation = 0.3252
+scale = Vector2(0.209, 0.209)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal03")
+metadata/_edit_lock_ = true
+
+[node name="Crystal27_1" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(-2372.0, 1947.0)
+rotation = 0.7252
+scale = Vector2(0.209, 0.209)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile01")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow28" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(-1560, 1690)
+scale = Vector2(2.504, 1.857)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal28_0" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(-1560.0, 1690.0)
+rotation = 0.4965
+scale = Vector2(0.209, 0.209)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal01")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow29" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(-820, 2090)
+scale = Vector2(2.556, 1.976)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal29_0" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(-820.0, 2090.0)
+rotation = -0.5602
+scale = Vector2(0.234, 0.234)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal03")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow30" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(130, 1830)
+scale = Vector2(2.164, 2.451)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal30_0" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(130.0, 1830.0)
+rotation = -0.6561
+scale = Vector2(0.209, 0.209)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal01")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow31" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(960, 2030)
+scale = Vector2(3.109, 2.004)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal31_0" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(960.0, 2030.0)
+rotation = -0.9674
+scale = Vector2(0.322, 0.322)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile02")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow32" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(1730, 1810)
+scale = Vector2(3.103, 2.384)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal32_0" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(1730.0, 1810.0)
+rotation = -0.3535
+scale = Vector2(0.230, 0.230)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal02")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow33" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(2530, 2140)
+scale = Vector2(2.774, 2.014)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal33_0" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(2530.0, 2140.0)
+rotation = 0.7854
+scale = Vector2(0.287, 0.287)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile01")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow34" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(3290, 1860)
+scale = Vector2(1.975, 1.911)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal34_0" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(3290.0, 1860.0)
+rotation = 0.8963
+scale = Vector2(0.156, 0.156)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal01")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow35" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(4190, 2130)
+scale = Vector2(2.878, 2.036)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal35_0" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(4190.0, 2130.0)
+rotation = 0.3615
+scale = Vector2(0.153, 0.153)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile02")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow36" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(4870, 1810)
+scale = Vector2(2.843, 1.301)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal36_0" type="Sprite2D" parent="EmbeddedDeposits/LowerTunnels"]
+use_parent_material = true
+position = Vector2(4870.0, 1810.0)
+rotation = -0.3687
+scale = Vector2(0.272, 0.272)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal03")
+metadata/_edit_lock_ = true
+
+[node name="DeepShafts" type="Node2D" parent="EmbeddedDeposits"]
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow37" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-6210, 2650)
+scale = Vector2(2.423, 2.066)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal37_0" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-6210.0, 2650.0)
+rotation = -0.0814
+scale = Vector2(0.306, 0.306)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal02")
+metadata/_edit_lock_ = true
+
+[node name="Crystal37_1" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-6192.0, 2657.0)
+rotation = 0.3186
+scale = Vector2(0.306, 0.306)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal03")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow38" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-5650, 2990)
+scale = Vector2(2.139, 1.729)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal38_0" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-5650.0, 2990.0)
+rotation = -0.9185
+scale = Vector2(0.205, 0.205)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile02")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow39" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-4710, 2720)
+scale = Vector2(2.800, 2.334)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal39_0" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-4710.0, 2720.0)
+rotation = -0.5754
+scale = Vector2(0.189, 0.189)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal01")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow40" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-6070, 3380)
+scale = Vector2(2.099, 1.869)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal40_0" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-6070.0, 3380.0)
+rotation = 0.2578
+scale = Vector2(0.275, 0.275)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal02")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow41" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-5130, 3470)
+scale = Vector2(2.692, 1.942)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal41_0" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-5130.0, 3470.0)
+rotation = 0.2154
+scale = Vector2(0.315, 0.315)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile01")
+metadata/_edit_lock_ = true
+
+[node name="Crystal41_1" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-5112.0, 3477.0)
+rotation = 0.6154
+scale = Vector2(0.315, 0.315)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal02")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow42" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-4470, 3650)
+scale = Vector2(3.011, 1.713)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal42_0" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-4470.0, 3650.0)
+rotation = 0.3399
+scale = Vector2(0.269, 0.269)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile02")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow43" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-5940, 3920)
+scale = Vector2(3.041, 1.460)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal43_0" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-5940.0, 3920.0)
+rotation = -0.6617
+scale = Vector2(0.186, 0.186)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal02")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow44" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-5410, 4140)
+scale = Vector2(1.956, 1.740)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal44_0" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-5410.0, 4140.0)
+rotation = 0.7739
+scale = Vector2(0.272, 0.272)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile02")
+metadata/_edit_lock_ = true
+
+[node name="Crystal44_1" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-5392.0, 4147.0)
+rotation = 1.1739
+scale = Vector2(0.272, 0.272)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystal01")
+metadata/_edit_lock_ = true
+
+[node name="SoftGlow45" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-4610, 4220)
+scale = Vector2(2.367, 2.342)
+texture = SubResource("Glow")
+metadata/_edit_lock_ = true
+
+[node name="Crystal45_0" type="Sprite2D" parent="EmbeddedDeposits/DeepShafts"]
+use_parent_material = true
+position = Vector2(-4610.0, 4220.0)
+rotation = -0.7030
+scale = Vector2(0.199, 0.199)
+modulate = Color(0.17, 0.27, 0.37, 1)
+texture = ExtResource("Crystalpile01")
+metadata/_edit_lock_ = true
+
+[node name="OverlappingBoulders" type="Node2D" parent="."]
+z_index = -90
+metadata/_edit_lock_ = true
+
+[node name="UpperBrokenWall" type="Node2D" parent="OverlappingBoulders"]
+metadata/_edit_lock_ = true
+
+[node name="Boulder001" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-6434.8, 250.4)
+rotation = 0.5037
+scale = Vector2(1.587, 1.587)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder002" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-6361.6, 275.8)
+rotation = 1.1616
+scale = Vector2(1.616, 1.616)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder003" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-6284.4, 174.2)
+rotation = 0.7217
+scale = Vector2(1.750, 1.750)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder004" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5980.7, 625.6)
+rotation = -0.7107
+scale = Vector2(1.298, 1.298)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder005" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5904.3, 706.7)
+rotation = -0.6944
+scale = Vector2(1.081, 1.081)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder006" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5837.2, 710.6)
+rotation = -0.0756
+scale = Vector2(1.397, 1.397)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder007" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5459.5, 47.1)
+rotation = -1.1622
+scale = Vector2(1.120, 1.120)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder008" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5402.0, 146.1)
+rotation = -0.9829
+scale = Vector2(1.394, 1.394)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder009" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5325.1, 186.7)
+rotation = -1.2354
+scale = Vector2(1.606, 1.606)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder010" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5255.4, 120.4)
+rotation = -0.8503
+scale = Vector2(1.208, 1.208)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder011" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4932.8, 705.2)
+rotation = 0.8485
+scale = Vector2(0.896, 0.896)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder012" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4873.0, 699.9)
+rotation = 1.2614
+scale = Vector2(1.109, 1.109)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder013" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4796.6, 617.2)
+rotation = 0.4900
+scale = Vector2(1.451, 1.451)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder014" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4720.4, 600.4)
+rotation = 1.0154
+scale = Vector2(1.027, 1.027)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder015" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4278.6, 522.5)
+rotation = -0.0008
+scale = Vector2(1.557, 1.557)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder016" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4224.6, 590.9)
+rotation = -0.2498
+scale = Vector2(1.579, 1.579)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder017" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4137.7, 564.6)
+rotation = 0.3292
+scale = Vector2(1.214, 1.214)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder018" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4040.5, 457.0)
+rotation = -0.3249
+scale = Vector2(1.303, 1.303)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder019" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-3940.2, 485.5)
+rotation = 0.0170
+scale = Vector2(1.033, 1.033)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder020" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-3629.0, 499.9)
+rotation = -0.1383
+scale = Vector2(1.300, 1.300)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder021" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-3516.7, 595.2)
+rotation = 0.2051
+scale = Vector2(1.297, 1.297)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder022" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-3435.4, 567.2)
+rotation = -0.0200
+scale = Vector2(0.873, 0.873)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder023" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-3339.1, 462.3)
+rotation = 0.0491
+scale = Vector2(0.874, 0.874)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder024" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-3247.6, 477.1)
+rotation = -0.5571
+scale = Vector2(1.513, 1.513)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder025" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-2941.4, 185.7)
+rotation = -0.0261
+scale = Vector2(1.387, 1.387)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder026" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-2857.7, 221.6)
+rotation = -0.1897
+scale = Vector2(1.397, 1.397)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder027" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-2767.2, 163.2)
+rotation = 0.5152
+scale = Vector2(1.388, 1.388)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder028" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-2695.4, 97.0)
+rotation = -0.2096
+scale = Vector2(1.665, 1.665)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder029" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-2596.5, 134.9)
+rotation = 0.0670
+scale = Vector2(1.535, 1.535)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder030" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-2329.8, 226.1)
+rotation = -0.3964
+scale = Vector2(1.649, 1.649)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder031" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-2229.7, 330.8)
+rotation = -0.5285
+scale = Vector2(1.595, 1.595)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder032" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-2133.6, 330.9)
+rotation = -0.0140
+scale = Vector2(1.453, 1.453)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder033" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-2063.6, 228.1)
+rotation = -0.8399
+scale = Vector2(1.255, 1.255)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone01")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder034" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-1648.5, 224.4)
+rotation = -0.4382
+scale = Vector2(1.308, 1.308)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder035" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-1549.2, 316.7)
+rotation = -0.1538
+scale = Vector2(1.688, 1.688)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder036" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-1459.8, 287.6)
+rotation = -0.3988
+scale = Vector2(1.431, 1.431)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder037" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-1362.0, 164.4)
+rotation = -0.4255
+scale = Vector2(1.377, 1.377)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder038" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-975.3, 379.8)
+rotation = -0.2960
+scale = Vector2(1.769, 1.769)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder039" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-905.5, 456.8)
+rotation = -0.4122
+scale = Vector2(1.230, 1.230)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone01")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder040" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-833.9, 403.2)
+rotation = 0.3995
+scale = Vector2(1.391, 1.391)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder041" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-720.6, 324.0)
+rotation = -0.3011
+scale = Vector2(1.733, 1.733)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder042" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-661.5, 336.3)
+rotation = 0.4156
+scale = Vector2(1.490, 1.490)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder043" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-291.2, 137.0)
+rotation = -0.0605
+scale = Vector2(1.607, 1.607)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder044" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-213.7, 246.8)
+rotation = -0.7510
+scale = Vector2(1.353, 1.353)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder045" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-134.4, 234.0)
+rotation = -0.5358
+scale = Vector2(1.155, 1.155)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder046" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(394.8, 287.8)
+rotation = -0.3816
+scale = Vector2(1.750, 1.750)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder047" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(483.0, 380.1)
+rotation = -0.7352
+scale = Vector2(0.981, 0.981)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder048" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(553.7, 373.7)
+rotation = -0.1073
+scale = Vector2(1.470, 1.470)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder049" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(619.7, 264.0)
+rotation = -0.5695
+scale = Vector2(1.067, 1.067)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder050" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(1058.4, 221.4)
+rotation = 0.5799
+scale = Vector2(1.476, 1.476)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder051" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(1112.9, 247.8)
+rotation = 0.8282
+scale = Vector2(0.832, 0.832)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder052" type="Sprite2D" parent="OverlappingBoulders/UpperBrokenWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(1204.1, 163.1)
+rotation = 0.3537
+scale = Vector2(1.102, 1.102)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="LakeRockFaces" type="Node2D" parent="OverlappingBoulders"]
+metadata/_edit_lock_ = true
+
+[node name="Boulder053" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(1703.6, -446.8)
+rotation = 0.0406
+scale = Vector2(1.602, 1.602)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder054" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(1815.2, -378.9)
+rotation = 0.3326
+scale = Vector2(0.967, 0.967)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("PileStones")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder055" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(1894.3, -448.4)
+rotation = 0.4957
+scale = Vector2(1.757, 1.757)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder056" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(1984.0, -532.6)
+rotation = 0.2502
+scale = Vector2(1.230, 1.230)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder057" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(2194.7, 265.3)
+rotation = 0.1662
+scale = Vector2(1.361, 1.361)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder058" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(2275.8, 301.2)
+rotation = 0.1636
+scale = Vector2(0.903, 0.903)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder059" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(2353.3, 226.8)
+rotation = 0.0651
+scale = Vector2(1.245, 1.245)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder060" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(2445.5, 176.5)
+rotation = 0.2849
+scale = Vector2(1.372, 1.372)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder061" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(2553.7, 225.7)
+rotation = 0.3790
+scale = Vector2(1.439, 1.439)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder062" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(2581.3, -661.0)
+rotation = -0.2881
+scale = Vector2(0.858, 0.858)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder063" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(2662.8, -560.2)
+rotation = 0.0567
+scale = Vector2(0.935, 0.935)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder064" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(2759.0, -595.0)
+rotation = -0.3217
+scale = Vector2(1.509, 1.509)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder065" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(2845.7, -690.8)
+rotation = 0.1703
+scale = Vector2(1.236, 1.236)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder066" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(3078.0, 539.9)
+rotation = -0.0080
+scale = Vector2(1.201, 1.201)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder067" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(3140.2, 592.2)
+rotation = -0.2197
+scale = Vector2(0.893, 0.893)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder068" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(3223.1, 563.5)
+rotation = -0.0052
+scale = Vector2(0.865, 0.865)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder069" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(3501.2, -138.3)
+rotation = -0.8284
+scale = Vector2(1.466, 1.466)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder070" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(3570.1, -37.4)
+rotation = -0.4578
+scale = Vector2(1.684, 1.684)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder071" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(3665.3, -33.2)
+rotation = -0.5338
+scale = Vector2(0.955, 0.955)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder072" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(3731.6, -149.5)
+rotation = -0.6700
+scale = Vector2(1.567, 1.567)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder073" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(3973.7, -727.7)
+rotation = 0.3411
+scale = Vector2(0.881, 0.881)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder074" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(4069.8, -678.2)
+rotation = 0.5513
+scale = Vector2(1.107, 1.107)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder075" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(4159.4, -775.8)
+rotation = 0.9007
+scale = Vector2(1.250, 1.250)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder076" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(4437.7, 813.3)
+rotation = -0.7995
+scale = Vector2(1.372, 1.372)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder077" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(4517.1, 902.3)
+rotation = -0.9264
+scale = Vector2(1.233, 1.233)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder078" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(4596.5, 918.6)
+rotation = -0.2645
+scale = Vector2(0.893, 0.893)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder079" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(4679.0, 805.5)
+rotation = -0.1445
+scale = Vector2(1.439, 1.439)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder080" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(4737.5, 772.9)
+rotation = -0.5801
+scale = Vector2(0.900, 0.900)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder081" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(4898.1, 25.8)
+rotation = -0.4782
+scale = Vector2(1.665, 1.665)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder082" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(4983.8, 113.2)
+rotation = -1.1401
+scale = Vector2(0.933, 0.933)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder083" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(5065.5, 102.6)
+rotation = -0.4077
+scale = Vector2(1.674, 1.674)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder084" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(5128.3, 32.9)
+rotation = -0.8091
+scale = Vector2(1.734, 1.734)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder085" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(5266.1, -22.9)
+rotation = -0.4049
+scale = Vector2(1.471, 1.471)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder086" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(5339.1, 672.5)
+rotation = 0.5054
+scale = Vector2(1.601, 1.601)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder087" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(5436.3, 731.2)
+rotation = 0.6878
+scale = Vector2(1.265, 1.265)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone01")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder088" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(5514.7, 658.7)
+rotation = 0.1482
+scale = Vector2(1.208, 1.208)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder089" type="Sprite2D" parent="OverlappingBoulders/LakeRockFaces"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(5611.9, 583.3)
+rotation = 0.3680
+scale = Vector2(1.375, 1.375)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="LowerRubbleWall" type="Node2D" parent="OverlappingBoulders"]
+metadata/_edit_lock_ = true
+
+[node name="Boulder090" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-6252.4, 1877.9)
+rotation = 0.1676
+scale = Vector2(1.630, 1.630)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder091" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-6155.1, 1951.6)
+rotation = 0.4551
+scale = Vector2(1.452, 1.452)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder092" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-6080.0, 1867.3)
+rotation = -0.1260
+scale = Vector2(1.750, 1.750)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder093" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5978.5, 1788.0)
+rotation = -0.0545
+scale = Vector2(1.406, 1.406)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder094" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5950.9, 1827.2)
+rotation = 0.2869
+scale = Vector2(1.753, 1.753)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder095" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5674.8, 1828.9)
+rotation = 1.0701
+scale = Vector2(1.750, 1.750)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder096" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5607.3, 1786.5)
+rotation = 1.1068
+scale = Vector2(0.835, 0.835)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone01")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder097" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5537.1, 1694.4)
+rotation = 0.9898
+scale = Vector2(1.127, 1.127)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder098" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5469.9, 1661.4)
+rotation = 1.3521
+scale = Vector2(1.780, 1.780)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder099" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5336.9, 1760.7)
+rotation = 1.0825
+scale = Vector2(0.993, 0.993)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder100" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4999.7, 1956.6)
+rotation = -0.0830
+scale = Vector2(1.160, 1.160)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder101" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4936.2, 2046.2)
+rotation = -0.2550
+scale = Vector2(1.621, 1.621)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder102" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4846.6, 2052.9)
+rotation = -0.5377
+scale = Vector2(1.521, 1.521)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder103" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4791.4, 1952.9)
+rotation = -0.9706
+scale = Vector2(1.144, 1.144)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder104" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4320.9, 1835.5)
+rotation = 0.6741
+scale = Vector2(1.607, 1.607)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder105" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4253.4, 1860.7)
+rotation = 0.3136
+scale = Vector2(1.189, 1.189)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder106" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4174.8, 1794.1)
+rotation = 0.5529
+scale = Vector2(1.381, 1.381)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder107" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-3706.9, 2057.7)
+rotation = -0.3137
+scale = Vector2(1.358, 1.358)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder108" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-3602.7, 2118.8)
+rotation = -0.1461
+scale = Vector2(1.331, 1.331)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder109" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-3531.0, 2064.6)
+rotation = 0.0773
+scale = Vector2(1.387, 1.387)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder110" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-3425.3, 1957.6)
+rotation = 0.5761
+scale = Vector2(1.267, 1.267)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder111" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-3021.6, 1710.7)
+rotation = 0.0992
+scale = Vector2(1.045, 1.045)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder112" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-2927.6, 1793.4)
+rotation = -0.3133
+scale = Vector2(1.165, 1.165)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder113" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-2848.9, 1757.1)
+rotation = -0.4913
+scale = Vector2(1.593, 1.593)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder114" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-2746.1, 1647.4)
+rotation = 0.0504
+scale = Vector2(0.859, 0.859)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder115" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-2664.5, 1674.1)
+rotation = 0.2851
+scale = Vector2(1.569, 1.569)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder116" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-2366.4, 2112.1)
+rotation = 0.5824
+scale = Vector2(1.443, 1.443)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder117" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-2263.6, 2159.8)
+rotation = -0.1592
+scale = Vector2(1.160, 1.160)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("PileStones")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder118" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-2193.9, 2097.6)
+rotation = -0.0068
+scale = Vector2(1.534, 1.534)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder119" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-1706.8, 1830.1)
+rotation = -0.7801
+scale = Vector2(1.635, 1.635)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder120" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-1614.4, 1911.1)
+rotation = -0.5636
+scale = Vector2(1.354, 1.354)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone01")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder121" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-1543.2, 1943.1)
+rotation = -0.4979
+scale = Vector2(1.426, 1.426)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder122" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-1462.8, 1862.7)
+rotation = -0.6454
+scale = Vector2(1.614, 1.614)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder123" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-1017.7, 1927.3)
+rotation = -0.4114
+scale = Vector2(1.655, 1.655)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder124" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-905.2, 2019.2)
+rotation = -1.0809
+scale = Vector2(1.608, 1.608)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder125" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-829.2, 2044.8)
+rotation = -0.9316
+scale = Vector2(1.420, 1.420)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder126" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-772.2, 1965.9)
+rotation = -0.3619
+scale = Vector2(1.701, 1.701)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone01")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder127" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-206.3, 1759.4)
+rotation = 0.1200
+scale = Vector2(0.997, 0.997)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder128" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-140.5, 1804.2)
+rotation = -0.1457
+scale = Vector2(0.888, 0.888)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder129" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-51.2, 1765.3)
+rotation = 0.3600
+scale = Vector2(1.694, 1.694)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder130" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(446.1, 2054.8)
+rotation = -0.1186
+scale = Vector2(1.655, 1.655)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder131" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(552.9, 2125.6)
+rotation = -0.2931
+scale = Vector2(1.285, 1.285)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder132" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(638.2, 2111.5)
+rotation = 0.2625
+scale = Vector2(1.341, 1.341)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder133" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(1158.7, 1788.5)
+rotation = -0.2302
+scale = Vector2(1.127, 1.127)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder134" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(1242.6, 1873.5)
+rotation = -0.5211
+scale = Vector2(1.168, 1.168)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder135" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(1324.8, 1841.1)
+rotation = -0.5838
+scale = Vector2(1.214, 1.214)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder136" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(1384.9, 1754.3)
+rotation = 0.1787
+scale = Vector2(1.158, 1.158)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder137" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(1476.7, 1748.1)
+rotation = -0.0999
+scale = Vector2(1.131, 1.131)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder138" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(1905.3, 2059.8)
+rotation = 0.9922
+scale = Vector2(1.116, 1.116)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder139" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(2004.9, 2053.1)
+rotation = 0.6914
+scale = Vector2(1.156, 1.156)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder140" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(2093.4, 1952.1)
+rotation = 1.3214
+scale = Vector2(1.266, 1.266)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder141" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(2153.9, 1924.6)
+rotation = 1.2746
+scale = Vector2(1.071, 1.071)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder142" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(2225.3, 2011.6)
+rotation = 0.8132
+scale = Vector2(1.699, 1.699)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder143" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(2657.8, 1832.3)
+rotation = 0.7231
+scale = Vector2(1.088, 1.088)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder144" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(2720.2, 1861.0)
+rotation = 1.2008
+scale = Vector2(0.983, 0.983)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder145" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(2799.5, 1753.9)
+rotation = 0.9974
+scale = Vector2(1.670, 1.670)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder146" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(2859.6, 1723.1)
+rotation = 1.0908
+scale = Vector2(1.306, 1.306)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder147" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(2931.8, 1811.1)
+rotation = 0.9432
+scale = Vector2(1.297, 1.297)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder148" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(3322.3, 2040.7)
+rotation = -0.3224
+scale = Vector2(1.619, 1.619)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder149" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(3403.2, 2152.2)
+rotation = -0.6038
+scale = Vector2(1.102, 1.102)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder150" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(3487.2, 2132.0)
+rotation = -0.4979
+scale = Vector2(1.748, 1.748)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder151" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(3569.3, 2028.4)
+rotation = -0.5761
+scale = Vector2(0.944, 0.944)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder152" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(3682.9, 2015.4)
+rotation = -0.8453
+scale = Vector2(1.669, 1.669)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder153" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(4068.6, 1881.8)
+rotation = 1.0008
+scale = Vector2(1.521, 1.521)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder154" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(4160.2, 1865.8)
+rotation = 0.8344
+scale = Vector2(0.869, 0.869)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder155" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(4253.7, 1751.3)
+rotation = 0.6296
+scale = Vector2(1.655, 1.655)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder156" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(4797.5, 2007.5)
+rotation = 0.1500
+scale = Vector2(1.394, 1.394)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder157" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(4860.0, 2087.6)
+rotation = -0.0217
+scale = Vector2(0.896, 0.896)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder158" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(4957.2, 2042.9)
+rotation = 0.2558
+scale = Vector2(0.850, 0.850)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder159" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(5009.4, 1978.0)
+rotation = -0.0021
+scale = Vector2(1.547, 1.547)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone01")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder160" type="Sprite2D" parent="OverlappingBoulders/LowerRubbleWall"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(5079.7, 1973.1)
+rotation = -0.0627
+scale = Vector2(0.989, 0.989)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="DeepBrokenStrata" type="Node2D" parent="OverlappingBoulders"]
+metadata/_edit_lock_ = true
+
+[node name="Boulder161" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-6333.0, 2758.6)
+rotation = -0.3864
+scale = Vector2(1.566, 1.566)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder162" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-6237.5, 2824.8)
+rotation = -0.0601
+scale = Vector2(0.931, 0.931)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder163" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-6156.8, 2791.5)
+rotation = -0.1793
+scale = Vector2(1.440, 1.440)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder164" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-6051.4, 2674.1)
+rotation = 0.1301
+scale = Vector2(0.892, 0.892)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder165" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5616.9, 2963.0)
+rotation = -0.0919
+scale = Vector2(1.680, 1.680)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder166" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5506.8, 3039.9)
+rotation = 0.4481
+scale = Vector2(1.446, 1.446)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder167" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5425.1, 2959.9)
+rotation = 0.1483
+scale = Vector2(0.846, 0.846)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder168" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5359.1, 2883.1)
+rotation = 0.6120
+scale = Vector2(1.061, 1.061)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("PileStones")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder169" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5276.6, 2911.5)
+rotation = -0.2993
+scale = Vector2(0.869, 0.869)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder170" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4796.6, 2718.3)
+rotation = 0.4741
+scale = Vector2(1.049, 1.049)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder171" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4698.6, 2788.5)
+rotation = -0.2677
+scale = Vector2(1.350, 1.350)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder172" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4620.8, 2714.9)
+rotation = 0.1635
+scale = Vector2(0.999, 0.999)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder173" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4551.8, 2635.0)
+rotation = 0.1886
+scale = Vector2(1.667, 1.667)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder174" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-6354.1, 3392.6)
+rotation = -0.1631
+scale = Vector2(0.897, 0.897)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder175" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-6284.9, 3489.3)
+rotation = -0.1925
+scale = Vector2(1.378, 1.378)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder176" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-6201.0, 3476.7)
+rotation = -0.7175
+scale = Vector2(1.006, 1.006)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder177" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5557.3, 3583.3)
+rotation = 1.1697
+scale = Vector2(1.015, 1.015)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder178" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5443.0, 3586.6)
+rotation = 0.7424
+scale = Vector2(1.131, 1.131)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder179" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5367.6, 3510.9)
+rotation = 1.1381
+scale = Vector2(1.123, 1.123)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder180" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5262.3, 3488.1)
+rotation = 0.7156
+scale = Vector2(1.257, 1.257)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder181" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5233.5, 3551.5)
+rotation = 0.6965
+scale = Vector2(1.454, 1.454)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder182" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4629.6, 3527.2)
+rotation = 1.1562
+scale = Vector2(1.453, 1.453)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder183" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4566.3, 3538.2)
+rotation = 0.6362
+scale = Vector2(1.018, 1.018)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder184" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4480.3, 3448.8)
+rotation = 1.1115
+scale = Vector2(1.709, 1.709)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder185" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4387.3, 3414.1)
+rotation = 0.5843
+scale = Vector2(0.991, 0.991)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder186" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-6299.4, 4034.6)
+rotation = 1.3338
+scale = Vector2(0.830, 0.830)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder187" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-6198.4, 4059.7)
+rotation = 1.1445
+scale = Vector2(0.954, 0.954)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder188" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-6122.0, 3964.5)
+rotation = 0.7296
+scale = Vector2(1.676, 1.676)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder189" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5475.9, 4122.2)
+rotation = 0.8213
+scale = Vector2(1.747, 1.747)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone01")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder190" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5380.3, 4083.0)
+rotation = 0.9389
+scale = Vector2(0.961, 0.961)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder191" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5305.1, 3997.4)
+rotation = 0.9258
+scale = Vector2(0.840, 0.840)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder192" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-5190.7, 3972.6)
+rotation = 0.6807
+scale = Vector2(1.094, 1.094)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder193" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4745.6, 4094.4)
+rotation = -1.5561
+scale = Vector2(1.774, 1.774)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder194" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4664.2, 4200.1)
+rotation = -1.0857
+scale = Vector2(1.624, 1.624)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder195" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4581.1, 4223.4)
+rotation = -1.4190
+scale = Vector2(1.478, 1.478)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("PileStones")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Boulder196" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4512.9, 4170.7)
+rotation = -1.2773
+scale = Vector2(1.604, 1.604)
+modulate = Color(0.850, 0.850, 0.850, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true
+
+[node name="Boulder197" type="Sprite2D" parent="OverlappingBoulders/DeepBrokenStrata"]
+material = SubResource("NativeBoulderMaterial")
+texture_filter = 1
+position = Vector2(-4455.5, 4098.6)
+rotation = -0.7876
+scale = Vector2(1.050, 1.050)
+modulate = Color(1.080, 1.080, 1.080, 1)
+texture = ExtResource("Stone02")
+flip_h = false
+metadata/_edit_lock_ = true

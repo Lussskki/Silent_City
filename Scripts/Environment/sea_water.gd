@@ -9,6 +9,7 @@ const WATER_SOUND := preload("res://Resources/character_voices/14_Step_water_02.
 @export var impact_damage := 25
 @export var minimum_impact_speed := 150.0
 @export var fatal_impact_speed := 900.0
+@export var dry_passage_bounds := Rect2()
 
 var player: CharacterBody2D
 var submerged := false
@@ -36,6 +37,7 @@ func _physics_process(delta: float) -> void:
 		feet.x >= water_rect.position.x
 		and feet.x <= water_rect.end.x
 		and feet.y >= surface_y
+		and not dry_passage_bounds.has_point(feet)
 	)
 	if in_water:
 		if not submerged:

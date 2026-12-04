@@ -1,6 +1,12 @@
 extends CanvasLayer
 
+const PurchasedUI = preload("res://Scripts/Menus/purchased_ui_theme.gd")
+const ExplorationMap = preload("res://Scripts/Menus/exploration_map.gd")
+const PauseOptions = preload("res://Scripts/Menus/pause_options.gd")
+
 const FORWARDER_ESCAPE_CONSUMED_META := &"forwarder_escape_consumed"
+# Gameplay hides the mouse cursor after it stays still; menus always show it.
+const GAMEPLAY_CURSOR_HIDE_DELAY_MS := 1500
 
 @onready var health_bar: Range = $HealthBar
 @onready var health_label: Label = $HealthLabel
@@ -50,20 +56,25 @@ var result_stick_direction := 0
 var result_check_delay := 0.35
 var death_recorded := false
 var force_close_online_on_exit := false
+var exploration_map: ExplorationMap
+var _cursor_last_position := Vector2.ZERO
+var _cursor_last_move_ms := 0
 var chat_caret_time := 0.0
 var normalizing_chat_input := false
 
-var pause_title_sprite: TextureRect
+var pause_title_label: Label
 var pause_audio_button: Button
 var pause_master_volume_button: Button
 var pause_audio_back_button: Button
 var pause_save_button: Button
-var pause_save_header: TextureRect
+var pause_save_header: Label
 var pause_save_slot_buttons: Array[Button] = []
 var pause_save_back_button: Button
 var pause_audio_volume_index := 0
 var pause_audio_submenu_open := false
 var pause_save_submenu_open := false
+var pause_options_submenu_open := false
+var pause_options: Control
 var pause_gamepad_focus_active := false
 var menu_texture_cache: Dictionary = {}
 var menu_optimizer = null
@@ -153,6 +164,10 @@ const GEORGIAN_QWERTY_TO_LATIN := {
 func _ready() -> void:
 	add_to_group("PlayerHUD")
 	_setup_runtime_texture_optimizer()
+	if health_bar is TextureProgressBar:
+		PurchasedUI.apply_hud_bar(health_bar)
+	if power_bar is TextureProgressBar:
+		PurchasedUI.apply_hud_bar(power_bar,true)
 	_normalize_pause_menu_layout()
 	menu_button.pressed.connect(_open_pause_menu)
 	#return_button.pressed.connect(_return_to_game)
@@ -160,6 +175,8 @@ func _ready() -> void:
 	_setup_pause_audio_menu()
 	_setup_pause_save_menu()
 	_setup_pause_sprite_ui()
+	_setup_pause_options()
+	_setup_pause_arrows()
 	_setup_pause_controller_focus()
 	_load_pause_audio_settings()
 	# Return is handled by ESC, so it does not need a separate pause-menu button.
@@ -177,6 +194,103 @@ func _ready() -> void:
 	_update_try_count()
 	_update_second_player_status()
 	pause_gamepad_focus_active = not Input.get_connected_joypads().is_empty()
+	_setup_exploration_map()
+	_cursor_last_move_ms = Time.get_ticks_msec() - GAMEPLAY_CURSOR_HIDE_DELAY_MS
+	get_tree().process_frame.connect(_update_gameplay_cursor)
+
+
+func _exit_tree() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _update_gameplay_cursor() -> void:
+	if not is_inside_tree():
+		return
+	var now := Time.get_ticks_msec()
+	var mouse_position := get_viewport().get_mouse_position()
+	if mouse_position != _cursor_last_position:
+		_cursor_last_position = mouse_position
+		_cursor_last_move_ms = now
+	var menu_open := (
+		get_tree().paused
+		or pause_menu.visible
+		or (match_popup != null and match_popup.visible)
+		or (exploration_map != null and exploration_map.is_open())
+	)
+	var show_cursor := menu_open or now - _cursor_last_move_ms < GAMEPLAY_CURSOR_HIDE_DELAY_MS
+	var wanted := Input.MOUSE_MODE_VISIBLE if show_cursor else Input.MOUSE_MODE_HIDDEN
+	if Input.mouse_mode != wanted:
+		Input.mouse_mode = wanted
+
+
+# "< >" arrows beside the active pause-menu button (same style as the main menu).
+# Keyboard/gamepad focus wins over mouse hover, so only one button is marked.
+var pause_arrows: Control
+
+
+func _setup_pause_arrows() -> void:
+	pause_arrows = Control.new()
+	pause_arrows.name = "PauseArrows"
+	pause_arrows.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pause_arrows.process_mode = Node.PROCESS_MODE_ALWAYS
+	pause_arrows.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	pause_menu.add_child(pause_arrows)
+	pause_arrows.draw.connect(_draw_pause_arrows)
+	get_tree().process_frame.connect(_update_pause_arrows)
+
+
+func _update_pause_arrows() -> void:
+	if not is_instance_valid(pause_arrows) or not pause_menu.visible:
+		return
+	# Stay on top of submenus added later (Graphics / Brightness).
+	if pause_arrows.get_index() != pause_menu.get_child_count() - 1:
+		pause_menu.move_child(pause_arrows, -1)
+	pause_arrows.queue_redraw()
+
+
+func _draw_pause_arrows() -> void:
+	var focus_owner := get_viewport().gui_get_focus_owner()
+	var keyboard_focus: Button = null
+	if focus_owner is Button and focus_owner.is_visible_in_tree() and pause_menu.is_ancestor_of(focus_owner):
+		keyboard_focus = focus_owner as Button
+	var marked: Button = keyboard_focus
+	if not marked:
+		for node in pause_menu.find_children("*", "Button", true, false):
+			var button := node as Button
+			if button.is_visible_in_tree() and not button.disabled and button.is_hovered():
+				marked = button
+				break
+	if not marked:
+		return
+	var ink := Color(0.88, 0.90, 0.86, 0.8)
+	var rect := marked.get_global_rect()
+	rect.position -= pause_arrows.get_global_rect().position
+	for direction in [-1, 1]:
+		var point := rect.get_center() + Vector2(direction * (rect.size.x * 0.5 + 14), 0)
+		pause_arrows.draw_polyline(PackedVector2Array([point + Vector2(-direction * 8, -5), point, point + Vector2(-direction * 8, 5)]), ink, 1.5, true)
+		pause_arrows.draw_circle(point + Vector2(-direction * 12, 0), 2, ink)
+
+
+func _setup_pause_options() -> void:
+	pause_options = PauseOptions.new()
+	pause_options.name = "OptionsMenu"
+	pause_menu.add_child(pause_options)
+	pause_options.setup(self)
+
+
+func _open_pause_options() -> void:
+	if pause_options:
+		pause_options.open()
+
+
+func _setup_exploration_map() -> void:
+	var scene := get_parent()
+	if _is_online_game() or scene.scene_file_path not in ["res://Scenes/OuterGraveyardMoonlit.tscn","res://Scenes/cemetery_road.tscn","res://Scenes/Cemetery.tscn"]:
+		return
+	var map := ExplorationMap.new()
+	map.name = "ExplorationMap"
+	add_child(map)
+	exploration_map = map
 
 
 func _input(event: InputEvent) -> void:
@@ -205,7 +319,11 @@ func _input(event: InputEvent) -> void:
 			return
 		if pause_menu.visible:
 			get_viewport().set_input_as_handled()
-			if pause_audio_submenu_open or pause_save_submenu_open:
+			if pause_options_submenu_open:
+				pause_options.back()
+			elif pause_audio_submenu_open:
+				_open_pause_options()
+			elif pause_save_submenu_open:
 				_show_pause_root()
 			else:
 				_return_to_game()
@@ -252,8 +370,14 @@ func _process(delta: float) -> void:
 	):
 		if get_tree().has_meta(FORWARDER_ESCAPE_CONSUMED_META):
 			get_tree().remove_meta(FORWARDER_ESCAPE_CONSUMED_META)
+		elif exploration_map and exploration_map.is_open():
+			exploration_map.close_map()
 		elif pause_menu.visible:
-			if pause_audio_submenu_open or pause_save_submenu_open:
+			if pause_options_submenu_open:
+				pause_options.back()
+			elif pause_audio_submenu_open:
+				_open_pause_options()
+			elif pause_save_submenu_open:
 				_show_pause_root()
 			else:
 				_return_to_game()
@@ -298,7 +422,7 @@ func _normalize_pause_menu_layout() -> void:
 	pause_menu.offset_bottom = 220.0
 
 	# Remove the old black PauseMenu rectangle completely.
-	pause_menu.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	PurchasedUI.apply_panel(pause_menu)
 
 	var box := pause_menu.get_node_or_null("Box") as VBoxContainer
 	if not box:
@@ -332,20 +456,21 @@ func _setup_pause_sprite_ui() -> void:
 				label.visible = false
 				label.custom_minimum_size = Vector2.ZERO
 
-	pause_title_sprite = box.get_node_or_null("PauseTitleSprite") as TextureRect
-	if not pause_title_sprite:
-		pause_title_sprite = TextureRect.new()
-		pause_title_sprite.name = "PauseTitleSprite"
-		pause_title_sprite.custom_minimum_size = PAUSE_TITLE_SIZE
-		pause_title_sprite.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		pause_title_sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		pause_title_sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		pause_title_sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		pause_title_sprite.process_mode = Node.PROCESS_MODE_ALWAYS
-		box.add_child(pause_title_sprite)
-		box.move_child(pause_title_sprite, 0)
-
-	pause_title_sprite.texture = _load_clean_pause_texture(PAUSE_TITLE_PNG)
+	pause_title_label = box.get_node_or_null("PauseTitleLabel") as Label
+	if not pause_title_label:
+		pause_title_label = Label.new()
+		pause_title_label.name = "PauseTitleLabel"
+		pause_title_label.custom_minimum_size = PAUSE_TITLE_SIZE
+		pause_title_label.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		pause_title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		pause_title_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		pause_title_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pause_title_label.process_mode = Node.PROCESS_MODE_ALWAYS
+		box.add_child(pause_title_label)
+		box.move_child(pause_title_label, 0)
+	pause_title_label.text = "Paused"
+	pause_title_label.add_theme_font_size_override("font_size",32)
+	pause_title_label.add_theme_color_override("font_color",Color(1.0,0.91,0.8))
 
 	_apply_pause_button_sprite(
 		pause_audio_button,
@@ -372,30 +497,24 @@ func _setup_pause_sprite_ui() -> void:
 	_refresh_pause_audio_submenu_sprites()
 
 
-func _apply_pause_button_sprite(
-	button: Button,
-	texture_path: String,
-	minimum_size: Vector2
-) -> void:
+func _apply_pause_button_sprite(button: Button, _texture_path: String, minimum_size: Vector2) -> void:
 	if not button:
 		return
-
-	var texture := _load_clean_pause_texture(texture_path)
-	if not texture:
-		push_warning("Pause sprite not found or could not be loaded: " + texture_path)
-		return
-
-	# Text is already painted into the PNG itself.
-	button.text = ""
-	button.custom_minimum_size = minimum_size
+	if button == pause_master_volume_button:
+		button.text = "Master volume: %d%%" % int(AUDIO_VOLUME_STEPS[pause_audio_volume_index])
+	elif button in [pause_audio_back_button, pause_save_back_button]:
+		button.text = "Back"
+	elif button == pause_audio_button:
+		button.text = "Options"
+	elif button == pause_save_button:
+		button.text = "Save Game"
+	elif button == return_button:
+		button.text = "Return to Game"
+	elif button == main_menu_button or button == match_exit_button:
+		button.text = "Main Menu"
+	PurchasedUI.apply_button(button, minimum_size)
 	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	button.focus_mode = Control.FOCUS_ALL
-
-	button.add_theme_stylebox_override("normal", _pause_texture_style(texture))
-	button.add_theme_stylebox_override("hover", _pause_texture_style(texture))
-	button.add_theme_stylebox_override("pressed", _pause_texture_style(texture))
-	button.add_theme_stylebox_override("disabled", _pause_texture_style(texture))
-	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 
 
 func _pause_texture_style(texture: Texture2D) -> StyleBoxTexture:
@@ -643,12 +762,12 @@ func _setup_pause_audio_menu() -> void:
 		pause_audio_back_button.process_mode = Node.PROCESS_MODE_ALWAYS
 		box.add_child(pause_audio_back_button)
 
-	if not pause_audio_button.pressed.is_connected(_open_pause_audio):
-		pause_audio_button.pressed.connect(_open_pause_audio)
+	if not pause_audio_button.pressed.is_connected(_open_pause_options):
+		pause_audio_button.pressed.connect(_open_pause_options)
 	if not pause_master_volume_button.pressed.is_connected(_cycle_pause_master_volume):
 		pause_master_volume_button.pressed.connect(_cycle_pause_master_volume)
-	if not pause_audio_back_button.pressed.is_connected(_return_to_game):
-		pause_audio_back_button.pressed.connect(_return_to_game)
+	if not pause_audio_back_button.pressed.is_connected(_open_pause_options):
+		pause_audio_back_button.pressed.connect(_open_pause_options)
 
 	_show_pause_root()
 	_refresh_pause_audio_text()
@@ -672,18 +791,20 @@ func _setup_pause_save_menu() -> void:
 			box.move_child(pause_save_button, return_button.get_index())
 	_apply_pause_save_button_style(pause_save_button)
 
-	pause_save_header = box.get_node_or_null("SaveGameHeader") as TextureRect
+	pause_save_header = box.get_node_or_null("SaveGameHeader") as Label
 	if not pause_save_header:
-		pause_save_header = TextureRect.new()
+		pause_save_header = Label.new()
 		pause_save_header.name = "SaveGameHeader"
-		pause_save_header.custom_minimum_size = Vector2(420.0, 72.0)
+		pause_save_header.text = "Save Game"
+		pause_save_header.custom_minimum_size = Vector2(420.0,72.0)
+		pause_save_header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		pause_save_header.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		pause_save_header.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		pause_save_header.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		pause_save_header.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		pause_save_header.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		pause_save_header.process_mode = Node.PROCESS_MODE_ALWAYS
+		pause_save_header.add_theme_font_size_override("font_size",32)
+		pause_save_header.add_theme_color_override("font_color",Color(1.0,0.91,0.8))
 		box.add_child(pause_save_header)
-	pause_save_header.texture = _load_clean_pause_texture(PAUSE_SAVE_TITLE_PNG)
 
 	pause_save_slot_buttons.clear()
 	for slot in range(1, 4):
@@ -721,46 +842,18 @@ func _setup_pause_save_menu() -> void:
 func _apply_pause_save_button_style(button: Button) -> void:
 	if not button:
 		return
+	PurchasedUI.apply_button(button,button.custom_minimum_size)
+	button.add_theme_font_size_override("font_size",20)
 	button.focus_mode = Control.FOCUS_ALL
-	button.add_theme_font_size_override("font_size", 20)
-	button.add_theme_color_override("font_color", Color(0.92, 0.97, 0.98, 1.0))
-	button.add_theme_color_override("font_hover_color", Color(0.72, 1.0, 0.94, 1.0))
-	button.add_theme_color_override("font_pressed_color", Color(0.55, 0.88, 0.84, 1.0))
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color(0.025, 0.065, 0.075, 0.96)
-	normal.border_color = Color(0.18, 0.55, 0.57, 0.95)
-	normal.set_border_width_all(2)
-	normal.set_corner_radius_all(7)
-	normal.content_margin_left = 18.0
-	normal.content_margin_right = 18.0
-	var hover := normal.duplicate() as StyleBoxFlat
-	hover.bg_color = Color(0.045, 0.12, 0.13, 0.98)
-	hover.border_color = Color(0.30, 0.84, 0.79, 1.0)
-	button.add_theme_stylebox_override("normal", normal)
-	button.add_theme_stylebox_override("hover", hover)
-	button.add_theme_stylebox_override("pressed", hover)
-	button.add_theme_stylebox_override("focus", hover)
 
 
-func _apply_pause_text_button_sprite(button: Button, texture_path: String, minimum_size: Vector2) -> void:
+func _apply_pause_text_button_sprite(button: Button, _texture_path: String, minimum_size: Vector2) -> void:
 	if not button:
 		return
-	var texture := _load_clean_pause_texture(texture_path)
-	if not texture:
-		return
-	button.custom_minimum_size = minimum_size
+	PurchasedUI.apply_button(button,minimum_size)
 	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	button.focus_mode = Control.FOCUS_ALL
-	button.add_theme_font_size_override("font_size", 20)
-	button.add_theme_color_override("font_color", Color(0.94, 0.98, 1.0, 1.0))
-	button.add_theme_color_override("font_hover_color", Color(0.78, 1.0, 0.94, 1.0))
-	button.add_theme_color_override("font_pressed_color", Color(0.62, 0.88, 0.82, 1.0))
-	button.add_theme_color_override("font_disabled_color", Color(0.58, 0.66, 0.68, 0.9))
-	button.add_theme_stylebox_override("normal", _pause_texture_style(texture))
-	button.add_theme_stylebox_override("hover", _pause_texture_style(texture))
-	button.add_theme_stylebox_override("pressed", _pause_texture_style(texture))
-	button.add_theme_stylebox_override("disabled", _pause_texture_style(texture))
-	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	button.add_theme_font_size_override("font_size",20)
 
 
 func _setup_pause_controller_focus() -> void:
@@ -788,6 +881,8 @@ func _all_pause_buttons() -> Array[Button]:
 		pause_save_back_button
 	]
 	buttons.append_array(pause_save_slot_buttons)
+	if pause_options:
+		buttons.append_array(pause_options.buttons())
 	return buttons
 
 
@@ -866,10 +961,12 @@ func _on_pause_joy_connection_changed(_device: int, connected: bool) -> void:
 
 
 func _show_pause_root() -> void:
+	if pause_options:
+		pause_options.close()
 	pause_audio_submenu_open = false
 	pause_save_submenu_open = false
-	if pause_title_sprite:
-		pause_title_sprite.visible = true
+	if pause_title_label:
+		pause_title_label.visible = true
 	if pause_audio_button:
 		pause_audio_button.visible = true
 	if pause_save_button:
@@ -895,10 +992,12 @@ func _show_pause_root() -> void:
 
 
 func _open_pause_audio() -> void:
+	if pause_options:
+		pause_options.close()
 	pause_audio_submenu_open = true
 	pause_save_submenu_open = false
-	if pause_title_sprite:
-		pause_title_sprite.visible = false
+	if pause_title_label:
+		pause_title_label.visible = false
 	if pause_audio_button:
 		pause_audio_button.visible = false
 	if pause_save_button:
@@ -925,13 +1024,15 @@ func open_save_place_menu() -> void:
 
 
 func _open_pause_save() -> void:
+	if pause_options:
+		pause_options.close()
 	var settings := get_node_or_null("/root/GameSettings")
 	if settings == null or bool(settings.get("online_mode")):
 		return
 	pause_audio_submenu_open = false
 	pause_save_submenu_open = true
-	if pause_title_sprite:
-		pause_title_sprite.visible = false
+	if pause_title_label:
+		pause_title_label.visible = false
 	if pause_audio_button:
 		pause_audio_button.visible = false
 	if pause_save_button:
@@ -975,15 +1076,15 @@ func _refresh_pause_save_slots() -> void:
 		)
 		if bool(summary.get("empty", true)):
 			button.text = _save_slot_label(slot) + "  —  " + ("ცარიელი" if _is_georgian_language() else "Empty")
-			button.add_theme_color_override("font_color", Color(0.94, 0.98, 1.0, 1.0))
-			button.add_theme_color_override("font_hover_color", Color(0.78, 1.0, 0.94, 1.0))
+			button.add_theme_color_override("font_color", Color(1.0,0.91,0.8))
+			button.add_theme_color_override("font_hover_color", Color(1.0,0.97,0.90))
 			continue
 
 		button.text = _save_slot_label(slot) + "  —  %s" % [
 			_save_slot_age(String(summary.get("saved_at_text", "")))
 		]
-		button.add_theme_color_override("font_color", Color(0.94, 0.98, 1.0, 1.0))
-		button.add_theme_color_override("font_hover_color", Color(0.78, 1.0, 0.94, 1.0))
+		button.add_theme_color_override("font_color", Color(1.0,0.91,0.8))
+		button.add_theme_color_override("font_hover_color", Color(1.0,0.97,0.90))
 
 
 func _save_slot_age(saved_at: String) -> String:
@@ -1036,14 +1137,8 @@ func _save_to_pause_slot(slot: int) -> void:
 
 
 func _refresh_pause_audio_text() -> void:
-	# All pause-menu text is painted into PNG sprites now.
 	if pause_audio_button:
-		pause_audio_button.text = ""
-	if pause_master_volume_button:
-		pause_master_volume_button.text = ""
-	if pause_audio_back_button:
-		pause_audio_back_button.text = ""
-
+		pause_audio_button.text = "Options"
 	_refresh_pause_audio_submenu_sprites()
 
 
@@ -1274,6 +1369,8 @@ func _update_enemy_count() -> int:
 			continue
 		if enemy.get("dead") == true:
 			continue
+		if enemy.get("counts_for_level_result") == false:
+			continue
 		enemies_left += 1
 	enemy_count_label.text = str(enemies_left)
 	enemy_count_label.visible = false
@@ -1356,8 +1453,8 @@ func _set_lives_hearts(
 		row.remove_child(child)
 		child.queue_free()
 
-	var full_texture := _load_runtime_sprite_texture(HUD_HEART_FULL_PNG)
-	var broken_texture := _load_runtime_sprite_texture(HUD_HEART_BROKEN_PNG)
+	var full_texture := PurchasedUI.atlas_texture(Rect2(424,10,16,13))
+	var broken_texture := full_texture
 
 	if not full_texture or not broken_texture:
 
@@ -1372,6 +1469,8 @@ func _set_lives_hearts(
 			if index < lives_left
 			else broken_texture
 		)
+		heart_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		heart_rect.self_modulate = Color.WHITE if index < lives_left else Color(0.28,0.28,0.28,0.8)
 		heart_rect.custom_minimum_size = HUD_HEART_SIZE
 		heart_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		heart_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -1430,7 +1529,8 @@ func _show_result_popup(result_text: String, button_text: String, pause_game := 
 			match_result_sprite.texture = _load_clean_pause_texture(RESULT_WIN_PNG, false)
 		elif use_lose_sprite:
 			match_result_sprite.texture = _load_clean_pause_texture(RESULT_LOSE_PNG, false)
-	_set_result_popup_sprite_mode(use_win_sprite or use_lose_sprite)
+	# Result popup uses the orange purchased UI (same as the pause menu), not the old stone sprites.
+	_set_result_popup_sprite_mode(false)
 	match_popup.visible = true
 	result_focus_index = 0
 	result_stick_direction = 0
@@ -1505,11 +1605,12 @@ func _create_match_popup() -> void:
 	match_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	match_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	match_label.add_theme_font_size_override("font_size", 24)
-	match_label.add_theme_color_override("font_color", Color(0.96, 0.99, 1.0, 1.0))
+	match_label.add_theme_color_override("font_color", Color(1.0, 0.91, 0.80, 1.0))
+	match_label.add_theme_color_override("font_shadow_color", Color(0.12, 0.07, 0.05, 0.85))
 	match_box.add_child(match_label)
 
 	match_restart_button = Button.new()
-	match_restart_button.text = "Restart"
+	match_restart_button.text = "Restart Game"
 	match_restart_button.visible = false
 	_apply_result_text_button_style(match_restart_button)
 	match_restart_button.pressed.connect(_restart_current_level)
@@ -1564,11 +1665,11 @@ func _set_result_popup_sprite_mode(enabled: bool) -> void:
 		)
 		return
 
-	match_popup.offset_left = -220.0
-	match_popup.offset_top = -112.0
-	match_popup.offset_right = 220.0
-	match_popup.offset_bottom = 112.0
-	match_popup.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	match_popup.offset_left = -240.0
+	match_popup.offset_top = -140.0
+	match_popup.offset_right = 240.0
+	match_popup.offset_bottom = 140.0
+	PurchasedUI.apply_panel(match_popup)
 
 	if match_result_sprite:
 		match_result_sprite.visible = false
@@ -1651,21 +1752,15 @@ func _set_result_focus(button: Button) -> void:
 	var buttons := _visible_result_buttons()
 	for candidate: Button in buttons:
 		candidate.self_modulate = Color.WHITE
-		candidate.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
-		candidate.add_theme_stylebox_override("hover", StyleBoxEmpty.new())
+		candidate.add_theme_stylebox_override("normal", PurchasedUI.button_style("normal"))
+		candidate.add_theme_stylebox_override("hover", PurchasedUI.button_style("hover"))
 	var button_index := buttons.find(button)
 	if button_index >= 0:
 		result_focus_index = button_index
 	if Input.get_connected_joypads().is_empty():
 		return
-	button.add_theme_stylebox_override(
-		"normal",
-		_result_controller_focus_style()
-	)
-	button.add_theme_stylebox_override(
-		"hover",
-		_result_controller_focus_style()
-	)
+	button.add_theme_stylebox_override("normal", PurchasedUI.button_style("hover"))
+	button.add_theme_stylebox_override("hover", PurchasedUI.button_style("hover"))
 
 
 func _result_controller_focus_style() -> StyleBoxFlat:
@@ -1723,30 +1818,9 @@ func _result_navigation_direction(event: InputEvent) -> int:
 func _apply_result_text_button_style(button: Button) -> void:
 	if not button:
 		return
-
-	var texture := _load_clean_pause_texture(PAUSE_RETURN_PNG)
-	if texture:
-		var style := _pause_texture_style(texture)
-		button.add_theme_stylebox_override("normal", style)
-		button.add_theme_stylebox_override("hover", style)
-		button.add_theme_stylebox_override("pressed", style)
-		button.add_theme_stylebox_override("disabled", style)
-		button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	else:
-		button.add_theme_stylebox_override("normal", _modal_button_style(Color(0.11, 0.13, 0.15, 0.96)))
-		button.add_theme_stylebox_override("hover", _modal_button_style(Color(0.18, 0.21, 0.24, 1.0)))
-		button.add_theme_stylebox_override("pressed", _modal_button_style(Color(0.07, 0.08, 0.095, 1.0)))
-
-	button.custom_minimum_size = RESULT_BUTTON_SIZE
+	PurchasedUI.apply_button(button, RESULT_BUTTON_SIZE)
 	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	button.focus_mode = Control.FOCUS_NONE
-	button.add_theme_font_size_override("font_size", 20)
-	button.add_theme_color_override("font_color", Color(0.95, 0.98, 1.0, 1.0))
-	button.add_theme_color_override("font_hover_color", Color(0.78, 1.0, 0.94, 1.0))
-	button.add_theme_color_override("font_pressed_color", Color(0.70, 0.92, 1.0, 1.0))
-	button.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.95))
-	button.add_theme_constant_override("shadow_offset_x", 2)
-	button.add_theme_constant_override("shadow_offset_y", 2)
 
 
 func _create_second_player_label() -> void:

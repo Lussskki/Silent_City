@@ -1,5 +1,7 @@
 extends Control
 
+const PurchasedUI = preload("res://Scripts/Menus/purchased_ui_theme.gd")
+
 const MAIN_MENU_CONTROLLER_PATH := "res://Scripts/Menus/main_menu/main_menu_controller.gd"
 const DIFFICULTY_MENU_PATH := "res://Scripts/Menus/difficulty/difficulty_menu.gd"
 const CHARACTER_MENU_PATH := "res://Scripts/Menus/choose_character/character_menu.gd"
@@ -77,9 +79,12 @@ const TEXT := {
 	LANG_ENG: {
 		"language_button": "GEO",
 		"subtitle": "Choose your fight",
-		"start": "Start",
+		"start": "Start Game",
 		"story_mode": "Story Mode",
-		"load_game": "Load Game",
+		"load_game": "Profiles",
+		"select_profile": "Select Profile",
+		"new_game": "New Game",
+		"profile": "Profile %d",
 		"slot": "Slot %d",
 		"empty": "Empty",
 		"squad": "Squad",
@@ -182,7 +187,10 @@ const TEXT := {
 		"subtitle": "აირჩიე ბრძოლა",
 		"start": "დაწყება",
 		"story_mode": "სიუჟეტური რეჟიმი",
-		"load_game": "თამაშის ჩატვირთვა",
+		"load_game": "პროფილები",
+		"select_profile": "აირჩიე პროფილი",
+		"new_game": "ახალი თამაში",
+		"profile": "პროფილი %d",
 		"slot": "სლოტი %d",
 		"empty": "ცარიელი",
 		"squad": "რაზმი",
@@ -221,7 +229,7 @@ const TEXT := {
 		"how_defence_notice": "ფარი ჩამოვარდება. აიღე დაცვისთვის.",
 		"how_health_notice": "გული ჩამოვარდება. აიღე სიცოცხლისთვის.",
 		"credits": "კრედიტები",
-		"credits_text": "Silent City\nშექმნა: Luka Guledani / SonnyRenderer\n\nპერსონაჟებისა და ასეტების კრედიტები:\nKenney - Animated Characters Retro 1.1\nლიცენზია: Creative Commons Zero (CC0)\nwww.kenney.nl\n\nGraveyard platform tileset\nGameArt2D / CraftPix freebie license\nhttps://www.gameart2d.com/free-graveyard-platformer-tileset.html\n\nQA/ტესტერები:\n1. Giorgi Gugunava\n2. Iakob Janiashvili\n3. Discord/Sonny'sGaming server community\n\n[url=https://discord.gg/DNUu88kwwd]Discord სერვერზე შესვლა[/url]\n\nმადლობა თამაშისთვის.",
+		"credits_text": "Silent City\nშექმნა: Luka Guledani / SonnyRenderer\n\nპერსონაჟებისა და ასეტების კრედიტები:\nKenney - Animated Characters Retro 1.1\nლიცენზია: Creative Commons Zero (CC0)\nwww.kenney.nl\n\nGraveyard platform tileset\nGameArt2D / CraftPix freebie license\nhttps://www.gameart2d.com/free-graveyard-platformer-tileset.html\n\nQA/ტესტერები:\n1. Nikoloz lekishvili \n2. Giorgi Gugunava\n2. Iakob Janiashvili\n4. Discord/Sonny'sGaming server community\n\n[url=https://discord.gg/DNUu88kwwd]Discord სერვერზე შესვლა[/url]\n\nმადლობა თამაშისთვის.",
 		"exit": "გასვლა",
 		"select": "არჩევა",
 		"choose_first": "ჯერ აირჩიე პერსონაჟი.",
@@ -336,6 +344,115 @@ var save_header_active := false
 # Kept only because the threaded gameplay scene loader clears this flag.
 var level_start_pending := false
 var scene_change_in_progress := false
+var menu_ornaments: Control
+var menu_elapsed := 0.0
+
+
+func _setup_reference_menu_theme() -> void:
+	var serif := SystemFont.new()
+	serif.font_names = PackedStringArray(["Georgia", "Times New Roman", "Sylfaen"])
+	var menu_theme := Theme.new()
+	menu_theme.default_font = serif
+	menu_theme.default_font_size = 24
+	theme = menu_theme
+	$Shade.color = Color(0.015, 0.023, 0.035, 0.60)
+	var shader := Shader.new()
+	shader.code = """shader_type canvas_item;
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+	float vignette = smoothstep(0.15, 0.72, distance(UV, vec2(0.5, 0.36)));
+	float mist = sin(UV.x * 12.0 + TIME * 0.08 + sin(UV.y * 7.0)) * 0.018;
+	COLOR = vec4(tex.rgb * mix(0.9, 0.13, vignette) + vec3(0.07, 0.10, 0.13) * (1.0 - vignette) + mist, 1.0);
+}"""
+	var material := ShaderMaterial.new()
+	material.shader = shader
+	$Background.material = material
+	menu_ornaments = Control.new()
+	menu_ornaments.name = "MenuOrnaments"
+	menu_ornaments.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	menu_ornaments.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(menu_ornaments)
+	move_child(menu_ornaments, $Content.get_index())
+	menu_ornaments.draw.connect(_draw_menu_ornaments)
+	home_page.alignment = BoxContainer.ALIGNMENT_CENTER
+	home_page.add_theme_constant_override("separation", 6)
+
+
+func _style_menu_text_button(button: Button, minimum_size: Vector2) -> void:
+	PurchasedUI.apply_button(button, minimum_size)
+	button.mouse_entered.connect(menu_ornaments.queue_redraw)
+	button.mouse_exited.connect(menu_ornaments.queue_redraw)
+	button.focus_entered.connect(menu_ornaments.queue_redraw)
+	button.focus_exited.connect(menu_ornaments.queue_redraw)
+
+
+func _process(delta: float) -> void:
+	menu_elapsed += delta
+	if menu_ornaments:
+		menu_ornaments.queue_redraw()
+
+
+func _draw_menu_ornaments() -> void:
+	var ink := Color(0.88, 0.90, 0.86, 0.8)
+	var width := size.x
+	var center := width * 0.5
+	var title_bottom: float = (subtitle_label if save_header_active else $Content/Root/Title).get_global_rect().end.y
+	if save_header_active:
+		_draw_menu_divider(Vector2(center, title_bottom - 6), minf(270, width * 0.28), ink)
+	for index in range(32):
+		var x := fmod(index * 137.57 + sin(menu_elapsed * 0.14 + index) * 12.0, width)
+		var y := fposmod(index * 93.17 - menu_elapsed * (3.0 + index % 4), size.y)
+		menu_ornaments.draw_circle(Vector2(x, y), 1.0 + (index % 3) * 0.45, Color(0.8, 0.88, 0.9, 0.13 + 0.13 * sin(menu_elapsed + index)))
+	for page in pages.get_children():
+		if not page is Control or not page.visible:
+			continue
+		for node in page.find_children("*", "Button", true, false):
+			var button := node as Button
+			if not button.is_visible_in_tree() or button.disabled:
+				continue
+			var rect := button.get_global_rect()
+			if page.name == "SaveGames" and button != save_menu.back_button:
+				_draw_menu_divider(Vector2(rect.get_center().x, rect.position.y), rect.size.x * 0.5, Color(ink, 0.35))
+			if not (button.is_hovered() or button.has_focus()):
+				continue
+			if page != home_page and page != mode_page and page != choose_page and not page.name in ["SaveGames", "Settings", "Audio", "Graphics", "Brightness", "HowToPlay", "Credits"]:
+				continue
+			for direction in [-1, 1]:
+				var point := rect.get_center() + Vector2(direction * (rect.size.x * 0.5 + 14), 0)
+				menu_ornaments.draw_polyline(PackedVector2Array([point + Vector2(-direction * 8, -5), point, point + Vector2(-direction * 8, 5)]), ink, 1.5, true)
+				menu_ornaments.draw_circle(point + Vector2(-direction * 12, 0), 2, ink)
+	# Corner buttons (GEO, Discord, Steam) get a single "^" above when focused/hovered.
+	for corner_button in [
+		language_button,
+		get_node_or_null("CommunityLinks/DiscordButton"),
+		get_node_or_null("CommunityLinks/SteamStoreButton"),
+	]:
+		var button := corner_button as Button
+		if not button or not button.is_visible_in_tree():
+			continue
+		if not (button.is_hovered() or button.has_focus()):
+			continue
+		var rect := button.get_global_rect()
+		if button == language_button:
+			# GEO sits at the top edge: use a "<" on its left side instead.
+			var point := Vector2(rect.position.x - 14, rect.get_center().y)
+			menu_ornaments.draw_polyline(PackedVector2Array([point + Vector2(8, -5), point, point + Vector2(8, 5)]), ink, 1.5, true)
+			menu_ornaments.draw_circle(point + Vector2(12, 0), 2, ink)
+			continue
+		var tip := Vector2(rect.get_center().x, rect.position.y - 14)
+		menu_ornaments.draw_polyline(PackedVector2Array([tip + Vector2(-5, 8), tip, tip + Vector2(5, 8)]), ink, 1.5, true)
+		menu_ornaments.draw_circle(tip + Vector2(0, 12), 2, ink)
+
+
+func _draw_menu_divider(center: Vector2, half_width: float, ink: Color) -> void:
+	for direction in [-1, 1]:
+		menu_ornaments.draw_line(center + Vector2(direction * 28, 0), center + Vector2(direction * half_width, 0), ink, 1, true)
+		var curve := Curve2D.new()
+		curve.add_point(center + Vector2(direction * 10, 0), Vector2.ZERO, Vector2(direction * 28, -22))
+		curve.add_point(center + Vector2(direction * 52, -2), Vector2(-direction * 12, 17), Vector2(direction * 14, -12))
+		curve.add_point(center + Vector2(direction * 74, -4), Vector2(0, -14))
+		menu_ornaments.draw_polyline(curve.get_baked_points(), ink, 1.2, true)
+	menu_ornaments.draw_polyline(PackedVector2Array([center + Vector2(0, -9), center + Vector2(7, 0), center + Vector2(0, 9), center + Vector2(-7, 0), center + Vector2(0, -9)]), ink, 1.3, true)
 
 # Top-level Home / Settings navigation now lives in:
 # res://Scripts/Menus/main_menu/main_menu_controller.gd
@@ -349,6 +466,7 @@ func _ready() -> void:
 	menu_optimizer.set_texture_cache(menu_texture_cache)
 
 	_setup_language()
+	_setup_reference_menu_theme()
 	_setup_menu_header_images()
 	_setup_community_buttons()
 
@@ -377,24 +495,6 @@ func _ready() -> void:
 
 
 func _setup_community_buttons() -> void:
-	# The generated sprite sheet contains a baked white/gray checkerboard.
-	# Convert that connected neutral background to alpha before atlas slicing.
-	var sheet: Texture2D = menu_optimizer.load_menu_texture(
-		COMMUNITY_BUTTON_SHEET,
-		0.68,
-		0.20
-	)
-	if not sheet:
-		push_warning("Community button sheet not found: " + COMMUNITY_BUTTON_SHEET)
-		return
-
-	# Build mipmaps for the cleaned runtime image so the thin frame details stay
-	# smooth when the 512 px source regions are displayed at 104 px.
-	var sheet_image := sheet.get_image()
-	if sheet_image and not sheet_image.is_empty():
-		sheet_image.generate_mipmaps()
-		sheet = ImageTexture.create_from_image(sheet_image)
-
 	var dock := HBoxContainer.new()
 	dock.name = "CommunityLinks"
 	dock.z_index = 20
@@ -403,166 +503,39 @@ func _setup_community_buttons() -> void:
 	dock.anchor_top = 1.0
 	dock.anchor_right = 1.0
 	dock.anchor_bottom = 1.0
-	dock.offset_left = -(
-		COMMUNITY_ICON_SIZE.x * 2.0
-		+ COMMUNITY_DOCK_GAP
-		+ COMMUNITY_DOCK_MARGIN
-	)
-	dock.offset_top = -(COMMUNITY_ICON_SIZE.y + COMMUNITY_DOCK_MARGIN)
+	dock.offset_left = -(150.0 * 2.0 + COMMUNITY_DOCK_GAP + COMMUNITY_DOCK_MARGIN)
+	dock.offset_top = -(50.0 + COMMUNITY_DOCK_MARGIN)
 	dock.offset_right = -COMMUNITY_DOCK_MARGIN
 	dock.offset_bottom = -COMMUNITY_DOCK_MARGIN
 	dock.add_theme_constant_override("separation", COMMUNITY_DOCK_GAP)
-
-	_add_community_button(
-		dock,
-		"DiscordButton",
-		sheet,
-		Rect2(0.0, 0.0, 512.0, 512.0),
-		Rect2(512.0, 0.0, 1024.0, 512.0),
-		DISCORD_SERVER_URL,
-		"Join our Discord server"
-	)
-	_add_community_button(
-		dock,
-		"SteamStoreButton",
-		sheet,
-		Rect2(0.0, 512.0, 512.0, 512.0),
-		Rect2(512.0, 512.0, 1024.0, 512.0),
-		STEAM_STORE_URL,
-		"View Silent City on Steam"
-	)
+	_add_community_button(dock,"DiscordButton","Discord",DISCORD_SERVER_URL,"Join our Discord server")
+	_add_community_button(dock,"SteamStoreButton","Steam",STEAM_STORE_URL,"View Silent City on Steam")
 
 
-func _add_community_button(
-	parent: HBoxContainer,
-	button_name: String,
-		sheet: Texture2D,
-	normal_region: Rect2,
-	hover_region: Rect2,
-	url: String,
-	accessible_text: String
-) -> void:
-	var normal_texture := AtlasTexture.new()
-	normal_texture.atlas = sheet
-	normal_texture.region = normal_region
-
-	var hover_texture := AtlasTexture.new()
-	hover_texture.atlas = sheet
-	hover_texture.region = hover_region
-
-	var row := Control.new()
-	row.custom_minimum_size = COMMUNITY_ICON_SIZE
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(row)
-
-	var artwork := TextureRect.new()
-	artwork.name = "Artwork"
-	artwork.texture = normal_texture
-	artwork.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	artwork.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	artwork.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	artwork.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# Preserve the source PNG's intended color and contrast.
-	artwork.self_modulate = COMMUNITY_ICON_TINT
-	row.add_child(artwork)
-	artwork.anchor_left = 1.0
-	artwork.anchor_top = 0.5
-	artwork.anchor_right = 1.0
-	artwork.anchor_bottom = 0.5
-	artwork.offset_left = -COMMUNITY_ICON_SIZE.x
-	artwork.offset_top = -COMMUNITY_ICON_SIZE.y * 0.5
-	artwork.offset_right = 0.0
-	artwork.offset_bottom = COMMUNITY_ICON_SIZE.y * 0.5
-
+func _add_community_button(parent: HBoxContainer, button_name: String, caption: String, url: String, accessible_text: String) -> void:
 	var button := Button.new()
 	button.name = button_name
-	button.flat = true
-	button.text = ""
+	button.text = caption
 	button.tooltip_text = accessible_text
 	button.focus_mode = Control.FOCUS_ALL
-	button.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
-	button.add_theme_stylebox_override("hover", StyleBoxEmpty.new())
-	button.add_theme_stylebox_override("pressed", StyleBoxEmpty.new())
-	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	row.add_child(button)
-	button.anchor_left = 1.0
-	button.anchor_top = 0.5
-	button.anchor_right = 1.0
-	button.anchor_bottom = 0.5
-	button.offset_left = -COMMUNITY_ICON_SIZE.x
-	button.offset_top = -COMMUNITY_ICON_SIZE.y * 0.5
-	button.offset_right = 0.0
-	button.offset_bottom = COMMUNITY_ICON_SIZE.y * 0.5
-
-	var show_hover := func() -> void:
-		row.z_index = 1
-		artwork.texture = hover_texture
-		artwork.offset_left = -COMMUNITY_HOVER_SIZE.x
-		artwork.offset_top = -COMMUNITY_HOVER_SIZE.y * 0.5
-		artwork.offset_right = 0.0
-		artwork.offset_bottom = COMMUNITY_HOVER_SIZE.y * 0.5
-	var show_normal := func() -> void:
-		row.z_index = 0
-		artwork.texture = normal_texture
-		artwork.offset_left = -COMMUNITY_ICON_SIZE.x
-		artwork.offset_top = -COMMUNITY_ICON_SIZE.y * 0.5
-		artwork.offset_right = 0.0
-		artwork.offset_bottom = COMMUNITY_ICON_SIZE.y * 0.5
-
-	button.mouse_entered.connect(show_hover)
-	button.mouse_exited.connect(show_normal)
-	button.focus_entered.connect(show_hover)
-	button.focus_exited.connect(show_normal)
+	PurchasedUI.apply_button(button,Vector2(150,50))
+	parent.add_child(button)
 	button.pressed.connect(func() -> void: OS.shell_open(url))
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 func _setup_menu_header_images() -> void:
 	menu_title_label = get_node_or_null("Content/Root/Title") as Label
-
-	if menu_title_label:
-		menu_title_image = _create_image_inside_label(
-			menu_title_label,
-			"MenuTitleImage",
-			MENU_TITLE_IMAGE_SIZE
-		)
-
-	if subtitle_label:
-		menu_subtitle_image = _create_image_inside_label(
-			subtitle_label,
-			"MenuSubtitleImage",
-			MENU_SUBTITLE_IMAGE_SIZE
-		)
-
+	menu_title_label.custom_minimum_size = Vector2(560,120)
+	menu_title_label.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	menu_title_label.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	menu_title_label.add_theme_stylebox_override("normal",PurchasedUI.panel_style())
+	menu_title_label.add_theme_font_size_override("font_size",64)
+	menu_title_label.add_theme_color_override("font_color",Color(1.0,0.91,0.8))
+	menu_title_label.add_theme_color_override("font_shadow_color",Color(0.10,0.06,0.04,0.9))
+	menu_title_label.add_theme_constant_override("shadow_offset_x",2)
+	menu_title_label.add_theme_constant_override("shadow_offset_y",2)
+	menu_title_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_update_menu_header_images()
-
 
 
 func _create_image_inside_label(label: Label, node_name: String, image_size: Vector2) -> TextureRect:
@@ -589,50 +562,11 @@ func _create_image_inside_label(label: Label, node_name: String, image_size: Vec
 
 
 func _update_menu_header_images() -> void:
-	# -----------------------
-	# SILENT CITY title image
-	# -----------------------
-	if menu_title_label and menu_title_image:
-		var title_texture: Texture2D = menu_optimizer.load_menu_texture(
-			MENU_TITLE_PNG,
-			MENU_ALPHA_BRIGHTNESS_THRESHOLD,
-			MENU_ALPHA_NEUTRAL_TOLERANCE
-		)
-		if title_texture:
-			menu_title_image.texture = title_texture
-			menu_title_image.visible = true
-			# Remove the old normal text, while keeping the Label itself in the
-			# layout so the PNG stays in exactly the same menu position.
-			menu_title_label.text = ""
-		else:
-			menu_title_image.texture = null
-			menu_title_image.visible = false
-			# Fallback if the PNG path is wrong/missing.
-			menu_title_label.text = "Silent City"
-
-	# -----------------------------
-	# CHOOSE YOUR FIGHT subtitle PNG
-	# -----------------------------
-	if subtitle_label and menu_subtitle_image:
-		var subtitle_path := MENU_SUBTITLE_ENG_PNG
-		if _language() == LANG_GEO:
-			subtitle_path = MENU_SUBTITLE_GEO_PNG
-
-		var subtitle_texture: Texture2D = menu_optimizer.load_menu_texture(
-			subtitle_path,
-			MENU_ALPHA_BRIGHTNESS_THRESHOLD,
-			MENU_ALPHA_NEUTRAL_TOLERANCE
-		)
-		if subtitle_texture:
-			menu_subtitle_image.texture = subtitle_texture
-			menu_subtitle_image.visible = true
-			subtitle_label.text = ""
-		else:
-			menu_subtitle_image.texture = null
-			menu_subtitle_image.visible = false
-			# If no PNG exists for the current language, keep your old translated
-			# subtitle text instead of showing nothing.
-			subtitle_label.text = _t("subtitle")
+	if menu_title_label:
+		menu_title_label.text = "SILENT CITY"
+	if subtitle_label:
+		subtitle_label.text = _t("select_profile") if save_header_active else ""
+		subtitle_label.custom_minimum_size = Vector2(0, 48)
 
 
 func _apply_main_menu_button_sprites() -> void:
@@ -662,35 +596,13 @@ func _apply_main_menu_button_sprites() -> void:
 		LANGUAGE_BUTTON_SIZE
 	)
 
-func _apply_button_sprite(button: Button, texture_path: String, minimum_size: Vector2) -> void:
+func _apply_button_sprite(button: Button, _texture_path: String, minimum_size: Vector2) -> void:
 	if not button:
 		return
-
-	var texture: Texture2D = menu_optimizer.load_clean_ui_texture(
-		texture_path,
-		true,
-		10,
-		0.38,
-		0.20
-	)
-	if not texture:
-		return
-
-	button.custom_minimum_size = minimum_size
-	button.add_theme_stylebox_override("normal", _button_texture_style(texture))
-	button.add_theme_stylebox_override("hover", _button_texture_style(texture))
-	button.add_theme_stylebox_override("pressed", _button_texture_style(texture))
-	button.add_theme_stylebox_override("disabled", _button_texture_style(texture))
-	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	button.add_theme_color_override("font_color", Color(0.94, 0.98, 1.0, 1.0))
-	button.add_theme_color_override("font_hover_color", Color(0.78, 1.0, 0.94, 1.0))
-	button.add_theme_color_override("font_pressed_color", Color(0.62, 0.88, 0.82, 1.0))
-	button.add_theme_color_override("font_disabled_color", Color(0.58, 0.66, 0.68, 0.9))
-	button.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.9))
-	button.add_theme_constant_override("shadow_offset_x", 2)
-	button.add_theme_constant_override("shadow_offset_y", 2)
-
-
+	if button.get_parent() in [home_page, mode_page] or button.name.begins_with("Slot") or button.name == "LoadGameButton":
+		_style_menu_text_button(button, minimum_size)
+	else:
+		PurchasedUI.apply_button(button, minimum_size)
 
 
 func _button_texture_style(texture: Texture2D) -> StyleBoxTexture:
@@ -699,41 +611,30 @@ func _button_texture_style(texture: Texture2D) -> StyleBoxTexture:
 	return style
 
 
-func _apply_line_edit_sprite(line_edit: LineEdit, texture_path: String, minimum_size: Vector2) -> void:
+func _apply_line_edit_sprite(line_edit: LineEdit, _texture_path: String, minimum_size: Vector2) -> void:
 	if not line_edit:
 		return
-	var texture: Texture2D = menu_optimizer.load_clean_ui_texture(texture_path, false)
-	if not texture:
-		return
 	line_edit.custom_minimum_size = minimum_size
-	line_edit.add_theme_stylebox_override("normal", _button_texture_style(texture))
-	line_edit.add_theme_stylebox_override("focus", _button_texture_style(texture))
-	line_edit.add_theme_color_override("font_color", Color(0.94, 0.98, 1.0, 1.0))
-	line_edit.add_theme_color_override("font_placeholder_color", Color(0.7, 0.8, 0.82, 0.9))
-	line_edit.add_theme_color_override("caret_color", Color(0.78, 1.0, 0.94, 1.0))
+	line_edit.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	line_edit.add_theme_stylebox_override("normal", PurchasedUI.panel_style())
+	line_edit.add_theme_stylebox_override("focus", PurchasedUI.panel_style())
+	line_edit.add_theme_color_override("font_color", Color(1.0,0.91,0.8))
 
 
-func _apply_panel_sprite(panel: Control, texture_path: String, minimum_size: Vector2) -> void:
+func _apply_panel_sprite(panel: Control, _texture_path: String, minimum_size: Vector2) -> void:
 	if not panel:
 		return
-	var texture: Texture2D = menu_optimizer.load_clean_ui_texture(texture_path, false)
-	if not texture:
-		return
 	panel.custom_minimum_size = minimum_size
-	panel.add_theme_stylebox_override("panel", _button_texture_style(texture))
+	PurchasedUI.apply_panel(panel)
 
 
-func _apply_item_list_sprite(item_list: ItemList, texture_path: String, minimum_size: Vector2) -> void:
+func _apply_item_list_sprite(item_list: ItemList, _texture_path: String, minimum_size: Vector2) -> void:
 	if not item_list:
 		return
-	var texture: Texture2D = menu_optimizer.load_clean_ui_texture(texture_path, false)
-	if not texture:
-		return
 	item_list.custom_minimum_size = minimum_size
-	item_list.add_theme_stylebox_override("panel", _button_texture_style(texture))
+	PurchasedUI.apply_panel(item_list)
 	item_list.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	item_list.add_theme_color_override("font_color", Color(0.82, 0.9, 0.92, 1.0))
-	item_list.add_theme_color_override("font_selected_color", Color(0.94, 0.98, 1.0, 1.0))
+	item_list.add_theme_color_override("font_color", Color(1.0,0.91,0.8))
 
 
 func _apply_label_panel_sprite(label: Label, texture_path: String, minimum_size: Vector2) -> void:
@@ -883,6 +784,7 @@ func _setup_save_menu_runtime() -> void:
 			"translate": Callable(self, "_t"),
 			"language": Callable(self, "_language"),
 			"set_save_header": Callable(self, "_set_save_header"),
+			"style_text_button": Callable(self, "_style_menu_text_button"),
 			"apply_button_sprite": Callable(self, "_apply_button_sprite")
 		}
 	)
@@ -891,10 +793,13 @@ func _setup_save_menu_runtime() -> void:
 
 func _set_save_header(enabled: bool) -> void:
 	save_header_active = enabled
+	menu_title_label.visible = not enabled
+	subtitle_label.add_theme_font_size_override("font_size", 40 if enabled else 20)
+	subtitle_label.custom_minimum_size.y = 100 if enabled else 48
 	if enabled:
 		if menu_subtitle_image:
 			menu_subtitle_image.visible = false
-		subtitle_label.text = _t("load_game")
+		subtitle_label.text = _t("select_profile")
 		return
 	_update_menu_header_images()
 
@@ -1404,6 +1309,8 @@ func _start_game() -> void:
 		return
 
 	settings.call("reset_online")
+	get_tree().set_meta(&"silent_city_explored_maps", {})
+	settings.call("reset_completion_progress")
 	settings.call("start_offline_level", String(settings.get("selected_level")))
 	_clear_peer()
 

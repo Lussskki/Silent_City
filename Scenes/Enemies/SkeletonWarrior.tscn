@@ -15,4 +15,13 @@ windup_time = 0.46
 active_time = 0.14
 recovery_time = 0.72
 recognition_time = 0.48
+low_memory_mode = false
+counts_for_level_result = false
+sound_max_distance = 750.0
+sound_attenuation = 1.5
+step_volume_db = -12.0
+idle_sound_min_time = 7.0
+idle_sound_max_time = 14.0
+pitch_variation = 0.08
+share_idle_cooldown = true
 

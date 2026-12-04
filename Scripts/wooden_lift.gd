@@ -3,13 +3,30 @@ extends Sprite2D
 
 signal descent_finished
 
-@export_range(1.0, 420.0) var descent_distance := 300.0
+@export_range(1.0, 420.0, 1.0, "or_greater") var descent_distance := 300.0
 @export_range(1.0, 12.0) var travel_time := 4.0
 @export_file("*.tscn") var bottom_scene := ""
 @export_file("*.tscn") var top_scene := ""
 @export var top_lift_path: NodePath
+@export var bottom_lift_path: NodePath
 @export var parked_at_bottom := false
 @export var cable_anchor_y := 275.0
+## Extra length (local pixels) of the centre rope above cable_anchor_y, e.g. up a dug shaft.
+@export_range(0.0, 10000.0, 1.0, "or_greater") var rope_extends_above := 0.0
+## Ride feel: side sway, creak jitter and start/stop jolts while the lift moves (local pixels).
+@export_range(0.0, 20.0) var sway_amount := 5.0
+@export_range(0.0, 10.0) var creak_amount := 1.6
+@export_range(0.0, 30.0) var jolt_amount := 9.0
+## Skip the visible ride: the loading screen starts as soon as the lift is used,
+## and a rider arriving from the other scene appears on the parked deck.
+@export var load_instantly := false
+
+## Art layers baked once from wooden_lift_pixel.png by tmp/autotest/bake_wooden_lift.tscn
+## (re-run it after editing that PNG). Loading them replaces ~650 ms of per-pixel work per lift.
+const BAKED_SOURCE_PATH := "res://Resources/Lifts/wooden_lift/wooden_lift_pixel.png"
+const BAKED_FRAME := preload("res://Resources/Lifts/wooden_lift/baked/wooden_lift_frame.png")
+const BAKED_DECK := preload("res://Resources/Lifts/wooden_lift/baked/wooden_lift_deck.png")
+const BAKED_FOREGROUND := preload("res://Resources/Lifts/wooden_lift/baked/wooden_lift_foreground.png")
 
 var descending := false
 var ascending := false
@@ -17,11 +34,14 @@ var arrived := false
 var _elapsed := 0.0
 var _offset := 0.0
 var _start_y := 0.0
-var _frame_texture: ImageTexture
-var _deck_texture: ImageTexture
-var _foreground_texture: ImageTexture
+var _frame_texture: Texture2D
+var _deck_texture: Texture2D
+var _foreground_texture: Texture2D
 var _activation_requested := false
 var _interaction_prompt: Label
+var _platform_rest_x := 0.0
+var _settle_time := 0.0
+var _dust: CPUParticles2D
 
 @onready var platform: AnimatableBody2D = $StaticBody2D
 
@@ -30,7 +50,7 @@ func _ready() -> void:
 	# Keep native selection bounds while the child parts render the artwork.
 	self_modulate = Color(1, 1, 1, 0)
 	region_enabled = false
-	_build_art_layers()
+	_load_art_layers()
 	_connect_art_parts()
 	_start_y = platform.position.y - (descent_distance if parked_at_bottom else 0.0)
 	_offset = descent_distance if parked_at_bottom else 0.0
@@ -41,6 +61,8 @@ func _ready() -> void:
 	process_physics_priority = -1
 	platform.sync_to_physics = false
 	platform.position.y = _start_y + _offset
+	_platform_rest_x = platform.position.x
+	_build_dust()
 	_interaction_prompt = Label.new()
 	_interaction_prompt.text = "[F / △] Ascend" if arrived else "[F / △] Descend"
 	_interaction_prompt.position = Vector2(-150, -35)
@@ -66,6 +88,13 @@ func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
 	if not descending and not ascending:
+		if _settle_time > 0.0:
+			# Short decaying bounce after the lift stops, like a rope taking the load.
+			_settle_time = maxf(_settle_time - delta, 0.0)
+			var k := _settle_time / 0.6
+			platform.position.y = _start_y + _offset + sin((0.6 - _settle_time) * 26.0) * jolt_amount * k * k
+			platform.position.x = _platform_rest_x
+			$Cables.queue_redraw()
 		var requested := _activation_requested or Input.is_action_just_pressed("lift_descend") or (
 			not arrived and Input.is_action_just_pressed("ui_down") and not Input.is_action_pressed("run")
 		)
@@ -90,9 +119,17 @@ func _physics_process(delta: float) -> void:
 	var progress := _elapsed / travel_time
 	var eased := 0.5 - 0.5 * cos(PI * progress)
 	_offset = descent_distance * (1.0 - eased if ascending else eased)
-	platform.position.y = _start_y + _offset
+	# Ride feel: a jolt as the rope takes the weight, slow sway and small creaks while moving.
+	var start_jolt := sin(_elapsed * 30.0) * jolt_amount * maxf(0.0, 1.0 - _elapsed / 0.45)
+	var envelope := sin(PI * progress)
+	var creak := (sin(_elapsed * 23.0) * 0.6 + sin(_elapsed * 37.0) * 0.4) * creak_amount * envelope
+	platform.position.y = _start_y + _offset + start_jolt + creak
+	platform.position.x = _platform_rest_x + sin(_elapsed * 2.3) * sway_amount * envelope
 	$Cables.queue_redraw()
 	if _elapsed >= travel_time:
+		platform.position.x = _platform_rest_x
+		_settle_time = 0.6
+		_puff_dust()
 		arrived = descending
 		descending = false
 		ascending = false
@@ -139,6 +176,11 @@ func _restore_returning_player() -> void:
 	if player == null:
 		return
 	tree.remove_meta(&"lift_return_state")
+	if not parked_at_bottom:
+		# Coming up from the lower level: the rider finishes the ride, rising out of the shaft.
+		_offset = descent_distance
+		platform.position.y = _start_y + _offset
+		arrived = true
 	var deck := platform.get_node("CollisionShape2D") as CollisionShape2D
 	var player_shape := player.get_node("CollisionShape2D") as CollisionShape2D
 	var deck_top := deck.global_position.y + deck.shape.get_rect().position.y * deck.global_scale.y
@@ -154,6 +196,10 @@ func _restore_returning_player() -> void:
 	var camera := player.get_node_or_null("Camera2D") as Camera2D
 	if camera != null:
 		camera.reset_smoothing()
+	if not parked_at_bottom:
+		platform.reset_physics_interpolation()
+		$Cables.queue_redraw()
+		start_ascent()
 
 
 func _enter_bottom_scene() -> void:
@@ -168,6 +214,8 @@ func _enter_bottom_scene() -> void:
 			"defence_power_timer": player.get("defence_power_timer"),
 			"arrival_descent": true,
 		})
+		if not bottom_lift_path.is_empty():
+			tree.get_meta(&"cemetery_road_player_state")["arrival_lift"] = String(bottom_lift_path)
 	var loading_screen := get_node_or_null("/root/LoadingScreen")
 	var error: Error
 	if loading_screen != null:
@@ -180,6 +228,9 @@ func _enter_bottom_scene() -> void:
 
 
 func start_arrival_descent(player: CharacterBody2D) -> void:
+	if load_instantly:
+		_place_rider_on_parked_deck(player)
+		return
 	# The saved road lift stays parked for direct scene runs. A rider entering
 	# from above instead finishes the journey on the same moving platform.
 	_offset = 0.0
@@ -200,6 +251,7 @@ func start_arrival_descent(player: CharacterBody2D) -> void:
 func start_descent() -> void:
 	if descending or ascending or arrived:
 		return
+	_puff_dust()
 	descending = true
 	_elapsed = 0.0
 	_interaction_prompt.visible = false
@@ -209,10 +261,31 @@ func start_descent() -> void:
 func start_ascent() -> void:
 	if descending or ascending or not arrived:
 		return
+	if load_instantly and not top_scene.is_empty():
+		_interaction_prompt.visible = false
+		_activation_requested = false
+		_enter_top_scene()
+		return
+	_puff_dust()
 	ascending = true
 	_elapsed = 0.0
 	_interaction_prompt.visible = false
 	_activation_requested = false
+
+
+func _place_rider_on_parked_deck(player: CharacterBody2D) -> void:
+	_offset = descent_distance if parked_at_bottom else 0.0
+	platform.position.y = _start_y + _offset
+	arrived = parked_at_bottom
+	var deck := platform.get_node("CollisionShape2D") as CollisionShape2D
+	var player_shape := player.get_node("CollisionShape2D") as CollisionShape2D
+	var deck_top := deck.global_position.y + deck.shape.get_rect().position.y * deck.global_scale.y
+	player.global_position = Vector2(deck.global_position.x,
+		deck_top - player_shape.position.y - player_shape.shape.get_rect().end.y * player_shape.global_scale.y - 1.0)
+	player.velocity = Vector2.ZERO
+	platform.reset_physics_interpolation()
+	player.reset_physics_interpolation()
+	$Cables.queue_redraw()
 
 
 func _is_on_platform(body: CharacterBody2D) -> bool:
@@ -223,7 +296,20 @@ func _is_on_platform(body: CharacterBody2D) -> bool:
 	)
 	query.exclude = [body.get_rid()]
 	var hit := get_world_2d().direct_space_state.intersect_ray(query)
-	return not hit.is_empty() and hit.collider == platform
+	if not hit.is_empty() and hit.collider == platform:
+		return true
+	# The deck can sit flush with the cave floor, so the ray may hit the floor first.
+	# Count the rider as aboard when their feet are on the deck's top surface.
+	var deck := platform.get_node("CollisionShape2D") as CollisionShape2D
+	var deck_rect := deck.shape.get_rect()
+	var deck_left := deck.global_position.x + deck_rect.position.x * absf(deck.global_scale.x)
+	var deck_right := deck.global_position.x + deck_rect.end.x * absf(deck.global_scale.x)
+	var deck_top := deck.global_position.y + deck_rect.position.y * deck.global_scale.y
+	var body_shape := body.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	var feet_y := body.global_position.y
+	if body_shape != null and body_shape.shape != null:
+		feet_y = body_shape.global_position.y + body_shape.shape.get_rect().end.y * body_shape.global_scale.y
+	return body.global_position.x >= deck_left and body.global_position.x <= deck_right and absf(feet_y - deck_top) <= 14.0
 
 
 func _connect_art_parts() -> void:
@@ -281,7 +367,8 @@ func _draw_cables() -> void:
 	for chain_x in [400.0, 776.0]:
 		_draw_cable(cables, Vector2(chain_x, cable_anchor_y) - center, 778.0 + deck_y - cable_anchor_y,
 			Rect2(chain_x, 950 + fmod(deck_y, 64.0), 25, 64))
-	_draw_cable(cables, Vector2(592, cable_anchor_y) - center, 775.0 + deck_y - cable_anchor_y,
+	_draw_cable(cables, Vector2(592, cable_anchor_y - rope_extends_above) - center,
+		775.0 + deck_y - cable_anchor_y + rope_extends_above,
 		Rect2(592, 340 + fmod(deck_y, 32.0), 18, 32))
 
 
@@ -293,6 +380,16 @@ func _draw_cable(cables: Node2D, anchor: Vector2, length: float, sample_rect: Re
 		cables.draw_texture_rect_region(texture,
 			Rect2(anchor + Vector2(0, drawn), source_rect.size), source_rect)
 		drawn += segment_height
+
+
+func _load_art_layers() -> void:
+	if texture != null and texture.resource_path == BAKED_SOURCE_PATH:
+		_frame_texture = BAKED_FRAME
+		_deck_texture = BAKED_DECK
+		_foreground_texture = BAKED_FOREGROUND
+		return
+	# Any other lift texture: build the layers at runtime as before.
+	_build_art_layers()
 
 
 func _build_art_layers() -> void:
@@ -338,6 +435,16 @@ func _build_art_layers() -> void:
 			if (x >= left_vine.x and x <= left_vine.y) or (x >= right_vine.x and x <= right_vine.y):
 				continue
 			frame.set_pixel(x, y, Color.TRANSPARENT)
+	# Hide the baked-in black underside, retaining the vines and support posts.
+	for y in range(900, 925):
+		var left_vine := _vine_span(source, y, 250, 390)
+		var right_vine := _vine_span(source, y, 810, 950)
+		for x in range(280, 921):
+			if (x >= left_vine.x and x <= left_vine.y) or (x >= right_vine.x and x <= right_vine.y):
+				continue
+			deck.set_pixel(x, y, Color.TRANSPARENT)
+			if x >= 354 and x < 845:
+				frame.set_pixel(x, y, Color.TRANSPARENT)
 	_frame_texture = ImageTexture.create_from_image(frame)
 	_deck_texture = ImageTexture.create_from_image(deck)
 	var foreground := frame.duplicate() as Image
@@ -376,3 +483,37 @@ func _post_pixel(source: Image, x: int, y: int) -> Color:
 		if clear_wood:
 			return source.get_pixel(x, sample_y)
 	return source.get_pixel(x, 740)
+
+
+func _build_dust() -> void:
+	# Small burst of dust from under the deck when the lift starts and stops.
+	_dust = CPUParticles2D.new()
+	_dust.name = "LiftDust"
+	_dust.emitting = false
+	_dust.one_shot = true
+	_dust.amount = 28
+	_dust.lifetime = 0.9
+	_dust.explosiveness = 0.9
+	_dust.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	_dust.emission_rect_extents = Vector2(240, 6)
+	_dust.direction = Vector2(0, -1)
+	_dust.spread = 70.0
+	_dust.initial_velocity_min = 40.0
+	_dust.initial_velocity_max = 120.0
+	_dust.gravity = Vector2(0, 160)
+	_dust.scale_amount_min = 4.0
+	_dust.scale_amount_max = 9.0
+	_dust.color = Color(0.72, 0.66, 0.58, 0.55)
+	var fade := Gradient.new()
+	fade.set_color(0, Color(1, 1, 1, 0.8))
+	fade.set_color(1, Color(1, 1, 1, 0))
+	_dust.color_ramp = fade
+	if texture != null:
+		_dust.position = Vector2(0, 905) - texture.get_size() * 0.5
+	_dust.z_index = 2
+	platform.add_child(_dust)
+
+
+func _puff_dust() -> void:
+	if _dust != null:
+		_dust.restart()

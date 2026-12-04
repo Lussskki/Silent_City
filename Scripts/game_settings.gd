@@ -10,6 +10,9 @@ const AUDIO_CONFIG_PATH := "user://audio_settings.cfg"
 const SAVE_VERSION := 3
 const MANUAL_SLOT_COUNT := 3
 const ICE_GOLEM_UNLOCK_COINS := 2500
+# Provisional completion weight per optional side boss: 30% optional-boss share / 4 side bosses.
+# The architecture PDF marks completion weights as not final; tune this single value later.
+const OPTIONAL_BOSS_COMPLETION_WEIGHT := 7.5
 
 const OFFLINE_LEVEL_TRIES := {
 	"easy": 5,
@@ -22,6 +25,7 @@ signal online_match_finished(winner_name: String)
 signal saved_coins_changed(saved_coins: int)
 signal save_slots_changed
 signal cloud_sync_status_changed(status: String)
+signal completion_changed(completion_percent: float)
 
 var selected_character := "player"
 var game_mode := "story"
@@ -54,6 +58,11 @@ var pending_defence_drop_position := Vector2.INF
 var saved_coins := 0
 var cloud_sync_status := "Local saves ready"
 var pending_load_data: Dictionary = {}
+# Permanent optional-boss victories for the current playthrough, keyed by boss id.
+var optional_bosses_defeated: Dictionary = {}
+## Regular enemies killed in this story run: "scene_path::node/path" -> true. They stay dead
+## across scene changes (lifts) and are kept in save slots; cleared when a new run starts.
+var defeated_enemies: Dictionary = {}
 
 
 func _ready() -> void:
@@ -89,6 +98,8 @@ func load_save() -> void:
 		language = String(data.get("language", language))
 		selected_character = String(data.get("selected_character", selected_character))
 		_apply_audio_percent(int(data.get("master_volume_percent", _master_volume_percent())))
+		optional_bosses_defeated.clear()
+		_merge_optional_boss_flags(data.get("optional_bosses_defeated", {}))
 
 	saved_coins_changed.emit(saved_coins)
 
@@ -105,7 +116,9 @@ func save_game() -> void:
 		"saved_coins": saved_coins,
 		"language": language,
 		"selected_character": selected_character,
-		"master_volume_percent": _master_volume_percent()
+		"master_volume_percent": _master_volume_percent(),
+		"optional_bosses_defeated": optional_bosses_defeated.duplicate(),
+		"completion_percent": get_completion_percent()
 	}
 
 	file.store_string(JSON.stringify(data, "\t"))
@@ -143,6 +156,71 @@ func get_character_unlock_cost(character: String) -> int:
 
 func is_character_unlocked(character: String) -> bool:
 	return saved_coins >= get_character_unlock_cost(character)
+
+
+func is_optional_boss_defeated(boss_id: String) -> bool:
+	return bool(optional_bosses_defeated.get(boss_id, false))
+
+
+func record_optional_boss_defeated(boss_id: String) -> void:
+	if boss_id.is_empty() or is_optional_boss_defeated(boss_id):
+		return
+	optional_bosses_defeated[boss_id] = true
+	save_game()
+	completion_changed.emit(get_completion_percent())
+
+
+## Key of an enemy inside its level: the nearest ancestor saved as a scene file is the level.
+func enemy_persist_key(parent: Node, child_name: String) -> String:
+	var root := parent
+	while root != null and root.scene_file_path.is_empty():
+		root = root.get_parent()
+	if root == null:
+		return ""
+	var parent_path := String(root.get_path_to(parent))
+	return "%s::%s/%s" % [root.scene_file_path, parent_path, child_name]
+
+
+func is_enemy_defeated(enemy: Node) -> bool:
+	if enemy == null or enemy.get_parent() == null:
+		return false
+	return bool(defeated_enemies.get(enemy_persist_key(enemy.get_parent(), enemy.name), false))
+
+
+func is_enemy_key_defeated(key: String) -> bool:
+	return not key.is_empty() and bool(defeated_enemies.get(key, false))
+
+
+func record_enemy_defeated(enemy: Node) -> void:
+	if enemy == null or enemy.get_parent() == null:
+		return
+	var key := enemy_persist_key(enemy.get_parent(), enemy.name)
+	if not key.is_empty():
+		defeated_enemies[key] = true
+
+
+func get_completion_percent() -> float:
+	var percent := 0.0
+	for boss_id in optional_bosses_defeated:
+		if bool(optional_bosses_defeated[boss_id]):
+			percent += OPTIONAL_BOSS_COMPLETION_WEIGHT
+	return minf(percent, 100.0)
+
+
+func reset_completion_progress() -> void:
+	optional_bosses_defeated.clear()
+	defeated_enemies.clear()
+	save_game()
+	completion_changed.emit(get_completion_percent())
+
+
+func _merge_optional_boss_flags(flags) -> void:
+	# Victories are permanent: merging never turns a recorded defeat back off.
+	if not flags is Dictionary:
+		return
+	for boss_id in flags:
+		if bool(flags[boss_id]):
+			optional_bosses_defeated[String(boss_id)] = true
 
 
 func save_current_game(slot: int) -> bool:
@@ -185,7 +263,15 @@ func request_load_slot(slot: int) -> String:
 	game_mode = "story"
 	character_chosen = true
 	level_chosen = true
+	_merge_optional_boss_flags(data.get("optional_bosses_defeated", {}))
+	defeated_enemies.clear()
+	var saved_defeated = data.get("defeated_enemies", {})
+	if saved_defeated is Dictionary:
+		for key in saved_defeated:
+			if bool(saved_defeated[key]):
+				defeated_enemies[String(key)] = true
 	save_game()
+	completion_changed.emit(get_completion_percent())
 	saved_coins_changed.emit(saved_coins)
 	var scene_path := String(data.get("scene_path", STORY_SCENE))
 	if scene_path.is_empty() or not ResourceLoader.exists(scene_path):
@@ -240,6 +326,9 @@ func _capture_current_game() -> Dictionary:
 		"offline_tries_max": offline_tries_max,
 		"life": int(player.get("life")) if player.get("life") != null else -1,
 		"coin_power": int(player.get("coin_power")) if player.get("coin_power") != null else 0,
+		"optional_bosses_defeated": optional_bosses_defeated.duplicate(),
+		"defeated_enemies": defeated_enemies.duplicate(),
+		"completion_percent": get_completion_percent(),
 		"world_state": _capture_world_state(scene)
 	}
 
