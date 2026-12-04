@@ -18,3 +18,13 @@ addons/godotsteam/win64/~*.TMP
 addons/menu_optimizer/bin/windows/~*.dll
 addons/menu_optimizer/bin/windows/~*.TMP
 addons/menu_optimizer/bin/menu_optimizer.windows.template_debug.x86_64.lib
+
+# Claude-generated screenshots and reports
+/Claude outputs/
+
+# Native extension build artifacts (the built DLLs stay tracked)
+/native/menu_optimizer/.sconsign.dblite
+/native/menu_optimizer/**/*.obj
+/native/menu_optimizer/**/*.obj.import
+/addons/menu_optimizer/bin/windows/*.exp
+/addons/menu_optimizer/bin/windows/*.lib
