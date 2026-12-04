@@ -68,6 +68,12 @@ All numbers come from my own measurements on the GT 730 at 1366 by 768. I have n
 * Puzzles in the caves, for example lighting lamps in the right order
 * More areas, more enemies, and more sound and music
 
+## Plan
+
+I work through one plan at a time, one day after another, and update this list as I go.
+
+* **Day 1, gameplay bugs.** Fix the bugs on the stairs. Connect the black outline pieces into one continuous shape, because right now the character gets stopped while moving along it.
+* **Day 2, other tasks.** To be decided and added here once day 1 is done.
 ## Made with
 
 * Godot 4.7 and GDScript
