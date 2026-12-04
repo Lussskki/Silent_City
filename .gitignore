@@ -28,3 +28,12 @@ addons/menu_optimizer/bin/menu_optimizer.windows.template_debug.x86_64.lib
 /native/menu_optimizer/**/*.obj.import
 /addons/menu_optimizer/bin/windows/*.exp
 /addons/menu_optimizer/bin/windows/*.lib
+
+# Local scene backups
+*.bak
+*.bak_*
+
+# Unused synthesized cemetery ambience (not wired into any scene)
+/Resources/Background_voice/Cemetery/
+/Scripts/Environment/cemetery_ambience.gd
+/Scripts/Environment/cemetery_ambience.gd.uid
