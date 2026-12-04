@@ -33,7 +33,7 @@
 [ext_resource type="Texture2D" uid="uid://k01d6h2pv6in" path="res://Sprites/Crystal Caves/PNG/Platfromer/Crystal_Caves_Forest_2D_Platformer_Tileset_Platformer - Ground 04.png" id="EdgeCapLeft"]
 [ext_resource type="Texture2D" uid="uid://dlku03efv5khi" path="res://Sprites/Crystal Caves/PNG/Platfromer/Crystal_Caves_Forest_2D_Platformer_Tileset_Platformer - Ground 08.png" id="EdgeCapRight"]
 [ext_resource type="Texture2D" uid="uid://bq5iuipayjlck" path="res://Sprites/Crystal Caves/PNG/Environment/Crystal_Caves_Forest_2D_Platformer_Tileset_Environment - Fence 01.png" id="EdgeFenceBroken"]
-[ext_resource type="TileSet" uid="uid://b44dt4vpk4rk7" path="res://tmp/textured_terrain/before_tileset.tres" id="EditableCaveTiles"]
+[ext_resource type="TileSet" uid="uid://b44dt4vpk4rk7" path="res://Resources/Levels/cave_editable_tileset.tres" id="EditableCaveTiles"]
 [ext_resource type="Shader" uid="uid://cnbrvukmgx62k" path="res://Scripts/Environment/cave_ground_transition.gdshader" id="ground_transition"]
 [ext_resource type="PackedScene" path="res://Scenes/CrystalCaveBackground.tscn" id="LayeredCaveDepth"]
 [ext_resource type="Texture2D" uid="uid://dkjnguop5fy52" path="res://Sprites/Crystal Caves/PNG/Platfromer/Crystal_Caves_Forest_2D_Platformer_Tileset_Platformer - Ladder.png" id="MetroidCaveTexture0"]
