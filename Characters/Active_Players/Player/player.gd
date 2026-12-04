@@ -38,11 +38,11 @@ const SPRITE_OFFSET := Vector2(0, -10)
 # Gait distances are tuned for readable chibi steps at the existing move speeds.
 # Foot spread alone underestimates stride and makes the short legs cycle too fast.
 const GOLEM_GAITS := {
-	"player": {"Idle": 302.0, "Walking": 306.0, "Running": 302.0,
+	"player": {"Idle": 293.0, "Walking": 297.0, "Running": 293.0,
 		"walk_stride": 550.0, "run_stride": 1000.0},
-	"golem": {"Idle": 303.0, "Walking": 313.0, "Running": 303.0,
+	"golem": {"Idle": 281.0, "Walking": 287.0, "Running": 281.0,
 		"walk_stride": 550.0, "run_stride": 1000.0},
-	"ice_golem": {"Idle": 308.0, "Walking": 312.0, "Running": 308.0,
+	"ice_golem": {"Idle": 269.0, "Walking": 268.0, "Running": 265.0,
 		"walk_stride": 550.0, "run_stride": 1000.0},
 }
 const FOOT_CONTACT_PHASES := {"Walking": [0.25, 0.75], "Running": [0.0, 0.5]}
@@ -68,7 +68,7 @@ signal power_changed(power: int, max_power: int)
 @export_group("Character Visuals")
 
 # Seat the feet inside the illustrated grass rim, rather than on its top edge.
-@export_range(0.0, 24.0, 1.0) var ground_visual_inset := 12.0
+@export_range(0.0, 24.0, 1.0) var ground_visual_inset := 0.0
 
 @export_group("Character Sounds")
 
@@ -128,6 +128,8 @@ var character_slide_speed := SLIDE_SPEED
 var character_climb_speed := CLIMB_SPEED
 
 var is_sliding := false
+var is_wedged := false
+var _stalled_air_frames := 0
 var ladder_overlap_count := 0
 var is_climbing_ladder := false
 var ladder_jump_ignore_timer := 0.0
@@ -310,7 +312,41 @@ func _get_support_normal() -> Vector2:
 	var hit := get_world_2d().direct_space_state.intersect_ray(query)
 	if not hit.is_empty() and (hit.normal as Vector2).dot(up_direction) >= cos(floor_max_angle):
 		return hit.normal
+	# Nothing under the feet means the capsule rests on a ledge corner (for example
+	# wedged between a wall and a step). A corner contact is not a slope: treating it
+	# as one kept the player sliding into the gap with jumping disabled.
+	if hit.is_empty():
+		return up_direction
 	return get_floor_normal()
+
+
+func _steep_downhill(normal: Vector2) -> Vector2:
+	# Downhill direction of a slope steeper than SLIDE_ANGLE; ZERO otherwise.
+	if absf(rad_to_deg(normal.angle_to(up_direction))) <= SLIDE_ANGLE:
+		return Vector2.ZERO
+	var downhill := Vector2(normal.y, -normal.x)
+	if downhill.y < 0.0:
+		downhill = -downhill
+	return downhill.normalized()
+
+
+func _update_wedged_state() -> void:
+	# A gap slightly narrower than the capsule catches its rounded bottom on two
+	# ledge corners. Neither contact counts as floor, so the player hung there in
+	# the falling pose with no jump left. Standing still while "falling" means the
+	# player is supported, so treat it as ground until they move again.
+	if (
+		not is_on_floor()
+		and velocity.y >= 0.0
+		and get_real_velocity().length() < 2.0
+		and get_slide_collision_count() > 0
+	):
+		_stalled_air_frames += 1
+	else:
+		_stalled_air_frames = 0
+	is_wedged = _stalled_air_frames >= 4
+	if is_wedged:
+		jumps_left = character_max_jumps
 
 
 func _physics_process(delta):
@@ -461,17 +497,21 @@ func _physics_process(delta):
 	# JUMP
 	# =====================================================
 
+	var jumped_this_frame := false
+
 	if (
 		not gameplay_input_blocked
 		and Input.is_action_just_pressed("jump")
 		and int(get_meta(&"lift_interaction_frame", -1)) != Engine.get_physics_frames()
 		and jumps_left > 0
-		and not is_sliding
+		and manual_slide_timer <= 0.0
 	):
 
 		attacking = false
 
 		velocity.y = character_jump_velocity
+
+		jumped_this_frame = true
 
 		jumps_left -= 1
 
@@ -644,32 +684,6 @@ func _physics_process(delta):
 			direction > 0
 		)
 
-
-		# INPUT ON SLOPE
-		if is_on_floor():
-
-			var angle = abs(
-				rad_to_deg(
-					support_normal.angle_to(up_direction)
-				)
-			)
-
-			if angle > SLIDE_ANGLE:
-
-				var normal = support_normal
-
-				var downhill = Vector2(
-					normal.y,
-					-normal.x
-				)
-
-				if downhill.y < 0:
-					downhill = -downhill
-
-				downhill = downhill.normalized()
-
-				velocity.y = downhill.y * character_slide_speed
-
 	else:
 
 		velocity.x = move_toward(
@@ -680,47 +694,42 @@ func _physics_process(delta):
 
 
 	# =====================================================
-	# AUTOMATIC SLOPE SLIDING
+	# STEEP SLOPES: WALK AND JUMP UP, SLIDE DOWN
 	# =====================================================
 
-	if is_on_floor():
+	# The player can always walk uphill and jump on a steep slope. Sliding only
+	# happens when heading downhill or when no direction is held, and it never
+	# overrides a jump made this frame.
 
-		var angle = abs(
-			rad_to_deg(
-				support_normal.angle_to(up_direction)
-			)
-		)
+	if is_on_floor() and not jumped_this_frame:
 
-		if angle > SLIDE_ANGLE:
+		var downhill := _steep_downhill(support_normal)
 
-			is_sliding = true
+		if downhill != Vector2.ZERO:
 
-			if direction == 0:
-
-				var normal = support_normal
-
-				var downhill = Vector2(
-					normal.y,
-					-normal.x
-				)
-
-				if downhill.y < 0:
-					downhill = -downhill
-
-				downhill = downhill.normalized()
+			if direction == 0.0 or direction * downhill.x > 0.0:
 
 				velocity = downhill * character_slide_speed
 
-		else:
+			else:
 
-			is_sliding = false
+				# Walking uphill: drop any leftover downhill speed.
+				velocity.y = 0.0
 
 	move_and_slide()
 
-	is_sliding = (
-		is_on_floor()
-		and absf(rad_to_deg(_get_support_normal().angle_to(up_direction))) > SLIDE_ANGLE
+	var landed_downhill := (
+		_steep_downhill(_get_support_normal())
+		if is_on_floor()
+		else Vector2.ZERO
 	)
+
+	is_sliding = (
+		landed_downhill != Vector2.ZERO
+		and (direction == 0.0 or direction * landed_downhill.x > 0.0)
+	)
+
+	_update_wedged_state()
 
 	_update_landing_sound()
 
@@ -762,7 +771,7 @@ func _physics_process(delta):
 	# ANIMATIONS
 	# =====================================================
 
-	if not is_on_floor():
+	if not is_on_floor() and not is_wedged:
 
 		if velocity.y < 0:
 

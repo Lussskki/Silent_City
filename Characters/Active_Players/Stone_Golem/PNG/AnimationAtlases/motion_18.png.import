@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://be8m6n5dxh2j0"
-path="res://.godot/imported/motion_18.png-475a31b96fcff197ec6c361bf40e0c23.ctex"
+path.s3tc="res://.godot/imported/motion_18.png-475a31b96fcff197ec6c361bf40e0c23.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://Characters/Active_Players/Stone_Golem/PNG/AnimationAtlases/motion_18.png"
-dest_files=["res://.godot/imported/motion_18.png-475a31b96fcff197ec6c361bf40e0c23.ctex"]
+dest_files=["res://.godot/imported/motion_18.png-475a31b96fcff197ec6c361bf40e0c23.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bole1fej0r87v"
-path="res://.godot/imported/0_Golem_Run Throwing_011.png-bacf73b42aaf18522c8d7f0e303bc2b1.ctex"
+path.s3tc="res://.godot/imported/0_Golem_Run Throwing_011.png-bacf73b42aaf18522c8d7f0e303bc2b1.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://Characters/Active_Players/Ash_Golem/Polished/Run Throwing/0_Golem_Run Throwing_011.png"
-dest_files=["res://.godot/imported/0_Golem_Run Throwing_011.png-bacf73b42aaf18522c8d7f0e303bc2b1.ctex"]
+dest_files=["res://.godot/imported/0_Golem_Run Throwing_011.png-bacf73b42aaf18522c8d7f0e303bc2b1.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

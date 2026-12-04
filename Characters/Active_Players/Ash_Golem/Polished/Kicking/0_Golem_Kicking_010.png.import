@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cp8dpei8hlq63"
-path="res://.godot/imported/0_Golem_Kicking_010.png-7cc81ae2d2c382f4ac6f266198592dc3.ctex"
+path.s3tc="res://.godot/imported/0_Golem_Kicking_010.png-7cc81ae2d2c382f4ac6f266198592dc3.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://Characters/Active_Players/Ash_Golem/Polished/Kicking/0_Golem_Kicking_010.png"
-dest_files=["res://.godot/imported/0_Golem_Kicking_010.png-7cc81ae2d2c382f4ac6f266198592dc3.ctex"]
+dest_files=["res://.godot/imported/0_Golem_Kicking_010.png-7cc81ae2d2c382f4ac6f266198592dc3.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

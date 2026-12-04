@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://4f0vmpvglwmb"
-path="res://.godot/imported/Mossy - BackgroundDecoration.png-b4ad056693a0658d30203894f131a166.ctex"
+path.s3tc="res://.godot/imported/Mossy - BackgroundDecoration.png-b4ad056693a0658d30203894f131a166.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://Sprites/Mossy Tileset/Mossy - BackgroundDecoration.png"
-dest_files=["res://.godot/imported/Mossy - BackgroundDecoration.png-b4ad056693a0658d30203894f131a166.ctex"]
+dest_files=["res://.godot/imported/Mossy - BackgroundDecoration.png-b4ad056693a0658d30203894f131a166.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dj0j4nuw4lmlm"
-path="res://.godot/imported/0_Golem_Walking_013.png-8412651ca3162a6e4196fe46ec233d0e.ctex"
+path.s3tc="res://.godot/imported/0_Golem_Walking_013.png-8412651ca3162a6e4196fe46ec233d0e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://Characters/Active_Players/Ash_Golem/Polished/Walking/0_Golem_Walking_013.png"
-dest_files=["res://.godot/imported/0_Golem_Walking_013.png-8412651ca3162a6e4196fe46ec233d0e.ctex"]
+dest_files=["res://.godot/imported/0_Golem_Walking_013.png-8412651ca3162a6e4196fe46ec233d0e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

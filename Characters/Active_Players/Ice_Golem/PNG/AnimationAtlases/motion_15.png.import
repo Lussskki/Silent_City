@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ckrl7pujk2gsb"
-path="res://.godot/imported/motion_15.png-08a0979d58efc7271cf97ded92068a33.ctex"
+path.s3tc="res://.godot/imported/motion_15.png-08a0979d58efc7271cf97ded92068a33.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://Characters/Active_Players/Ice_Golem/PNG/AnimationAtlases/motion_15.png"
-dest_files=["res://.godot/imported/motion_15.png-08a0979d58efc7271cf97ded92068a33.ctex"]
+dest_files=["res://.godot/imported/motion_15.png-08a0979d58efc7271cf97ded92068a33.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://de0jcx2seclsj"
-path="res://.godot/imported/cave_plants_16.png-3acabef6016ca676e5a966778880e60e.ctex"
+path.s3tc="res://.godot/imported/cave_plants_16.png-3acabef6016ca676e5a966778880e60e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://Sprites/Plant Animations/AnimationAtlases/cave_plants_16.png"
-dest_files=["res://.godot/imported/cave_plants_16.png-3acabef6016ca676e5a966778880e60e.ctex"]
+dest_files=["res://.godot/imported/cave_plants_16.png-3acabef6016ca676e5a966778880e60e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
