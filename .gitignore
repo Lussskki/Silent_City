@@ -11,7 +11,10 @@
 /.tmp-*.log
 .DS_Store
 /output/
-tmp/
+/tmp/*
+!/tmp/ladder_capture.gd
+!/tmp/ladder_capture.gd.uid
+!/tmp/ladder_capture.tscn
 Characters/craftpix-net-484869-free-minotaur-tiny-style-2d-sprites.zip
 addons/godotsteam/win64/~*.dll
 addons/godotsteam/win64/~*.TMP
